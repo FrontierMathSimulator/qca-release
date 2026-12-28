@@ -1,0 +1,248 @@
+---
+title: "Finite tests for cut classes and the unit group of a six-grade chain"
+author: "John Doe"
+date: 2026-12-27
+date-format: long
+license: CC0 1.0 Universal
+version: "1.0.0"
+collection-order: 11
+series-section: transport
+description: "An effective test for positive factorizations in a given linking category and spread estimates for a six-grade chain."
+abstract: |
+  The marked classification uses an existential condition on two object products at an unspecified length. For a supplied unitary linking category we replace this by rational linear algebra, finite modular orbits, and a Perron sign test. For self-dual sites the periodicity check reduces to one equation at exponent two. We apply the criterion to the six-grade chain of the free-group example. Its ordinary generalized-translation subgroup is the entire positive unit group of a central localization, computed here without the marked classification. A coefficient test estimates optimized spread within a factor of three and gives logarithmic growth for a nontrivial cyclic subgroup. Under the marked normal form hypothesis, the same group is the full circuit quotient.
+keywords:
+  - "Perron theory"
+  - "group rings"
+  - "circuit complexity"
+  - "quantum cellular automata"
+bibliography: [references.bib, collection.bib]
+csl: american-mathematical-society.csl
+link-citations: true
+reference-section-title: References
+format:
+  html:
+    toc: true
+    toc-depth: 3
+    number-sections: true
+    anchor-sections: true
+    html-math-method: mathml
+    theme: cosmo
+    css: paper.css
+    include-in-header: html-head.html
+    format-links: false
+  typst:
+    toc: true
+    number-sections: true
+    section-numbering: "1.1"
+    papersize: us-letter
+    margin:
+      x: 1in
+      y: 0.75in
+    fontsize: 10pt
+    mainfont: Gelasio
+    font-paths: fonts
+    keep-typ: true
+    pdf-standard: "1.7"
+---
+
+# The membership question
+
+**Editions and artifacts** · [PDF](paper.pdf) · [Markdown](paper.md) · [Reproducibility package](../reproducibility/transport/index.html) · [Citation](CITATION.cff) · [Source package](../sources.zip) · [All papers](../index.html)
+
+A linking category has two labelled objects with full diagonal fusion categories $\mathcal C,\mathcal D$, specified unitary tensor markings and nonzero mixed corners. We use finite semisimple rigid unitary categories with simple identity arrows, and compose arrows from left to right. Denote the rational Grothendieck spaces by $K_{ij}$ and their simple-basis lattices by $\Lambda_{ij}$. Let $x,w$ be the classes of primitive sites $X,W$ of dimensions greater than one. Primitivity means that one fixed power contains every simple. The two sites act on the mixed corners by the indicated left or right products. An eventual support idempotent $e_x$ is the rational polynomial in $x$ equal to zero on its generalized zero part and one on its invertible part, using the coprime primary decomposition of the minimal polynomial. Define $e_w$ similarly. On supported spaces use inverse powers in the supported corner and interpret the zeroth power as its identity. Elsewhere positive powers mean actual fusion powers.
+
+The input consists of a **given** marked linking category with its exact finite multiplication tables, and a rational class $u=e_x u e_w$ in $K_{01}$. The question is whether it has the form in [@DoeMarkedCuts, Theorem A]:
+
+$$
+ YZ=X^m,\quad ZY=W^m,\quad
+ u=e_x[Y]e_w w^{-r}
+$$
+
+for actual arrows $Y,Z$, some integer $m>0$ and integer $r$. Equality of objects means unitary isomorphism. The question does not ask whether arbitrary multiplication tables admit a unitary categorification.
+
+## Criterion
+
+::: {.result}
+**Theorem 1.** A rational class $u=e_x u e_w$ admits a presentation
+
+$$
+ YZ=X^m,\qquad ZY=W^m,\qquad u=e_x[Y]e_w w^{-r}
+$$
+
+by actual mixed arrows $Y,Z$ and integers $m>0,r$ if and only if all four conditions hold.
+
+1. The site dimensions are equal. There is $v=e_w v e_x$ with $uv=e_x$ and $vu=e_w$.
+2. For some $p>0$ one has $x^p u=u w^p$.
+3. The two sequences $x^j u$ and $v x^j$ are eventually integral in their respective simple bases.
+4. The Perron coefficients of $u$ for left $x$ and of $v$ for right $x$ are strictly positive. This means that the corresponding positive left Perron rows, acting on coefficient columns, have strictly positive pairings with the vectors.
+
+In particular, when these conditions hold, one can choose the common length to be $2k$, with shift $k$, for all sufficiently large multiples $k$ of a suitable period.
+:::
+
+**Proof.** On either mixed corner each of the relevant nonnegative matrices is primitive. For example for simples $a,b:0\to1$ some constituent of $a\bar b$ carries $b$ to an object containing $a$. It occurs in a fixed full-support power of $X$. The right-action argument is the same. The Perron eigenvalue is the site dimension: apply the positive regular element of the corresponding diagonal fusion category to the sum of mixed simples. This also shows that the sum of the linear operators for the simple basis weighted by their dimensions has strictly positive entries. On a given mixed corner the left and right site actions commute, so they have a common positive left Perron row by uniqueness and preservation of its ray. Each support idempotent acts as one on this row.
+
+Assume the object products exist and use lower case $y,z$ for their classes. Associativity gives $x^m y=y w^m$ and $w^m z=z x^m$. The common positive row shows equality of the site dimensions. Taking the same power preserves the generalized zero part. Applying a common support polynomial for the two $m$th powers gives $e_x y=y e_w$ and $e_w z=z e_x$. Thus $p=m$ works and
+
+$$
+ v=w^r e_w z e_x x^{-m}
+$$
+
+is the supported inverse. Positive Perron pairings follow from those of $y,z$, since support leaves them unchanged and inverse site powers scale them by positive scalars. For $k$ a sufficiently large multiple of $m$,
+
+$$
+ x^k u=y w^{k-r},\qquad v x^k=w^{r+k-m}z.
+$$
+
+The powers on the right are now actual nonnegative powers beyond the nilpotent part. This proves integrality at some stage and hence at every later stage.
+
+Conversely, take $k$ a sufficiently large multiple of $p$. Put $y=x^k u$ and $z=v x^k$. They are integral, and eventually strictly positive by primitive Perron convergence applied to the two signed rational vectors. Their products are
+
+$$
+ yz=x^{2k},\qquad zy=v x^{2k}u=w^{2k},
+ \qquad y w^{-k}=u.
+$$
+
+All discarded nilpotent parts of the site powers have vanished. The positive coefficients give actual objects and the two identities give unitary product isomorphisms by semisimplicity. $\square$
+
+## A finite algorithm
+
+The supported inverse is unique by the two unit equations and can be found by simultaneous rational linear equations. Two checks in Theorem 1 are redundant. Let $\dim$ denote the positive dimension function on simples of the linking category, extended linearly on each corner. It is multiplicative on composable products, so on each mixed corner its row is a positive left Perron row. Since $\dim(e_x)=\dim(e_w)=1$, the inverse equation gives $\dim(u)\dim(v)=1$. Thus the two pairings are nonzero and have the same sign. Applying $\dim$ to the period equation and cancelling $\dim(u)$ gives $\dim(X)^p=\dim(W)^p$, hence equality of the site dimensions.
+
+One can test the sign with real algebraic numbers. The companion program instead iterates the rational vectors after clearing denominators. Along period multiples, primitive Perron convergence eventually makes every entry of both vectors strictly positive or every entry strictly negative. The negative case rules out membership. This search terminates, but we give no a priori bound on the number of iterations. The period and integrality checks have explicit bounds.
+
+**Period.** On the supported mixed space use $D=L_x R_w^{-1}$ with right multiplication by the supported inverse of $w$. The actions commute. Test whether the minimal polynomial of $D$ on the cyclic span of $u$ is a product of distinct cyclotomic polynomials. This is equivalent to some $D^p u=u$ since the characteristic is zero. In dimension $r$ it suffices to try orders $n\le2r^2$: Euler's totient satisfies $\varphi(n)^2/n\ge1/2$, as seen by multiplying the prime-power factors $p^{a-2}(p-1)^2$ for $p^a$ exactly dividing $n$. Take the least common multiple of the orders found. If both sites are self-dual the two action matrices are commuting real symmetric matrices by reciprocity. The supported ratios are then real, so the test is simply $x^2u=uw^2$.
+
+**Integrality.** For a matrix $M$ of the relevant raw action on a lattice of rank $r$ and a rational coefficient vector $c$, take a common denominator $d$. Test whether the orbit of $dc$ under $M$ reaches zero modulo $d$. It suffices to check at the single step
+
+$$
+ j=r\lfloor\log_2 d\rfloor.
+$$
+
+Indeed the ascending kernels on $(\mathbb Z/d)^r$ stabilize at the first equality. Each strict inclusion consumes at least one prime factor of $d^r$ counted with multiplicity, so the number of such inclusions is at most $r\sum_{p\mid d}v_p(d)\le r\lfloor\log_2 d\rfloor$. The code computes this last bound by integer bit length, without factoring the denominator. For $d=1$ the test is immediate. Apply this independently on each side. Having passed the four tests, increase $k$ along period multiples until every entry of both vectors is positive. Start with a period multiple at least these two bounds and both diagonal ranks. By Cayley–Hamilton the diagonal rank bounds the nilpotence exponent of multiplication on each diagonal, so supported and raw powers then agree. Termination follows from the proof. For a nonnegative integral fusion matrix of size $s$ the input check uses Wielandt's primitive exponent bound $(s-1)^2+1$ [@Wielandt], excluding the scalar site separately.
+
+This decides membership given a marking. It does not decide equivalence of arbitrary categorical presentations, find all possible markings, or optimize the length of a circuit. The criterion as an algebraic statement does not need the analytic assumptions in [@DoeMarkedCuts]. Its interpretation as an exhaustion of all QCA classes does.
+
+# The six-grade chain
+
+Let $G=S_3$, $K=\mathbb Z[G]$, $e$ the identity of $G$, $\Omega=\sum_{g\in G} g$, $b=\Omega-e$ and $T=b^2=e+4\Omega$. Use the untwisted pointed category and the site of class $T$ as in [@DoeFreeKernel]. Write $S=K[1/T]$ for central localization and $S^{\times,+}$ for units of positive augmentation. The augmentation $\varepsilon$ sums the coefficients and extends to $S$ since $\varepsilon(T)=25$. Write $V(K)$ for the augmentation-one units of $K$.
+
+## Specialization of the criterion
+
+Take both diagonal categories and the mixed corners to be copies of $\mathrm{Vec}_{S_3}$ with the usual ordered tensor product. Put $x=w=T$. Since $\Omega^2=6\Omega$, the inverse of $T$ over the rationals is $e-(4/25)\Omega$. Both support idempotents are therefore $e$, and centrality gives period one. Conditions 1 and 3 say precisely that $u$ and its inverse belong to $K[1/T]$. Indeed, multiplying by a power of $T$ clears the denominator on either side, and eventual integrality gives such a denominator. Dimension is augmentation, so condition 4 selects the units of positive augmentation. Thus Theorem 1 returns exactly $S^{\times,+}$ as the possible labels. Identifying the circuit classes with these labels also requires showing that circuit corrections preserve them.
+
+## Translations modulo circuits
+
+On an interval of $m$ sites the observable algebra is $\mathrm{End}_{\mathrm{Vec}_{S_3}}(T^m)$ with inclusions by tensoring with identities. A native circuit is a finite composition of layers of unitary conjugations on disjoint intervals of uniformly bounded length. The gates preserve the ordered total grade and use no auxiliary sites. A quantum cellular automaton (QCA) is an automorphism of the completed chain whose **two-sided spread** is finite. This spread is the least integer $R\ge0$ such that the map and its inverse send each interval algebra into that of the interval enlarged by $R$ sites at each end.
+
+An ordinary forward generalized translation splits each block of $m$ sites as $ZY$ and regroups it as $YZ$, moving the $Y$ leg one block to the right. Both identifications with the block are unitary and grade preserving. Write $\tau$ for the right shift by one site. Map products act rightmost first.
+
+::: {.result}
+**Theorem 2.** The subgroup generated by ordinary generalized translations inside the native circuit quotient is isomorphic to
+
+$$
+ S^{\times,+}\simeq\mathbb Z\times V(K).
+$$
+
+The numerical index has values $5^{\mathbb Z}$, with the first coordinate recording the exponent. This statement uses no general marked-cut theorem.
+:::
+
+**Proof.** A forward translation on $m$ sites with ordered factors $Y,Z$ such that $YZ=ZY=T^m$ has label $y=[Y]$. The inverse label is $z T^{-m}$. We give the details needed to justify working with labels despite the lack of a braiding.
+
+Use the moving-leg composition identity of [@DoeTranslationUnits, Section 2]. Its proof only composes specified unitary maps in their given order. In particular a product of two aligned elementary translations with factors $(U,V)$ followed by $(P,Q)$ has factors $(PU,VQ)$ on two blocks. No exchange of $U,P$ or of $V,Q$ is used in this identity. The enlargement formula carries $U$ unchanged and adds right padding to the complementary factor. The inverse uses the reversed pair followed by the inverse block shift. Two presentations on the same blocks with the same ordered factor classes differ by circuit layers, by semisimplicity and comparison of the two block identifications.
+
+To compare an ordinary shift with a translation on $m$-site blocks, use factors $T,T^{m-1}$ for the shift. These commute with all objects at the class level. Thus the two orders of composition give isomorphic factor pairs and agree modulo circuits. This is the only reordering needed to change grid origins. Consequently arbitrary finite words reduce modulo circuits to a single forward translation followed by an inverse shift of some integer length $r$. Its formal label is $y T^{-r}$ with the products taken in map multiplication order. The same reasoning works for general central sites and uses no literal equality on staggered grids.
+
+If this label is one, $y=T^r$ and $z=T^{m-r}$, with $0\le r\le m$ by augmentation. Cancellation holds because $T$ is rationally invertible. The resulting forward translation is circuit equivalent to translation by $r$ sites by block comparison. Conversely if a word is a circuit the equality of its corrected half-chain cut to a local conjugate, and the finite-window division argument of [@DoeFreeKernel] in both directions, give $T^a y=T^{a+r}g$ for an invertible grade $g$. Here choose $a$ and the right window arbitrarily large to include both cuts. In the reverse comparison an arbitrary prefix is allowed by compression to a summand of a large power. The two quotients have product of masses one, hence are single grades. The formal label therefore belongs to $G$. This does not yet identify it with $e$.
+
+All positive augmentation units arise as labels. Given $q\in S^{\times,+}$, the coefficients of $T^k q$ and $T^k q^{-1}$ are eventually positive integers, by denominator clearing and the positive regular term in $T^k=e+((25^k-1)/6)\Omega$. Their two orders of multiplication both give $T^{2k}$. Correct the resulting translation by $k$ inverse shifts.
+
+For the separation argument take $s=(12)$ and $t=(23)$ as in [@DoeFreeKernel]. Set
+
+$$
+ N_+=(e+s)t(e-s),\qquad N_-=(e-s)t(e+s),\qquad u_\pm=e+N_\pm .
+$$
+
+Each $N_\pm$ has square zero and has coefficients of both signs, all of magnitude one, on the four distinct grades $t,st,ts,sts$. Hence $u_\pm^{-1}=e-N_\pm$. In the faithful reflection representation
+
+$$
+ \rho(s)=\begin{pmatrix}1&0\\0&-1\end{pmatrix},\qquad
+ \rho(t)=\frac{1}{2}\begin{pmatrix}-1&\sqrt{3}\\\sqrt{3}&1\end{pmatrix},
+$$
+
+direct multiplication gives $\rho(u_+)=I+2\sqrt{3}E_{12}$ and $\rho(u_-)=I+2\sqrt{3}E_{21}$, where $E_{ij}$ are matrix units.
+
+Now work with the free group of formal translation words. The identity-label argument puts its label kernel inside the circuit kernel. Thus the circuit kernel has label image a **normal** subgroup of all $S^{\times,+}$ contained in the finite group $G$. Every element of this subgroup has finite orbit under conjugation by the two bicyclic units $u_+,u_-$ of [@DoeFreeKernel]. It therefore commutes with a nonzero power of each. In the faithful two-dimensional representation these are nontrivial upper and lower shears. Their common centralizer consists of scalar matrices. A group element represented by a scalar is central, hence is $e$ in $S_3$. The label image is trivial. This closes the step that mere invertible-grade ambiguity would leave open.
+
+Finally $b$ is central and invertible in $S$, of augmentation five. All positive unit augmentations are powers of five, since the scalar target is $\mathbb Z[1/25]$. For $a/T^k$ of augmentation one we have $\varepsilon(a)=25^k$, and
+
+$$
+ a T^{-k}=a-\frac{25^k-1}{6}\Omega\in K.
+$$
+
+The inverse satisfies the same statement. This proves the direct product splitting, and the numerical index is augmentation by [@JonesLim2024, Proposition 4.1]. $\square$
+
+## A size estimate and a logarithmically growing class
+
+For a unit $v\in V(K)$ define $h(v)$ to be the least $r\ge0$ for which both $T^r v$ and $T^r v^{-1}$ have nonnegative coefficients. This exists, since for either unit of augmentation one padding adds $(25^r-1)/6$ to every coefficient. For the associated class in Theorem 2 let $\ell$ denote minimum two-sided spread over native circuit corrections.
+
+::: {.result}
+**Proposition 3.** If $h(v)=0$, then $\ell(v)=0$. If $h=h(v)>0$, then
+
+$$
+ h\le\ell(v)\le 3h-1 .
+$$
+:::
+
+**Proof.** At height zero, a nonnegative class of augmentation one is exactly a single grade $g$. Choose transported leg $g$ and complement $Z=g^{-1}T$. Since $T$ is central, both orders give $T$. Label a site basis by its grade $h_0$ and copy number $i$. Use identifications
+
+$$
+ r(h_0,i)=(g,(g^{-1}h_0,i)),\qquad
+ l(h_0,i)=((h_0 g^{-1},i),g).
+$$
+
+The second is well defined since the multiplicity in $Z$ at $h_0g^{-1}$ equals that in $T$ at $g h_0g^{-1}$, hence that at $h_0$. Regrouping conjugates every site grade by $g$ and keeps the copy number. It preserves equality of total grades on any interval and has spread zero in both directions. The permutation need not itself be a native gate: grade-preserving operators and permutations normalizing their algebra are distinct notions.
+
+For positive height realize the label $v$ by a translation with exposed factor $T^k v$ and remaining factor $T^k v^{-1}$ on $2k$ sites, followed by $-k$ shifts. At a block endpoint the half-chain image of the translation exposes precisely the first factor. Use the order *shift after translation*, so its starting cut becomes $-k$. For any circuit correction of spread $R$ (meaning the corrected map has that spread), the window argument of [@DoeFreeKernel] with $a>\max(k,R)$ gives
+
+$$
+ T^{a-k}(T^k v)=T^{a-R}B
+$$
+
+for a nonnegative class $B$. Therefore $T^R v$ is nonnegative. Apply the same reasoning to the inverse class, using its own endpoint-aligned representative. The inverse of the corrected map still has spread $R$ as a bound. This proves the lower bound.
+
+For the upper bound take $k=h$. A full-block interval gains just one $2h$-site block to the right before shifting left $h$, for net enlargement $h$ at either end. The inverse uses the opposite shift before the backward translation. Enlarging an arbitrary input interval to whole blocks costs at most $2h-1$ on either side (for the inverse do this after the initial shift). Thus the result has spread at most $3h-1$. $\square$
+
+## Powers of the elementary maps
+
+For the two one-site translations $\delta_\pm$ of [@DoeFreeKernel] use transported factors $Y_\pm=b u_\pm=b-N_\pm$ and complements $Z_\pm=b u_\pm^{-1}=b+N_\pm$. These classes are nonnegative and both products equal $T$. Put $P=\delta_+^{2} \tau^{-1}$ and $Q=\delta_-^{2} \tau^{-1}$. Their labels are $u_+^2$ and $u_-^2$ since $b^2=T$.
+
+For $P$ write $v=u_+^2=e+2N_+$. For $n\ne0$ its two signed powers are $e\pm2nN_+$. The minimum coefficient of either is $-2|n|$. Therefore
+
+$$
+ h(v^n)=\left\lceil\log_{25}(12|n|+1)\right\rceil,
+ \qquad \ell([P]^n)=\Theta(\log(1+|n|)).
+$$
+
+All powers are distinct and have numerical index one. Even powers have trivial braided action by the order-two calculation in [@DoeFreeKernel].
+
+The free generators of [@DoeFreeKernel], denoted here by $H_1,H_2$ to reserve $K$ for the ring, are
+
+$$
+ H_1=PQ,\qquad H_2=P^{-1}Q^{-1}.
+$$
+
+Their labels are $u_+^2 u_-^2$ and $u_+^{-2} u_-^{-2}$ respectively. In the reflection representation both label matrices have determinant one and trace $2+(4\sqrt{3})^2=50$. Thus the matrices of their powers grow exponentially in absolute exponent. In particular these are the two products for which [@DoeFreeKernel] proves linear growth of optimized spread, whereas the single shear for $P$ gives logarithmic growth. The height gives an exact coefficient threshold. Proposition 3 leaves the exact minimum spread open in the logarithmic example. The estimate concerns distance measured by optimized spread and does not identify a word metric on the whole quotient.
+
+## What the full classification would add
+
+::: {.result}
+**Conditional corollary.** Assuming the periodic representative theorem in [@DoeMarkedCuts], the subgroup in Theorem 2 is the whole native circuit quotient for this site.
+:::
+
+Indeed in any alternating pair $YZ=T^m$, $ZY=T^m$, the mixed category has at least six simples by the rank factorization through multiplication by $Y$ followed by $Z$. The group $S_3$ acts transitively on the mixed simples by rigidity. Thus it acts freely, and a mixed simple is an equivalence since its internal end contains only the identity once. Identify the two corners by this equivalence. The residual tensor automorphism of $\mathrm{Vec}_{S_3}$ acts by a group automorphism and a two-cocycle. All group automorphisms are inner and $H^2(S_3,U(1))=0$ [@Riepel, Section 8.1]. Changing the equivalence by an invertible grade removes the inner automorphism, and a monoidal natural isomorphism removes the coboundary. The marked representative is consequently an ordinary translation up to block identifications and a shift. This proves the conditional statement. The free subgroup of [@DoeFreeKernel] needs neither this corollary nor Theorem 2.
+
+# Scope
+
+The finite test treats an already specified marked category. In particular, no general procedure for enumerating physical QCAs, solving arbitrary pentagon equations or minimizing spread is asserted. The group-ring units and their abstract group structure predate this work. The realization and separation results use the original observable net and its interval gates.
+
+This work is dedicated to the public domain under **CC0 1.0 Universal**.

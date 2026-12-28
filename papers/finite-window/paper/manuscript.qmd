@@ -1,0 +1,246 @@
+---
+title: "A finite-window integer index for a nonintegral fusion chain"
+author: "John Doe"
+date: 2026-12-27
+date-format: long
+license: CC0 1.0 Universal
+version: "1.0.0"
+collection-order: 10
+series-section: transport
+description: "An integer invariant computed from a finite inclusion matrix on a nonintegral fusion chain."
+abstract: |
+  On the $PSU(3)_4$ chain with site $X=8A+8B+8C+12D$, we construct an integer-valued topological invariant of all bounded-spread automorphisms. A finite inclusion matrix computes it, given the local action and a spread bound. The proof uses algebraic half-chains, stabilization of finite corner spaces and a rank-five module calculation. It does not require completeness of the marked-cut invariant, an identification of a DHR action with a Morita action, or analytic half-chain realization. On a previously constructed automorphism the integer has value $-1$. Its absolute value lower-bounds optimized spread.
+keywords:
+  - "quantum cellular automata"
+  - "integer index"
+  - "fusion categories"
+  - "module categories"
+bibliography: [references.bib, collection.bib]
+csl: american-mathematical-society.csl
+link-citations: true
+reference-section-title: References
+format:
+  html:
+    toc: true
+    toc-depth: 3
+    number-sections: true
+    anchor-sections: true
+    html-math-method: mathml
+    theme: cosmo
+    css: paper.css
+    include-in-header: html-head.html
+    format-links: false
+  typst:
+    toc: true
+    number-sections: true
+    section-numbering: "1.1"
+    papersize: us-letter
+    margin:
+      x: 1in
+      y: 0.75in
+    fontsize: 10pt
+    mainfont: Gelasio
+    font-paths: fonts
+    keep-typ: true
+    pdf-standard: "1.7"
+---
+
+# Statement and finite rule
+
+**Editions and artifacts** · [PDF](paper.pdf) · [Markdown](paper.md) · [Reproducibility package](../reproducibility/transport/index.html) · [Citation](CITATION.cff) · [Source package](../sources.zip) · [All papers](../index.html)
+
+Use the unitary triality-zero category of $SU(3)_4$, with simples $1,A,B,C,D$ in the order of weights $(0,0),(3,0),(0,3),(1,1),(2,2)$. Write $d$ for positive dimension and $\chi$ for the quadratic character. With $u=2\cos(2\pi/7)$ and $\eta=(-1+\sqrt{-7})/2$, their rows in this order are
+
+$$
+ d=(1,1+u,1+u,u^2+2u,u^2+u),\qquad
+ \chi=(1,\eta,\bar\eta,1,-1).
+$$
+
+We use $u^3+u^2-2u-1=0$, $\eta^2+\eta+2=0$. The fusion table is recalled below. At our self-dual site $X$, $X^2$ has full support, $d(X)=16+44u+20u^2$ and $\chi(X)=-12$.
+
+The local algebra on $(a,b]$ is $\mathrm{End}(X^{b-a})$, with tensor-identity inclusions. Let $L_a$ be the algebraic union of intervals ending at $a$. A QCA is a star automorphism of the completed chain for which the map and its inverse send each interval algebra into the algebra obtained by enlarging both ends by a common bounded number of sites. The least such radius is its spread. In particular it preserves the algebraic local union. A native finite-depth circuit is a finite product of layers. Each layer acts by conjugation by local unitaries on disjoint intervals of uniformly bounded length. No extra sites are allowed.
+
+::: {.result}
+**Theorem 1.** For any QCA $\gamma$ choose a common integer spread bound $R\ge0$. Set $a=-R$, $b=R$, $N=2R+4$, and form the finite inclusion
+
+$$
+ A_N=\mathcal A_{(a-N,a]}
+ \ \subseteq\
+ B_N=\gamma(L_0)\cap\mathcal A_{(a-N,b]} .
+$$
+
+Let $F$ be the inclusion multiplicity matrix, with rows the simple blocks of $A_N$ in the stated order and columns the simple blocks of $B_N$ in any order. Entries count copies of irreducible matrix representations, not vector-space dimensions of the blocks. Put $r=(r_0,\ldots,r_4)$ equal to the first row of $FF^{\mathsf T}$. Then $r_1=r_2$ and
+
+$$
+ H=r_0-r_1+r_3-r_4>0,\qquad
+ \nu(\gamma)=\frac{v_3(H)}{2}-R .
+$$
+
+Here $v_3$ denotes the exponent of three in a positive integer. The value $\nu(\gamma)$ is an integer independent of $R$, additive under composition, zero on circuits, and bounded in absolute value by the minimum spread in the circuit class. The map $\nu$ is onto $\mathbb Z$.
+:::
+
+This answers the request for additional invariants on this particular chain in [@JonesLim2024, Question 6.1]. It does not assert completeness of the integer.
+
+**Lemma (finite preimage).** In the notation of Theorem 1,
+$$
+ B_N=\gamma(\mathcal A_{(a-N-R,0]})\cap\mathcal A_{(a-N,b]}.
+$$
+
+**Proof.** Take an element of the target window and apply $\gamma^{-1}$. The inverse spread bound places the preimage in $(a-N-R,b+R]$. If it also belongs to $L_0$, it has a representation ending at zero with possibly a longer left prefix. Embed both descriptions in one larger interval and take the normalized partial trace over the excess left legs. This leaves the preimage unchanged on the enlarged interval and preserves the identity on its right legs beyond zero. Thus one may equivalently intersect the target window with the image of the finite source interval $(a-N-R,0]$. $\square$
+
+To compute $B_N$, impose the linear condition that the preimage belong to $\mathcal A_{(a-N-R,0]}\otimes 1_{X^{b+R}}$. The computation requires exact finite local matrices and a certified spread bound. It assumes no procedure for deciding exact zeros from noisy data.
+
+# Stabilizing an intermediate algebra
+
+**Proof of Theorem 1.** We first show that finite windows recover the spaces of matrix entries associated to a cut. We then identify the resulting module categories and construct a multiplicative quantity on inclusions.
+
+Call a cut any $P=\gamma(L_j)$. Finite lists of cuts can be placed in a common sandwich $L_a\subseteq P\subseteq L_b$ by finite spread. In this section fix such a sandwich, put $U=X^{b-a}$, $V_n=X^n$, and use the notation
+
+$$
+ P_n=P\cap\mathrm{End}(V_n U),\qquad
+ \mathrm{End}(V_n)\otimes 1_U\subseteq P_n.
+$$
+
+Here $V_n$ occupies $(a-n,a]$. Products and adjoints are those of the finite ambient stage. We use coherent associators.
+
+For $n\ge2$ decompose $V_n$ into simples. Since $P_n$ contains all matrix units on every multiplicity space of $V_n$, its $(s,t)$ rectangular corner is the full rectangular multiplicity matrix space tensored with some subspace
+
+$$
+ B_n(s,t)\subseteq\mathrm{Hom}(tU,sU).
+$$
+
+This follows by isolating and then copying each matrix entry with those matrix units. In particular the spaces are independent of bases. For $k\ge2$ the tensor unit sits inside $X^k$, so $B_n(s,t)\subseteq B_{n+k}(s,t)$ by padding and compressing to that summand. These finitely many increasing-in-the-eventual-sense spaces stabilize: choose a stage attaining the maximum dimension for each pair and then go at least two steps beyond all of them.
+
+The stable spaces are closed under composition and adjoint and contain the identities. On arbitrary objects $S,T$ extend by rectangular matrices, denoting the result by $B(S,T)\subseteq\mathrm{Hom}(TU,SU)$. Left tensoring is internal. Indeed each simple $p$ is a summand of a fixed power of $X$. Pad a stable entry and compress to $p$, then decompose $ps,pt$ using the left multiplicity matrix units. The same argument with ordinary morphisms on the new leg follows by linearity, sums and composition. Thus the category of these objects and maps, after splitting projections, is a finite semisimple left $\mathcal C$-module category $\mathcal M_P$. Finiteness follows by taking the endomorphism algebra of the sum of the five generating objects. Coherence is inherited from the ambient category.
+
+For $P\subseteq Q$ in one sandwich the entry inclusions define left-module functors $\mathcal M_P\to\mathcal M_Q$, mapping a projection to the same projection. Their composites are the direct inclusions. At the two endpoints the categories identify with the regular category. At the left this is because the intersection is just $\mathrm{End}(V_n)\otimes1_U$ (remove any extra left padding by normalized partial trace). At the right the object represented by $S$ is $SU$ with all its morphisms. Every simple occurs after sums and subobjects by rigidity. The composite from the left endpoint to the right therefore acts by right multiplication by $U$.
+
+Each $\mathcal M_P$ is indecomposable. A decomposition gives a natural family of central projections onto a proper nonzero collection of module summands. At $V_n$ in the stable tail these are nonzero and proper since $V_n$ contains every simple and the five objects generate. They commute with $P_n$ and agree under padding by module compatibility. They give a nonscalar central projection in $P$. But $P$ is isomorphic to the primitive algebraic half-chain, whose center is scalar: a central element is already at a finite stage and a sufficiently long strictly positive inclusion mixes all its simple blocks. This is a contradiction.
+
+## A uniform stabilization bound
+
+We need a bound only for $P=\gamma(L_0)$, $a=-R$, $b=R$. The algebraic half-chain is generated by intervals of length at most three. Here is the argument in this case. For $k\ge3$, $X^{k-1}$ contains every simple. Every endomorphism of $X^{k+1}$ is therefore a sum of $fg^*$ through $X^{k-1}$. Rigidity and self-duality identify each such $f$ with $(h\otimes1_X)(1_{X^{k-1}}\otimes c)$, for an endomorphism $h$ on $X^k$ and a duality cup $c$. This reduces generation to the preceding stage and the last two sites. Compare Liu–Zhao [@LiuZhao, Lemma 6.1].
+
+The image of a generator ending at $j\le-2R$ is in $L_a$. All remaining generators end at $-2R+1\le j\le0$, hence their images fit in $(a-n_0,b]$ for $n_0=2R+2$. Consequently $P$ is generated by $L_a$ and $P_{n_0}$.
+
+For $m\ge n_0+2$ let $D_m$ be generated by $\mathrm{End}(V_m)\otimes1_U$ and the padded $P_{n_0}$. Both generating algebras lie in $P_m$, so $D_m\subseteq P_m$. These algebras are nested under left padding. The rectangular entry spaces of $D_m$ are independent of $m$ in this range. In fact for each generator $f$ from $P_{n_0}$, decompose the prefix $X^{m-n_0}$ into simples. Its padding is the direct sum of $1_p\otimes f$ repeated with multiplicities. Every $p$ occurs. After decomposing $p V_{n_0}$, isolating entries and closing under composition and adjoint gives precisely the same finite set of generating entry spaces for every such $m$. More explicitly, the spaces are the smallest family containing these entries for every simple $p$ and every $f\in P_{n_0}$, together with identities, closed under linear combinations, adjoints and composable products. An entry can be isolated and moved to any copy of its source and target with the left matrix units, so any such product occurs. Conversely, expanding a product of padded generators and left matrix units produces only sums of such products. Extra copies introduce no new entries.
+
+The union of the $D_m$ is $P$. If an element of $P_m$ lies in a later $D_j$, go further so that $X^{j-m}$ contains the unit. Compression onto that prefix summand recovers its entries in the common spaces, hence the element is already in $D_m$. This proves $P_m=D_m$ and the asserted bound $N=n_0+2$. This bound concerns stabilization of **entry spaces**, not equality of successive matrix algebras.
+
+# Why the intermediate modules are regular
+
+We give the rank argument explicitly, so this proof need not assume the earlier analytic realization theorem. The level-four rules [@DoeIndexOne; @Coxeter] are
+
+$$
+\begin{aligned}
+ A^2&=B+D,& B^2&=A+D,&AB&=1+C,\\
+ AC&=A+C+D,&BC&=B+C+D,\\
+ AD&=B+C,&BD&=A+C,\\
+ C^2&=1+A+B+2C+D,&CD&=A+B+C+D,&D^2&=1+C+D .
+\end{aligned}
+$$
+
+The two character rows jointly identify the rational ring with the product of a cubic field and a quadratic field. Indeed their five coordinate rows on $1,u,u^2,1,\eta$ have absolute determinant seven. Since both evaluations of $X$ are nonzero, multiplication by $U$ is invertible over $\mathbb Q$. The factorization of multiplication by $U$ through $K_0(\mathcal M_P)$ gives rank at least five.
+
+Let $M$ be the action matrix of $A$ on the simple basis of $\mathcal M_P$. Reciprocity and commutativity make $M$ normal with $B$ acting by its transpose. The sixth power of $A$ has full support, hence $M$ is primitive by indecomposability. Its Perron eigenvalue is $1+u$, as follows by acting on the sum of the module simples with the positive regular dimension element. The irreducible factors for $A$ in the two fields and Perron simplicity give characteristic polynomial
+
+$$
+ (t^3-2t^2-t+1)(t^2+t+2)^j,\qquad j\ge1.
+$$
+
+The trace is $2-j$, so $j=1$ or $2$. The traces of $M^2$ and $MM^{\mathsf T}$ are $6-3j$ and $6+4j$. Thus the mean squared row norm is two. Some row has squared norm one since otherwise every row would have two ones and the Perron root would be two. Primitivity excludes both a zero row and a row supported only on its own diagonal, since neither could reach another index under any power. Thus a row $a$ of squared norm one has its sole one in a column $b\ne a$. Column $a$ has the same norm by normality.
+
+If reciprocated, this edge contradicts the zero trace of $M^2$ at $j=2$. At $j=1$ row and column $a$ would coincide. Comparing row $a$ of $MM^{\mathsf T}$ and $M^{\mathsf T}M$ then forces row and column $b$ to coincide too. Hence $M-M^{\mathsf T}$ would be supported on three indices and have squared Frobenius norm $2(10-3)=14$. Seven cannot be a sum of three integer squares modulo eight. Thus $(M^2)_{aa}=0$. From the product table all nonunit simples have zero diagonal at $a$. Equivalently $\mathrm{Hom}(s a,a)$ is zero except for the unit where it has dimension one. In fact $\mathrm{Hom}(sa,ta)\simeq\mathrm{Hom}(\bar t s a,a)$ has dimension $\dim\mathrm{Hom}(s,t)$ by the preceding multiplicities. Tensoring with $a$ is faithful by rigidity, hence fully faithful. Its image is closed under summands and the action. By rigidity no other simple can connect to that image in either direction, and indecomposability gives essential surjectivity. This proves regularity. The argument is the based-module calculation of [@DoeRankFive].
+
+# An intrinsic multiplicative quantity on cut inclusions
+
+For a tower of intermediate cuts choose a common sandwich and regular identifications as above, using the ordinary identifications at the endpoints. A module functor between regular left modules is tensoring on the right by its value on the unit, by the module constraint. For $P\subseteq Q$ denote this object by $Z_{PQ}$, or $Z$ when fixed. Composites correspond to ordered products. In particular each $Z$ is a factor of $U$, so $\chi(Z)$ is nonzero. At all sufficiently late stages the inclusion has the form
+
+$$
+ \mathrm{End}(V)\ \subseteq\ \mathrm{End}(VZ),\qquad
+ V=X^n Y,\quad Y=Z_{L_a P}.
+$$
+
+These identifications intertwine left padding: the maps from the left endpoint and the inclusion to $Q$ are module functors, and their natural unitary constraints give the displayed models simultaneously. In particular composition of the chosen identifications on the two edges supplies the identification on the composite. Nothing requires those choices in different sandwiches to agree.
+
+We now eliminate the choices. Let $k(P,Q)=\dim_{\mathbb C}(P'\cap Q)$ using the **algebraic** relative commutant. Then
+
+$$
+ k(P,Q)=\dim_{\mathbb C}\mathrm{End}(Z).
+$$
+
+Indeed a relative commutant element represented at the indicated stage is $f\in\mathrm{End}(VZ)$. At a later stage $1_T\otimes f$ commutes with $\mathrm{End}(TV)$ on the first legs, for every sufficiently long $T=X^m$. Compress to an isometric copy of $\bar V$ inside $T$ (available by Perron growth). The resulting $1_{\bar V}\otimes f$ commutes with the cup projection onto the unit in $\bar V V$. It therefore sends the cup tensored with $1_Z$ to the cup tensored with some $g\in\mathrm{End}(Z)$. For a coevaluation $c:1\to\bar V V$ the map $f\mapsto(1_{\bar V}\otimes f)(c\otimes1_Z)$ is injective even for reducible $V$: tensor on the left by $V$ and contract the adjacent $V\bar V$ pair using the matching evaluation. Hence $f=1_V\otimes g$. Conversely such endomorphisms commute at every later stage. Padding preserves this identification.
+
+For the second scalar use the unique tracial state (positive normalized trace) of $P$. Indeed $P$ is star isomorphic to an algebraic half-chain. At stage $n\ge 2$ its trace weights on minimal projections form a nonnegative vector $w_n$ with $w_n=N_X w_{n+1}$, where $(N_X)_{st}=[Xs:t]$. Since $X^2$ has full support, $N_X^2$ is strictly positive. By Perron–Frobenius the intersection of the cones $N_X^m\mathbb R_{\ge 0}^5$ over all $m\ge 0$ is the dimension ray. Normalization therefore forces $w_n(s)=d(s)/d(X)^n$. Star isomorphisms preserve this state. Set $D(P,Q)$ equal to the trace dimension of the finitely generated projective right $P$ module $Q$. This means the sum of diagonal traces of a representing matrix idempotent. It is independent of its presentation by cyclicity. We verify existence and compute the number, without using a von Neumann completion.
+
+At a sufficiently large stage, bending the last $Z$ leg identifies the right $\mathrm{End}(V)$ module $\mathrm{End}(VZ)$ with $\mathrm{Hom}(V,VZ\bar Z)$. Choose a finite frame of maps $\xi_i:V\to VZ\bar Z$ with $\sum_i \xi_i\xi_i^*=1$, using full support of $V$. At the next stage the padded frame has Gram projection with entries $1_X\otimes(\xi_i^*\xi_j)$. This is exactly the inclusion of the previous projection, and bending the final leg commutes with padding. Thus the frame remains a frame at every later stage. The coefficient map $f\mapsto(\xi_i^* f)_i$ and its inverse on the Gram projection thus identify the algebraic limit module with the range of $(\xi_i^*\xi_j)$ over $P$. The normalized categorical trace on $\mathrm{End}(V)$ gives the trace of $P$: it is positive, normalized and compatible with padding, so uniqueness of the tracial state applies. Cyclicity yields
+
+$$
+ D(P,Q)=\frac{\sum_i\mathrm{Tr}_V(\xi_i^*\xi_i)}{d(V)}
+       =\frac{d(VZ\bar Z)}{d(V)}=d(Z)^2 .
+$$
+
+In particular this scalar belongs to $\mathbb Z[u]$. Write it uniquely as $a_0+a_1 u+a_2 u^2$. Define
+
+$$
+ H(P,Q)=\frac{7k(P,Q)-5a_0+4a_1-6a_2}{2}.
+$$
+
+To check this formula, for any self-dual class $T$ with $d(T)=a_0+a_1u+a_2u^2$, evaluate on $1,A+B,C,D$ to obtain
+
+$$
+ 7[1](T)=5a_0-4a_1+6a_2+2\chi(T),
+$$
+
+where $[1]$ means unit multiplicity. Apply to $T=Z\bar Z$. We obtain $H(P,Q)=\chi(Z)\overline{\chi(Z)}$, a positive integer. For a tower $P\subseteq Q\subseteq S$ choose one sandwich for all three. Multiplication of the corresponding module functors proves
+
+$$
+ H(P,S)=H(P,Q) H(Q,S).
+$$
+
+The two intrinsic scalar formulas show that $H$ is independent of choices and invariant under every common QCA transport, including a change of sandwich. This is the key descent step. In particular the proof does not compare independently chosen categorical equivalences across different presentations.
+
+# From a cut quantity to an integer
+
+Let $h(P,Q)=v_3(H(P,Q))/2$ on inclusions. The polynomial $t^2+t+2$ has no root modulo three. For integers $r,s$ not both divisible by three the norm $r^2-rs+2s^2$ is nonzero modulo three. Removing the common power of three shows $h(P,Q)$ is a nonnegative integer. It is additive on nested cuts and $h(L_i,L_j)=j-i$ for $i\le j$ because $\chi(X)=-12$.
+
+For any two cuts, nested or otherwise, define
+
+$$
+ c(P,Q)=h(B,P)-h(B,Q)
+$$
+
+using any common lower cut $B$. Such cuts exist. Refining below two choices proves independence. Then $c(P,Q)+c(Q,S)=c(P,S)$ and common QCA transport preserves $c$. In particular
+
+$$
+ \nu(\gamma)=c(\gamma L_0,L_0)
+$$
+
+is additive by inserting the cut $\gamma L_0$ between $\gamma\beta L_0$ and $L_0$. A circuit maps $L_0$ to $vL_0v^*$ for a single local unitary $v$: only one gate crosses in each layer and previously accumulated gates stay local. Conjugation by $v$ fixes a sufficiently deep lower cut, proving $\nu=0$ on circuits. The sandwich $L_{-R}\subseteq\gamma L_0\subseteq L_R$ now gives $-R\le\nu(\gamma)\le R$ and the same bound after minimizing over circuit corrections.
+
+At $N=2R+4$ the two finite algebras of Theorem 1 already give the stable entry spaces. The inclusion matrix has entries $F_{st}=[sZ:t]$ up to permutation of target blocks. All blocks occur since the source has full support. Reciprocity gives $(FF^{\mathsf T})_{1,s}=[Z\bar Z:s]$. In particular $r_1=r_2$ by duality, and evaluating $\chi$ gives exactly the integer $H$ in the statement. Choosing $B=L_{-R}$ gives the prescribed normalization. Finally, ordinary right translation $\tau$ sends $L_0$ to $L_1$, so $\nu(\tau)=1$. This proves surjectivity and completes the proof of Theorem 1. $\square$
+
+## Evaluation
+
+Take $Y=2(1+C)$ and $Z=A+B+2D$. The fusion table gives
+$$
+ YZ=2(4A+4B+4C+6D)=X.
+$$
+We have $d(Y)=d(Z)=2+4u+2u^2$ and $\chi(Y)=4$. Let $\delta$ be the generalized right shift exposing the leg $Y$ of this factorization. Its half-chain extends $L_0$ by $Y$ after site zero [@JonesLim2024, proof of Proposition 4.1]. At the algebraic level the shifted full blocks ending there are cofinal among finite intervals ending at the exposed leg. Thus
+$$
+ \nu(\delta)=h(L_0,\delta L_0)=v_3(|\chi(Y)|^2)/2=0.
+$$
+
+For $\alpha=\delta^2\tau^{-1}$ we obtain $\nu(\alpha)=-1$. Hence every representative of the circuit class of $\alpha^n$ has spread at least $|n|$. For the upper bound, the alternating-leg rule [@DoeIndexOne, Section 5] enlarges an interval only one site to the right under $\delta$ and only one site to the left under $\delta^{-1}$. Thus $\delta^2\tau^{-1}$ sends $(a,b]$ into $(a-1,b+1]$, and $\tau\delta^{-2}$ does the same. Iteration gives spread at most $|n|$ for $\alpha^n$, proving equality for the minimum throughout the circuit class.
+
+The monoidal relabeling issue here is avoided by using two intrinsic inclusion scalars. Under the fuller marked description the quadratic component of a cut class gives the same normalization [@DoeMarkedCuts, Appendix]. The argument above establishes the formula without assuming that classification. The integer alone is not complete: $\delta$ has value zero and nonunit numerical index. The construction does not classify arbitrary fusion categories.
+
+# Dependencies, verification and scope
+
+For the calculator, write $N_X$ for the fusion matrix of $X$ in the row convention and $G$ for the remaining inclusion into the outer window. Transitivity gives $FG=N_X^{2R}$. Hence $F$ must be nonsingular and $F^{-1}N_X^{2R}$ nonnegative integral. A common permutation of the intermediate blocks must also make the two matrices right multiplication by positive classes. The evaluator checks these necessary conditions. It does not establish the existence of a QCA of the supplied spread from a matrix alone.
+
+The stable-space and common-sandwich proofs use compression from later stages, extension from the finite corners to the module category, and compatibility of right module frames with inclusions. The accompanying code tests the extraction rule on factorized finite models, not arbitrary infinite automorphisms. Complexity may grow exponentially with the spread, and precision sufficient for exact multiplicity decisions is essential.
+
+Earlier symmetry-character indices [@Gong; @Zhang] already distinguished flows invisible to dimension for finite-group systems. This paper makes no claim of priority for that idea. We extend the calculation to the intrinsic arithmetic of arbitrary cuts for the specified nonintegral chain.
+
+This work is dedicated to the public domain under **CC0 1.0 Universal**.

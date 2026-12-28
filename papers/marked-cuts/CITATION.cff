@@ -1,0 +1,24 @@
+cff-version: 1.2.0
+message: Please cite the article in preferred-citation.
+title: A marked cut invariant for fusion chains modulo finite-depth circuits Reproducibility Package
+type: software
+authors:
+  - family-names: Doe
+    given-names: John
+version: 1.0.0
+date-released: 2026-12-27
+license: CC0-1.0
+abstract: A marked linking category and a normalized cut class give a classification modulo native circuits.
+keywords:
+  - fusion categories
+  - circuit equivalence
+  - Grothendieck groups
+  - quantum cellular automata
+preferred-citation:
+  type: article
+  authors:
+    - family-names: Doe
+      given-names: John
+  title: A marked cut invariant for fusion chains modulo finite-depth circuits
+  date-published: 2026-12-27
+  abstract: A marked linking category and a normalized cut class give a classification modulo native circuits.

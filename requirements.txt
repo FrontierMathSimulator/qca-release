@@ -1,0 +1,4 @@
+sympy==1.14.0
+pypdf==6.10.0
+cffconvert==2.0.0
+

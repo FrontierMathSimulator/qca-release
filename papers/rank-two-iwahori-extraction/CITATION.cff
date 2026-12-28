@@ -1,0 +1,24 @@
+cff-version: 1.2.0
+message: Please cite the article in preferred-citation.
+title: Attracting-Line Extraction and Complete Digit Systems in Rank-Two Iwahori Orders Reproducibility Package
+type: software
+authors:
+  - family-names: Doe
+    given-names: John
+version: 1.0.0
+date-released: 2026-12-27
+license: CC0-1.0
+abstract: Attracting lines and exact digit systems in rank-two orders over discrete valuation rings.
+keywords:
+  - Iwahori orders
+  - projective digit systems
+  - Smith normal form
+  - discrete valuation rings
+preferred-citation:
+  type: article
+  authors:
+    - family-names: Doe
+      given-names: John
+  title: Attracting-Line Extraction and Complete Digit Systems in Rank-Two Iwahori Orders
+  date-published: 2026-12-27
+  abstract: Attracting lines and exact digit systems in rank-two orders over discrete valuation rings.

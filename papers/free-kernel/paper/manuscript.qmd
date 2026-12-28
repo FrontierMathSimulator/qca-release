@@ -1,0 +1,209 @@
+---
+title: "A free group invisible to the numerical index and braided action"
+author: "John Doe"
+date: 2026-12-27
+date-format: long
+license: CC0 1.0 Universal
+version: "1.0.0"
+collection-order: 9
+series-section: transport
+description: "A free subgroup in the joint kernel of numerical index and braided action on a six-grade chain."
+abstract: |
+  On one homogeneous fusion chain in the category of $S_3$-graded Hilbert spaces we construct two QCAs of spread two. Every word has numerical index one and trivial braided DHR action. For each nonempty reduced word of length $n$, the minimum spread over all native finite-depth circuit corrections is strictly greater than $(n+1)/2$ and at most $2n$. The resulting joint kernel contains a nonabelian free group. In particular no family of abelian-valued homomorphisms can complete the two familiar invariants on this chain. The proof uses explicit group-ring units, an elementary window argument and a real two-dimensional representation.
+keywords:
+  - "nonabelian transport"
+  - "free groups"
+  - "integral group rings"
+  - "quantum cellular automata"
+bibliography: [references.bib, collection.bib]
+csl: american-mathematical-society.csl
+link-citations: true
+reference-section-title: References
+format:
+  html:
+    toc: true
+    toc-depth: 3
+    number-sections: true
+    anchor-sections: true
+    html-math-method: mathml
+    theme: cosmo
+    css: paper.css
+    include-in-header: html-head.html
+    format-links: false
+  typst:
+    toc: true
+    number-sections: true
+    section-numbering: "1.1"
+    papersize: us-letter
+    margin:
+      x: 1in
+      y: 0.75in
+    fontsize: 10pt
+    mainfont: Gelasio
+    font-paths: fonts
+    keep-typ: true
+    pdf-standard: "1.7"
+---
+
+# The statement and its significance
+
+**Editions and artifacts** · [PDF](paper.pdf) · [Markdown](paper.md) · [Reproducibility package](../reproducibility/transport/index.html) · [Citation](CITATION.cff) · [Source package](../sources.zip) · [All papers](../index.html)
+
+For a quantum cellular automaton (QCA) $\gamma$ write $\ell([\gamma])$ for its minimum two-sided spread modulo finite-depth circuits. Use the original local interval algebras, without ancillary sites, coarse equivalence, or quotient by translations. Let $\mathcal C=\mathrm{Vec}_{S_3}$ with the trivial associator, using finite-dimensional Hilbert spaces. A site $T$ has a multiplicity vector in $\mathbb N[S_3]$. The local algebra on $m$ sites is $\mathrm{End}_{\mathcal C}(T^m)$ with tensor-identity inclusions. A gate must preserve the ordered total product grade. No braiding is available or used.
+
+Write $e$ for the group identity, $\Omega$ for the sum of all six group elements, and take the homogeneous site with class
+
+$$
+ T=e+4\Omega .
+$$
+
+We use the same letter for an object and its class when the operation is unambiguous. This site is self-dual, contains all six simples, and has mass $25$. A QCA is a star automorphism of the completed chain such that both it and its inverse take each interval algebra into the algebra of the interval enlarged by a fixed number of sites at either end. Its spread is the least such number. Circuits are finite compositions of layers of local unitary conjugations on disjoint intervals of uniformly bounded length, with no assumption of periodicity. They form a normal subgroup: a QCA carries a layer to commuting gates with enlarged supports of bounded overlap, which can be colored into finitely many disjoint layers.
+
+::: {.result}
+**Theorem.** There are translation-invariant QCAs $H,K$ on this chain such that, for every reduced word $w$ of length $n\ge1$ in these two letters and their inverses,
+
+$$
+ \operatorname{Ind}(w)=1,\qquad \mathrm{DHR}(w)=1,\qquad
+ \frac{n+1}{2}<\ell([w])\le 2n.
+$$
+
+In fact $\ell([w])\ge(n+1)\log(4\sqrt3-1)/\log25$. In particular both generators have optimized spread exactly two.
+:::
+
+Jones–Lim Question 6.1 [@JonesLim2024] asks in part whether the numerical index and the braided DHR action together distinguish QCAs modulo finite-depth circuits. The appendix of our companion paper [@DoeIndexOne] explains how the earlier bilayer construction of Gong, Sünderhauf, Schuch and Cirac yields a negative answer on a pointed chain. Here we exhibit a nonabelian free subgroup of the joint kernel on a single chain and bound the minimum spread of every reduced word from both sides.
+
+A homomorphism to any abelian group annihilates $HKH^{-1}K^{-1}$, while its minimum spread is at least five by the refined estimate below. Thus **even adjoining every abelian-valued homomorphism to the numerical and DHR invariants cannot give completeness**. More generally no finite collection of finite-group invariants suffices alongside those two: a homomorphism from this infinite free subgroup to a finite product of finite groups has nontrivial kernel. The assertion concerns this fixed chain. On regular finite-group presentations different results apply [@JonesSchatzWilliamson2026; @MaLiCheng2026].
+
+# Bicyclic units become short local maps
+
+Take $s=(12), t=(23)$. Define
+
+$$
+ N_+=(e+s)t(e-s),\qquad N_-=(e-s)t(e+s),
+ \qquad u_\pm=e+N_\pm,\qquad b=\Omega-e.
+$$
+
+The signs label the two constructions, not inverse elements. We have $N_\pm^2=0$, so $u_\pm^{-1}=e-N_\pm$. Each $N_\pm$ has zero augmentation and four distinct nonidentity terms with coefficients $1$ or $-1$. In particular
+
+$$
+ Y_\pm=b u_\pm=b-N_\pm,\qquad Z_\pm=b u_\pm^{-1}=b+N_\pm
+$$
+
+are nonnegative integral objects, each of mass five. The central element $b$ squares to $T$, so $Y_\pm Z_\pm=Z_\pm Y_\pm=T$. This is the only interchange needed. Bicyclic units and free pairs in integral group rings are classical [@Bicyclic]. The step here is to turn them into positive local factors and to estimate their cost in the circuit quotient.
+
+For each sign choose grade-preserving unitaries $r:T\to YZ$, $\lambda:T\to ZY$. One can match ordered basis vectors separately in each grade. Let $\delta$ take input blocks through $\lambda$ and regroup through $r^{-1}$, leaving the $Z$ leg in the same cell and moving the $Y$ leg one cell right. On an interval of length $m$, the image of $f$ is
+
+$$
+ (r^{-1})^{\otimes(m+1)}
+ (1_Y\otimes (\lambda^{\otimes m})f(\lambda^{\otimes m})^*\otimes1_Z)
+ r^{\otimes(m+1)}
+$$
+
+on the interval extended one site right. The two groupings of the alternating path are cofinal. Thus these formulas respect inclusions, and the inverse extends one site left. The maps commute with ordinary right translation $\tau$. Exchanging $r,\lambda$ and $Y,Z$ gives $\delta'=\tau\delta^{-1}$ by undoing the regrouping.
+
+Define $P=\delta_+^2\tau^{-1}$ and $Q=\delta_-^2\tau^{-1}$. They have spread at most one. Their inverses use the same square-and-shift formula with the complementary translations. Finally set
+
+$$
+ H=PQ,\qquad K=P^{-1}Q^{-1}.
+$$
+
+Map products act rightmost first. The inverse of $H$ is $Q^{-1}P^{-1}$, not $K$ as a formal word. Each $\delta$ has index five by [@JonesLim2024, Proposition 4.1], while $\tau$ has index 25. Thus $P,Q$ and all their words have index one.
+
+By [@JonesDHR2023, Theorem 4.19 and Corollary 4.22] the braided action is a homomorphism to the braided autoequivalence group of the center, taken up to monoidal natural isomorphism. Nikshych–Riepel [@Riepel, Section 8.1, Eq. (34)] compute the ordinary braided autoequivalence group for this center to have order two. The unitary classes inject into the ordinary classes. Indeed, for a monoidal natural isomorphism between unitary tensor functors, its componentwise polar unitary is natural. It is monoidal because the tensorators are unitary and the positive square root of a tensor product of positive invertible maps is the tensor product of their positive square roots. Thus every element in the unitary group squares to the identity, which is all we need. Therefore $P$ and $Q$ have the same braided action, namely the inverse action of $\tau$. Both $H$ and $K$ have trivial action. This argument does not require deciding the action of $\tau$.
+
+# A finite-window obstruction
+
+Let $L_j$ denote the algebraic union of all local algebras ending at $j$. A circuit sends $L_0$ to a conjugate by a single local unitary. In one layer only the gate crossing the cut matters; at the next layer the already accumulated unitary is still local. This does not claim a single implementer for the circuit on the entire chain.
+
+We first prove the finite-window comparison used for a single map in [@DoeIndexOne]. Suppose that for powers $E$ of the primitive site and nonzero suffixes $F,M,C$, a fixed unitary $V:EF\to MC$ has
+
+$$
+ (1_D\otimes V)(\mathrm{End}(DE)\otimes 1_F)(1_D\otimes V)^*
+ \subseteq \mathrm{End}(DM)\otimes1_C
+$$
+
+for every sufficiently long prefix $D=T^p$. Then $M\simeq E B$ for some object $B$. Indeed, stripping the final identity gives homomorphisms $\phi_D$ compatible with extending the prefix on the left and identical on its algebra. Choose a long power $J$ and isometries $\eta:1\to EJ$, $\eta':1\to JE$ using a dual of a simple summand of $E$. Let $B$ be the image object of $\phi_J(\eta'(\eta')^*)$. In $\mathrm{End}(EJE)$ the projections $1_E\otimes \eta'(\eta')^*$ and $\eta\eta^*\otimes1_E$ are equivalent via $(\eta\otimes1_E)(1_E\otimes(\eta')^*)$. Their images at prefix $EJ$ cut out $EB$ and $M$. This proves the assertion without commuting any factors.
+
+Now consider a word $W$ of length $k$ in $P,Q$ and their inverses. Write $U$ for the **ordered** product obtained by replacing the letters by $u_+^2,u_-^2,u_+^{-2},u_-^{-2}$ respectively. We claim
+
+$$
+ \ell([W])\le R \quad\Longrightarrow\quad T^R U\in\mathbb N[S_3].
+$$
+
+## Keeping the order of the moving legs
+
+Move all correcting translations to the right. The remaining $2k$ elementary moves, including complementary ones when necessary, act on $L_{-k}$. A suffix split of length $j$ is a fixed unitary $V_j:T^j\to M_j C_j$. It describes the union with variable algebra $\mathrm{End}(T^p M_j)$ padded by the identity of $C_j$, with the prefix of length $p$ ending at $-k$. Start with the empty split. Prepending an elementary move with $r,\lambda$ as its two identifications gives
+
+$$
+ V_{j+1}=(1_Y\otimes(V_j(\lambda^{-1})^{\otimes j})\otimes1_Z)
+ r^{\otimes(j+1)} .
+$$
+
+Indeed after using the input identification on the old prefix the variable part is $1_Y\otimes\mathrm{End}(((ZY)^p)M_j)$ with the remaining right identities. The resulting stages are cofinal in the cut ending in $Y M_j$: each is included in the full corresponding stage and each full stage fits in the next displayed one by padding on the left by $YZ$. Thus the new factors are $Y M_j,C_j Z$ in that order. For a complementary move, use its own transported and remaining objects. Induction gives the final left object $M_{2k}=b^{2k}U=T^k U$ as a group-ring class. We moved only central $b$ factors.
+
+## Comparing with a circuit correction
+
+Let $\gamma$ represent the class of $W$ and have spread at most $R$. Then $\gamma=W\mathcal F$ for some circuit $\mathcal F$, so $L_{-R}\subseteq\gamma(L_0)=vW(L_0)v^*$ for a local unitary $v$. Choose a window $(-a,a]$ containing its support, with $a>\max(k,R)$. In this window the initial word on the left is $E=T^{a-R}$. On the other side it is $M=T^{a-k} M_{2k}$, of class $T^a U$. Both descriptions use the same window for every left prefix. Explicitly, take $F=T^{a+R}$ and $C=C_{2k}T^{a-k}$. The identifying unitary is
+
+$$
+ V=(1_{T^{a-k}}\otimes V_{2k}\otimes1_{T^{a-k}})v^*:EF\longrightarrow MC .
+$$
+
+It is independent of the prefix length. Inclusion of the unions gives the comparison at each finite prefix: if a longer prefix is needed, take normalized partial trace over the extra left legs. It removes the padded identities and preserves the rightmost identity. For graded Hilbert spaces this is the ordinary partial trace, which preserves the grading on the surviving legs.
+
+The comparison gives $T^a U=T^{a-R}[B]$. Since $T^{-1}=e-(4/25)\Omega$ in the rational algebra, this proves the claim. In particular every unitary group representation $\rho$ gives
+
+$$
+ \|\rho(T^R U)\|\le \varepsilon(T^R U)=25^R
+$$
+
+by the triangle inequality. Here $\varepsilon$ is the sum of coefficients.
+
+# Free words and spread
+
+Use the real orthogonal representation
+
+$$
+ \rho(s)=\begin{pmatrix}1&0\\0&-1\end{pmatrix},
+ \qquad
+ \rho(t)=\frac12\begin{pmatrix}-1&\sqrt3\\\sqrt3&1\end{pmatrix}.
+$$
+
+These reflections satisfy the presentation of $S_3$ and have no common fixed vector. Hence $\rho(\Omega)=0$ and $\rho(T)=I$. The two squared units become
+
+$$
+ A_+=\rho(u_+^2)=\begin{pmatrix}1&4\sqrt3\\0&1\end{pmatrix},
+ \qquad
+ A_-=\rho(u_-^2)=\begin{pmatrix}1&0\\4\sqrt3&1\end{pmatrix}.
+$$
+
+The four letters $H,K,H^{-1},K^{-1}$ therefore give $A_+A_-,A_+^{-1}A_-^{-1},A_-^{-1}A_+^{-1},A_-A_+$. In a reduced word, equal adjacent shear types at a letter boundary have exponents of the same sign. Opposite exponents of the same type would make the neighboring letters inverses. Each letter has two different types. Merging consecutive equal types therefore leaves at least $2n-(n-1)=n+1$ alternating nonzero shear powers.
+
+Start on the coordinate vector whose entry is read by the rightmost shear. At each step the coordinate being read has the larger absolute value. The updated coordinate has absolute value at least $4\sqrt3-1$ times that value, by the reverse triangle inequality. Alternation restores the induction hypothesis for the next step. Thus
+
+$$
+ 25^R\ge \|\rho(U)\|\ge (4\sqrt3-1)^{n+1}>5^{n+1}.
+$$
+
+This proves the lower bound. The defining word has spread at most $2n$, giving the upper bound. No nonempty reduced word is a circuit; applying the same result to the quotient of two words distinguishes their classes. In particular the generators themselves have minimum spread exactly two. $\square$
+
+## Sharper bound for a given word
+
+Set $c=4\sqrt3$ and let $m$ count the merges in the reduced word. No shear can merge twice since its partner inside the same letter has the other type. There are $2n-2m$ single shears and $m$ double shears. A double updates the dominant magnitude by a factor of at least $2c-1$. The same induction gives
+
+$$
+25^R\ge(c-1)^{2n-2m}((2c-1)^m)
+\ge(c-1)^2(2c-1)^{n-1},
+$$
+
+where the second inequality uses $m\le n-1$ and $(c-1)^2>2c-1$. In the commutator $HKH^{-1}K^{-1}$ the shear sequence is $A_+ A_- A_+^{-1} A_-^{-1} A_-^{-1} A_+^{-1} A_- A_+$, with one merge. Thus $25^R\ge(c-1)^6(2c-1)>35^3\cdot12>25^4$, so the minimum spread lies between five and eight inclusive. We do not claim the lower endpoint is attained.
+
+## Consequences and scope
+
+There are at least $4\cdot3^{n-1}$ distinct joint-kernel classes with representatives of spread at most $2n$. The two-sided bounds quantify how spread grows in this free subgroup. One may also restrict to its commutator subgroup to obtain nontrivial classes invisible to every abelian-valued homomorphism. No claim is made that the whole QCA group is free.
+
+The input is an **untwisted pointed but noncommutative** fusion ring. It is not the regular site in $\mathrm{Rep}(S_3)$. The result is specific to finite-depth gates in the original observable net. Allowing arbitrary ancillas, changing the observable algebras or declaring translations trivial changes the question. The examples use unitary grade-preserving identifications, and the proof works for every such choice. There is no assertion of a lower bound against approximation or against a stabilized circuit model.
+
+The finite tests verify the group algebra, the existence of grade-wise unitary identifications, the order of the inverse factorizations and many exact word bounds. They do not certify the infinite-net step. The operator-algebra inputs for the two conventional invariants are [@JonesLim2024; @JonesDHR2023; @Riepel]. The noncircuit obstruction itself uses only the window proof and the two matrices.
+
+This work is dedicated to the public domain under **CC0 1.0 Universal**.

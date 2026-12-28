@@ -1,0 +1,242 @@
+---
+title: "Recurring cuts and two-sided factorizations of fusion spin chains"
+author: "John Doe"
+date: 2026-12-27
+date-format: long
+license: CC0 1.0 Universal
+version: "1.0.0"
+collection-order: 3
+series-section: chains
+description: "An isomorphism criterion from alternating factorizations and a rank obstruction at a single cut."
+abstract: |
+  We give a characterization of the existence of bounded-spread isomorphisms of primitive fusion spin chains, and of their possible numerical transport ratios. After finite blocking, the two site objects must be the two products of a single alternating pair in a unitary linking category. Conversely, regrouping such a pair gives an isomorphism. For the forward implication we compare half-chain factors in one tracial completion, remove homogeneous tails by explicit equivalence bimodules, and use recurrence of bounded objects. No translation covariance, braiding, self-duality or uniqueness of the module category is imposed. We also obtain a one-cut rank obstruction and a criterion for abelian pointed sites with trivial translation stabilizer.
+keywords:
+  - "quantum cellular automata"
+  - "linking categories"
+  - "Connes fusion"
+  - "subfactors"
+bibliography: [references.bib, collection.bib]
+csl: american-mathematical-society.csl
+link-citations: true
+reference-section-title: References
+format:
+  html:
+    toc: true
+    toc-depth: 3
+    number-sections: true
+    anchor-sections: true
+    html-math-method: mathml
+    theme: cosmo
+    css: paper.css
+    include-in-header: html-head.html
+    format-links: false
+  typst:
+    toc: true
+    number-sections: true
+    section-numbering: "1.1"
+    papersize: us-letter
+    margin:
+      x: 1in
+      y: 0.75in
+    fontsize: 10pt
+    mainfont: Gelasio
+    font-paths: fonts
+    keep-typ: true
+    pdf-standard: "1.7"
+---
+
+# Statement
+
+**Editions and artifacts** · [PDF](paper.pdf) · [Markdown](paper.md) · [Reproducibility package](../reproducibility/chains/index.html) · [Citation](CITATION.cff) · [Source package](../sources.zip) · [All papers](../index.html)
+
+Let $\mathcal C,\mathcal D$ be unitary fusion categories, and let $X,W$ be primitive objects of dimension greater than one in the respective categories. Primitive means that one fixed positive power contains every simple object. The interval algebra on $n$ sites is $\mathrm{End}(X^n)$, with tensor-identity inclusions on both sides. An isomorphism here is a unital star isomorphism of completed two-sided chains such that it and its inverse increase every interval by at most a fixed number of sites at either end. We address existence and numerical ratios, leaving classification of individual maps up to circuits separate.
+
+A **linking category** will mean a rigid semisimple unitary 2-category with two labelled objects, simple identity arrows, finite-dimensional morphism spaces and finitely many simple arrows up to isomorphism. Its endomorphism categories are identified unitarily and monoidally with $\mathcal C,\mathcal D$. Equivalently these are the corners of a two-component unitary multifusion category. Arrows compose left to right. Write $\bar Y$ for a dual. Define the size of a nonzero $0$-to-$1$ arrow by $|Y|=\sqrt{d_{\mathcal C}(Y\bar Y)}$.
+
+For an isomorphism from the $W$ chain to the $X$ chain, put $A_i$ for the $X$ left half-chain factor ending at $i$ and $B_i$ for the image of the corresponding $W$ half-chain. Its transport ratio at zero is the positive square root of $[B_0:L]/[A_0:L]$ for a common sufficiently deep lower half-chain $L$.
+
+::: {.result}
+**Theorem 1.** The chains are bounded-spread isomorphic if and only if in some linking category there are arrows $Y:0\to1$, $Z:1\to0$ and an integer $m>0$ with
+
+$$
+ YZ\simeq X^m,\qquad ZY\simeq W^m .
+$$
+
+In that case $d(X)=d(W)=d$. The set of transport ratios is precisely
+
+$$
+ \{\,|Y|d^{-r}:r\in\mathbb Z,\ (Y,Z,m)\text{ as above}\,\}.
+$$
+:::
+
+For identical chains this is the numerical QCA index image. The corner identifications are part of the data. Even for identical input chains they may differ. The criterion quantifies over block lengths and linking categories. It is not a finite decision algorithm in general.
+
+## Basic analytic conventions
+
+We use finite-index correspondences of finite factors with bounded intertwiners and Connes fusion [@JonesLim2024; @GiorgettiYuan2023]. The standard arrow $H(P,Q)$ for $P\subset Q$ is $L^2(Q)$ with left $P$ and right $Q$ actions. For nested factors standard arrows compose to the standard arrow by multiplication. Its right dimension is one and its left dimension is $[Q:P]$. Right and left dimensions use normalized factor traces. Each is multiplicative on composable arrows by the finite projection model of a module and uniqueness of the normalized trace on the middle factor. Taking the dual interchanges the dimensions. A bimodule with mutually commuting factor actions that are each other's commutants is an equivalence. Bifinite correspondences are rigid with finite-dimensional intertwiner spaces, admit finite simple decompositions, and their subobjects split [@GiorgettiYuan2023].
+
+Write $V_j=X^j$. The half-chain at zero is the tracial completion $A$ of $A(j)=\mathrm{End}(V_j)$ with left padding. Its trace is categorical trace divided by $d(X)^j$. Primitivity gives uniqueness and factoriality by the stationary Perron limit. The same reasoning for the two-sided net uses the primitive product of left and right fusion. An isomorphism therefore preserves trace, extends normally to the completions and identifies the chains in one ambient algebra. We suppress coherent associators.
+
+# The half-chain calculation
+
+We give details to isolate the non-self-dual issue. A related construction in [@DoePositive] uses the completion theorem of [@DasEtAl2025]. Our proof uses the matrix-corner model of a finite right module and the positive categorical trace. Here the argument uses finite-stage intertwiners.
+
+For $T\in\mathcal C$ form $F(T)$ by completing the union
+
+$$
+ H_j(T)=\mathrm{Hom}(V_j,V_j T),\qquad \xi\mapsto 1_X\otimes \xi .
+$$
+
+Use right inner product $\xi^*\eta$ followed by normalized trace, with the left $A(j)$ action on the first output leg.
+
+::: {.result}
+**Lemma 2.** This is a fully faithful unitary tensor functor to $A$-$A$ bimodules. For $i\ge0$ its value on $X^i$, with the full left action of $A_i$, is an equivalence $E_i:A_i\to A$. For $j\ge i$,
+
+$$
+ \bar E_i H(A_i,A_j) E_j\simeq F(X^{j-i}).
+$$
+:::
+
+**Finite modules.** For all large $j$, $V_j$ contains every simple. Choose finitely many $\xi_a:V_j\to V_j T$ with $\sum_a\xi_a\xi_a^*=1$, using simple summands. The padded family retains this identity at every later stage, so every later vector expands as $\sum_a\xi_a(\xi_a^*\eta)$ with later algebra coefficients. Hence $F(T)$ is the right module given by the finite Gram projection $(\xi_a^*\xi_b)$ over $A$. Its right dimension is $d(T)$ by cyclicity of categorical trace. The left action is normal: on the right-module endomorphism algebra the normalized matrix corner trace restricts to the normalized categorical trace on each $A(j)$, by the frame identity. For $T\ne0$ the entire right-module endomorphism algebra is the weak closure of $\mathrm{End}(V_j T)$ as $j$ grows. Indeed every matrix over a later $A(j)$ compressed by the padded Gram projection acts by a sum of terms $\xi_a f_{ab}\xi_b^*$. For $T=X^i$ this closure is $A_i$, proving the equivalence assertion. $E_0$ is the unit.
+
+On bounded stage vectors the tensorator sends $\xi\boxtimes\eta$ to $(\xi\otimes1_S)\eta$ for $\xi\in H_j(T),\eta\in H_j(S)$. The right inner product is the relative tensor inner product, since contraction of the first pair inserts $\xi^*\xi'$ on the first leg of $\eta'$. The padded frames generate the whole right module, so elementary tensors of those frame vectors with stage vectors in the second factor are dense in Connes fusion. Frames for $T$ expand every vector in $H_j(TS)$ in this form for large $j$, and associativity follows from composition. Thus the construction respects tensor products, units and adjoints. It preserves duality, so all modules are bifinite. Applied to powers, the tensorator intertwines the entire $A_i$ action on $E_i$ with the restricted action on $E_j$ since it acts on the first output legs. Cancelling the equivalence gives the last formula.
+
+**Fullness.** Let $U:F(T)\to F(S)$ be a bounded bimodule map. Compress from $H_j(T)$ to $H_j(S)$. The compression commutes with both stage actions. By the frame expansion it is postcomposition by $b^{(j)}:V_j T\to V_j S$ commuting with $\mathrm{End}(V_j)$ on the first leg. Thus it is a family $b^{(j)}_s:sT\to sS$ on simple $s$, repeated on multiplicity spaces, equivalently a natural transformation between the two right tensor functors. Its norm is uniformly bounded: each output block can be tested on maps from a single copy of the corresponding simple in $V_j$, with the same source trace weight in both norms.
+
+For a family $b$, define $(Jb)_s=1_X\otimes b_s$ and $(Kb)_s=b_{Xs}$ using natural extension. Equip families with squared norm $\sum_s d(s)\mathrm{Tr}_{sT}(b_s^*b_s)$ and the target families with squared norm $\sum_s d(s)\mathrm{Tr}_{XsT}(\cdot)/d(X)$ applied to their squared absolute values. Both $J,K$ are isometries. For $K$ this uses $\sum_s d(s)[Xs:t]=d(X)d(t)$. Testing compression against vectors from the preceding stage gives
+
+$$
+ b^{(j)}=J^*K b^{(j+1)}.
+$$
+
+Indeed $J^*$ is the normalized partial trace over the added $X$, by the trace pairing. Pairing padded vectors at the next level therefore inserts that partial trace between $\eta^*$ and $\xi$ at the previous level. These pairings separate the postcomposition maps by the frame identity.
+
+A bounded backward sequence for the finite-dimensional contraction $J^*K$ lies in its unitary part: the peripheral eigenvectors reduce a contraction and the powers on the complementary space tend to zero. Thus all the norm inequalities are equalities. Since $JJ^*$ is a projection, this forces $K b^{(j+1)}=J b^{(j)}$. Iteration gives
+
+$$
+ b^{(j+l)}_{X^l V}=1_{X^l}\otimes b^{(j)}_V .
+$$
+
+The tensor unit is contained in every sufficiently large power. Naturality with respect to its inclusion shows that $b^{(j+l)}=b^{(j)}$ for all sufficiently large $l$. Consecutive return lengths make the tail constant. Every simple embeds in a power, so the constant family satisfies $b_V=1_V\otimes b_{\mathbf1}$. Density identifies $U$ with the image of that morphism. Faithfulness follows by tensoring with a nonzero object and using the frame. This proves Lemma 2. $\square$
+
+**Index convention.** Restricting the regular bimodule of $A_j$ to both $A_i$ legs and transporting by $E_i$ gives $F(X^{j-i}\bar X^{j-i})$, by composing the displayed standard arrow with its dual. Right dimension is unchanged by conjugation by an equivalence, so $[A_j:A_i]=d(X)^{2(j-i)}$. This proves finiteness without identifying a non-self-dual physical tower with a Jones tower.
+
+The transport ratio is independent of the deep lower cut by index multiplicativity and refinement. Write $C(P,Q)=[P:L]/[Q:L]$ for commensurate half-chains. It is transitive and invariant under common transport by refining below a transported lower bound. For a same-chain automorphism $\alpha$, the multiplicative index of [@JonesLim2024, Definition 3.3] is $\mathrm{Ind}(\alpha)=\sqrt{C(B_0,A_0)}$. For example, the shift with $B_0=A_1$ has $C(B_0,A_0)=d(X)^2$ and index $d(X)$. For an isomorphism of different chains, bounded spread $R$ gives $A_{j-R}\subseteq B_j\subseteq A_{j+R}$. Consequently $C(B_j,A_j)$ is bounded above and below uniformly in $j$, yet equals $C(B_0,A_0)(d(W)/d(X))^{2j}$. This proves equality of site dimensions and cut independence.
+
+# Proof of Theorem 1
+
+## Necessity by recurrence
+
+Choose integers $r,k\ge R$ with $n=r+k>0$. In the ambient tracial representation there is a literal tower
+
+$$
+ A_0\subseteq B_r\subseteq A_n\subseteq B_{n+r}
+ \subseteq A_{2n}\subseteq\cdots .
+$$
+
+On the first row of endpoints use the equivalences $E_j:A_j\to A_0$ of Lemma 2. On the second use the transported versions $D_j:B_{r+j}\to B_r$, based at $B_r$ itself. The second realization functor is denoted by $G$. Each transported equivalence here is obtained by applying the same isomorphism to the original homogeneous half-chain actions. No arrow between unrelated abstract presentations is presumed. Put $U=F(X^n)$ and $V=G(W^n)$. In the bicategory of actual factor correspondences define
+
+$$
+\begin{aligned}
+ Y_i&=\bar E_{in} H(A_{in},B_{in+r}) D_{in},\\
+ Z_i&=\bar D_{in} H(B_{in+r},A_{(i+1)n}) E_{(i+1)n}.
+\end{aligned}
+$$
+
+Indices such as $in$ mean the product of integers. These are arrows between two *fixed* factors. There is no requirement that independently selected Morita splittings agree. The two rows use their own standard tail equivalences throughout. Cancelling the same equivalence at each shared endpoint and multiplying standard arrows gives
+
+$$
+ Y_i Z_i\simeq U,\qquad Z_i Y_{i+1}\simeq V.
+$$
+
+In particular $U^i Y_i\simeq Y_0 V^i$. The unit is a summand of $\bar U^i U^i$ by rigidity and simplicity of the unit. Thus
+
+$$
+ Y_i\ \text{is a summand of}\ \bar U^i Y_0 V^i .
+$$
+
+Every simple constituent therefore comes from the finite list of objects $F(s)Y_0G(t)$ with $s,t$ simple in the original categories. Each listed correspondence is bifinite. Right dimensions of $Y_i$ are constant, since the right dimensions of $U,V$ are both $d^n$. Positivity of the finitely many simple dimensions now bounds every multiplicity. This is where finiteness enters. The isomorphism itself need not be periodic.
+
+**A quantitative bound.** For a bifinite arrow $H$ use the geometric mean of its left and right dimensions, denoted by $g(H)$. It is multiplicative under composition. It is at least one for nonzero $H$ since $H\bar H$ contains the unit. By Cauchy–Schwarz, $g(H_1\oplus H_2)\ge g(H_1)+g(H_2)$. Therefore the total number of simple summands with multiplicity is at most $g(H)$. The equivalences have geometric mean one, and $g(F(s))=d(s)$ since its dual is $F(\bar s)$. The sandwich gives $[B_{in+r}:A_{in}]\le d^{2n}$, hence $g(Y_i)\le d^n$. Put
+
+$$
+ D_0=\lfloor d^n\rfloor,\qquad
+ L_0=\left\lfloor d^n\Big(\sum_s d(s)\Big)\Big(\sum_t d(t)\Big)\right\rfloor .
+$$
+
+The preceding list contains at most $L_0$ distinct simples, and there are at most $\binom{L_0+D_0}{D_0}$ multiplicity vectors of total size at most $D_0$. Thus the block length below may be taken at most $n\binom{L_0+D_0}{D_0}$. This coarse bound depends only on the input dimensions and the chosen sandwich width. It does not bound the smallest possible spread from the categories alone.
+
+Take $i<j$ with $Y_i\simeq Y_j$, put $l=j-i$ and set $Y=Y_i$, $Z=Z_i U^{l-1}$. Then
+
+$$
+ YZ\simeq U^l,\qquad ZY\simeq Z_i U^{l-1}Y_j\simeq V^l .
+$$
+
+The second equality uses $U Y_{a+1}\simeq Y_a V$ successively, starting at $a=j-1$. The block length is $m=nl$. Furthermore $Y_i\bar Y_i$ is the transport of the restriction of $L^2(B_{in+r})$ to $A_{in}$. Its right dimension is $[B_{in+r}:A_{in}]$. Thus the size of $Y$ is the transport ratio times $d^r$.
+
+**Why the generated category is finite and has exactly the required corners.** Work with labelled endpoints even if the factors agree. Every simple of $\mathcal C$ occurs in a power of $X^m$, and likewise on the other side. The two full images from Lemma 2 are closed under subobjects. All alternating even words in $Y,Z$ belong to these images, and their summands exhaust the two diagonal categories. Dual closure adds nothing: $\bar Y$ is a summand of $Z\overline{YZ}=Z\bar Z\bar Y$, and $\overline{YZ}$ belongs to the first diagonal category, hence is a summand of a finite direct sum of powers of $YZ$. The same argument applies to $\bar Z$. Thus every odd word is built from a diagonal object followed by $Y$ or $Z$. There are only finitely many simple summands. Taking finite sums, subobjects and all intertwiners gives precisely a linking category. In particular the right dimension of the diagonal $Y\bar Y$ agrees with its categorical dimension. This completes the forward argument.
+
+## Sufficiency by regrouping
+
+Fix a linking pair. Associativity gives $X^m Y\simeq Y W^m$. To see equality of the two site dimensions directly, left multiplication by $X^m$ on the mixed simple basis has spectral radius $d(X)^m$: the regular positive dimension element of $\mathcal C$ acts nontrivially and gives a strictly positive eigenvector by applying it to the sum of all mixed simples. The same holds for the commuting right action. Their product of regular elements applied to the sum gives a common strictly positive eigenvector; using the duals gives a strictly positive common left eigenvector. Pair the displayed relation with that row. This gives $d(X)^m=d(W)^m$.
+
+Form the alternating path of arrows $Y,Z,Y,Z,\ldots$ in both directions, with interval algebras the endomorphisms of the corresponding word and inclusions by tensoring identities. Both blockings are cofinal. Identify each $X^m$ block with $YZ$ and each $W^m$ block with $ZY$ starting one arrow later. Monoidal equivalences respect the interval inclusions by coherence. This gives a star isomorphism from the $W$ chain to the $X$ chain. Whole blocks require at most one extra block in either direction. Arbitrary intervals cost at most $2m-1$ original sites. At a shared block coordinate the image of the $W$ left half-chain extends the $X$ left half-chain by the single leg $Y$.
+
+Here are details verifying the index of the mixed extension. Put $T=X^m$, $V_a=T^a$. The larger half-chain is the completion of $\mathrm{End}(V_a Y)$. Its compatible trace is the restriction of the unique chain trace. The diagonal corners have simple units. On the mixed simples let $M$ be the matrix of left multiplication by $T$ in the column convention. For any mixed simples $b,c$, choose a simple $s$ in $c\bar b$. By reciprocity $[sb:c]=[c\bar b:s]>0$, so $c$ is a summand of $sb$. A single power of $T$ contains every diagonal simple on the left. Hence $M$ is primitive and all mixed simples occur at every sufficiently late stage. The vectors $w_a$ of trace weights on minimal projections satisfy $w_a=M^{\mathsf T}w_{a+1}$ there. The Perron limit puts them on the positive eigenray of $M^{\mathsf T}$ with eigenvalue $d(T)$. Thus $w_a(s)=c_s/d(T)^a$ with $c_s>0$, normalized by $\sum_s [Y:s]c_s=1$.
+
+Bending the $Y$ leg by a fixed solution of the conjugate equations gives compatible linear isomorphisms
+
+$$
+ \mathrm{End}(V_a Y)\longrightarrow\mathrm{Hom}(V_a,V_a Y\bar Y),\qquad
+ f\longmapsto(f\otimes1_{\bar Y})(1_{V_a}\otimes\mathrm{coev}_Y).
+$$
+
+These intertwine both actions of $\mathrm{End}(V_a)$. They and their inverses have uniformly bounded Hilbert norms. Indeed decompose $V_a$ into copies of diagonal simples. On each matrix entry from $s$ to $t$ the map is the same fixed vector-space isomorphism $\mathrm{Hom}(sY,tY)\to\mathrm{Hom}(s,tY\bar Y)$. The squared norms on both sides are orthogonal sums with common factor $d(T)^{-a}$ and fixed positive weights on the finitely many entry spaces. Taking maximum comparison constants proves the assertion. Hence the extension bimodule is unitarily equivalent by polar decomposition to $F_T(Y\bar Y)$, using Lemma 2 on the blocked chain. Its right dimension is $d_{\mathcal C}(Y\bar Y)$, as required. Ordinary shifts adjust by arbitrary powers of $d$. This proves Theorem 1. $\square$
+
+# One cut and a rank obstruction
+
+::: {.result}
+**Proposition 3.** For any intermediate factor $A_0\subseteq P\subseteq A_n$ let $Y=H(A_0,P)$ and $Z=H(P,A_n)E_n$. Then $YZ\simeq F(X^n)$. Let $\mathcal M$ be the full additive summand closure of $F(\mathcal C)Y$. It is an indecomposable finite left module category, and
+
+$$
+ \operatorname{rank}\mathcal M\ \ge\ \operatorname{rank}_{\mathbb Q}(R_X^n)
+$$
+
+where $R_X$ is right multiplication by $[X]$ on the rational fusion ring. More precisely, the complexification of the regular module modulo $\ker R_X^n$ occurs as a subquotient of $K_0(\mathcal M)\otimes_{\mathbb Z}\mathbb C$.
+:::
+
+**Proof.** $Y\bar Y$ is a subobject of $F(X^n\bar X^n)$ by the expectation onto $P$. Fullness and idempotent completeness put it in the first corner. For simples $a,b$ of $\mathcal M$, $a\bar b$ then belongs to that same corner, by taking summands of $F(s)Y\bar Y F(t)$. It is nonzero and sends $b$ to an object containing $a$. This proves indecomposability. On the Grothendieck groups, tensoring first with $Y$ and then with $Z$ gives two maps
+
+$$
+ K_0(\mathcal C)\longrightarrow K_0(\mathcal M)\longrightarrow K_0(\mathcal C)
+$$
+
+whose composite is right multiplication by $X^n$. The second map lands in the indicated category because $(F(s)Y)Z\simeq F(sX^n)$ and the image is full and closed under subobjects. Both maps respect left multiplication. This proves the assertions. $\square$
+
+::: {.result}
+**Lemma 3.1 (Generator test).** A simple $a$ in the module of Proposition 3 is an equivalence precisely when $[sa:a]=0$ for every nonunit simple $s$ of $\mathcal C$. In that case $Y\bar a$ belongs to $F(\mathcal C)$ and has categorical dimension $\sqrt{[P:A_0]}$.
+:::
+
+**Proof.** By reciprocity $[sa:a]=[a\bar a:s]$, and the unit occurs once in $a\bar a$ by simplicity. Thus the test is equivalent to $a\bar a\simeq\mathbf1$. This condition suffices for equivalence since $\bar a a$ contains the unit and any additional summand would remain nonzero after multiplication on the left by $a$, contradicting $a\bar a a\simeq a$. Proposition 3 places $Y\bar a$ in the first corner. Its product with its dual is $Y\bar a a\bar Y\simeq Y\bar Y$, of right dimension $[P:A_0]$. Lemma 2 identifies this dimension with the square of the categorical dimension of $Y\bar a$. $\square$
+
+The rank-five calculation [@DoeRankFive] applies this test to the diagonal entries of the action matrices.
+
+# A pointed application
+
+Let $G,H$ be finite abelian groups with arbitrary unitary twists. For a site class $x$ write $K(x)=\{g:gx=x\}$. This equals $K(x^m)$ for any positive $m$, since character evaluation tests whether $\chi(g)=1$ at every nonzero Fourier component.
+
+::: {.result}
+**Corollary 4.** If either site has trivial $K$, bounded-spread isomorphism exists exactly if there is a group isomorphism identifying the twist classes and identifying some equal positive powers of the two site classes. For a single such chain the entire index image is given by ordinary commuting positive divisors of its powers with shifts. This applies even to categories with nonregular module categories.
+:::
+
+**Proof.** In the linking category the left $G$ action on mixed simples is transitive: a constituent of $a\bar b$ sends $b$ to $a$. As $G$ is abelian the stabilizer of one simple fixes every simple. It therefore fixes $YZ=x^m$. The assumed triviality on this side makes the action free. For a mixed simple $a$, reciprocity now gives $a\bar a=\mathbf1$. The argument of Lemma 3.1 makes $a$ an equivalence, inducing a tensor equivalence of corners by conjugation. For pointed categories its tensorator is exactly a two-cochain relating the twists. Identify the corners by this equivalence. Then $(Y\bar a)(aZ)$ and $(aZ)(Y\bar a)$ give the two site powers and agree by commutativity. Conversely use the tensor equivalence and ordinary finite blocking. For the index assertion $Y\bar a$ has dimension $|Y|$ and its complement is $aZ$. The reverse inclusion uses regrouping. $\square$
+
+For example, for the cyclic group of odd prime order and any nonconstant primitive site the stabilizer is trivial. Between fixed twists with the same nonzero parameter only the relabelings $g\mapsto g^{\pm1}$ preserve the class: the degree-four cohomology generator is the square of the degree-two generator. For self-dual sites the two choices coincide. Equality of any common powers of the real character values is equivalent here to equality of the squares. This strengthens the prime cyclic test of [@DoeSpectralRigidity] for these twists.
+
+For a primitive cyclic site $x\in\mathbb N[C_n]$ of augmentation $d>1$ with trivial stabilizer, the index image is the full group of positive units of $\mathbb Z[1/d]$. Indeed, Corollary 4 gives the upper bound since the augmentation of a divisor of $x^m$ divides $d^m$. Conversely, the cyclic divisor saturation theorem [@DoePerron, Theorem 4.1] states that if convolution by $x$ is primitive, every positive integer whose prime factors divide $d$ occurs as the augmentation of a divisor of some $x^m$ in $\mathbb N[C_n]$. This includes primes dividing $n$ and requires no stabilizer hypothesis. Every positive unit has the form $M d^{-r}$ for such an integer $M$ and $r\ge0$. Regrouping the corresponding factors and shifting realizes this ratio by Theorem 1.
+
+# Limits and sources
+
+The criterion concerns existence and numerical ratios in the classification problem of Jones, Schatz and Williamson [@JonesSchatzWilliamson2026]. The proof replaces a given map by one with matching ratio. It does not identify their circuit classes or their actions on superselection sectors. The finite recurrence uses a bound for one given isomorphism, not a universal bound on block length for all maps. In the noncommutative case one must keep both corner identifications. A relabeling of one product cannot simply be dropped.
+
+This work is dedicated to the public domain under **CC0 1.0 Universal**.

@@ -1,0 +1,24 @@
+cff-version: 1.2.0
+message: Please cite the article in preferred-citation.
+title: A fusion-ring index for generalized translations modulo circuits Reproducibility Package
+type: software
+authors:
+  - family-names: Doe
+    given-names: John
+version: 1.0.0
+date-released: 2026-12-27
+license: CC0-1.0
+abstract: Classification of ordinary generalized translations by positive-dimensional units in a localized fusion ring.
+keywords:
+  - fusion rings
+  - quantum cellular automata
+  - localization
+  - finite-depth circuits
+preferred-citation:
+  type: article
+  authors:
+    - family-names: Doe
+      given-names: John
+  title: A fusion-ring index for generalized translations modulo circuits
+  date-published: 2026-12-27
+  abstract: Classification of ordinary generalized translations by positive-dimensional units in a localized fusion ring.

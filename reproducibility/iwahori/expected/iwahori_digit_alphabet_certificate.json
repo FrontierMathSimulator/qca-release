@@ -1,0 +1,932 @@
+{
+  "schema_version": 1,
+  "purpose": "bounded regression for the canonical Iwahori alphabet",
+  "resource_ceiling": {
+    "maximum_word_depth": 5,
+    "words_at_largest_depth": 243,
+    "maximum_application_depth": 12,
+    "maximum_matrix_size": 4,
+    "order_or_host_enumeration": false
+  },
+  "integral_order": "{[[a,b],[3c,d]]: a,b,c,d in Z}",
+  "local_order": "{[[a,b],[c,d]] in M_2(Z_3): c in 3Z_3}",
+  "digit_alphabet": [
+    0,
+    1,
+    2
+  ],
+  "letters": [
+    [
+      [
+        3,
+        0
+      ],
+      [
+        0,
+        1
+      ]
+    ],
+    [
+      [
+        3,
+        1
+      ],
+      [
+        0,
+        1
+      ]
+    ],
+    [
+      [
+        3,
+        2
+      ],
+      [
+        0,
+        1
+      ]
+    ]
+  ],
+  "reverse_letters": [
+    [
+      [
+        1,
+        0
+      ],
+      [
+        0,
+        3
+      ]
+    ],
+    [
+      [
+        1,
+        -1
+      ],
+      [
+        0,
+        3
+      ]
+    ],
+    [
+      [
+        1,
+        -2
+      ],
+      [
+        0,
+        3
+      ]
+    ]
+  ],
+  "infinity_letters": [
+    [
+      [
+        1,
+        0
+      ],
+      [
+        0,
+        3
+      ]
+    ],
+    [
+      [
+        1,
+        0
+      ],
+      [
+        3,
+        3
+      ]
+    ],
+    [
+      [
+        1,
+        0
+      ],
+      [
+        6,
+        3
+      ]
+    ]
+  ],
+  "infinity_reverse_letters": [
+    [
+      [
+        3,
+        0
+      ],
+      [
+        0,
+        1
+      ]
+    ],
+    [
+      [
+        3,
+        0
+      ],
+      [
+        -3,
+        1
+      ]
+    ],
+    [
+      [
+        3,
+        0
+      ],
+      [
+        -6,
+        1
+      ]
+    ]
+  ],
+  "letter_checks": [
+    {
+      "digit": 0,
+      "in_iwahori_order": true,
+      "determinant": 3,
+      "two_sided_reverse_complement": true,
+      "residue_ball": 0
+    },
+    {
+      "digit": 1,
+      "in_iwahori_order": true,
+      "determinant": 3,
+      "two_sided_reverse_complement": true,
+      "residue_ball": 1
+    },
+    {
+      "digit": 2,
+      "in_iwahori_order": true,
+      "determinant": 3,
+      "two_sided_reverse_complement": true,
+      "residue_ball": 2
+    }
+  ],
+  "levels": {
+    "1": {
+      "words_checked": 3,
+      "distinct_residue_cells": 3,
+      "expected_cells": 3,
+      "smith_profiles": [
+        [
+          1,
+          1,
+          3,
+          3
+        ]
+      ],
+      "infinity_smith_profiles": [
+        [
+          1,
+          1,
+          3,
+          3
+        ]
+      ],
+      "checks": {
+        "complete_residue_partition": true,
+        "word_formulas": true,
+        "reverse_complements": true,
+        "pure_primary_smith_profile": true
+      }
+    },
+    "2": {
+      "words_checked": 9,
+      "distinct_residue_cells": 9,
+      "expected_cells": 9,
+      "smith_profiles": [
+        [
+          1,
+          1,
+          9,
+          9
+        ]
+      ],
+      "infinity_smith_profiles": [
+        [
+          1,
+          1,
+          9,
+          9
+        ]
+      ],
+      "checks": {
+        "complete_residue_partition": true,
+        "word_formulas": true,
+        "reverse_complements": true,
+        "pure_primary_smith_profile": true
+      }
+    },
+    "3": {
+      "words_checked": 27,
+      "distinct_residue_cells": 27,
+      "expected_cells": 27,
+      "smith_profiles": [
+        [
+          1,
+          1,
+          27,
+          27
+        ]
+      ],
+      "infinity_smith_profiles": [
+        [
+          1,
+          1,
+          27,
+          27
+        ]
+      ],
+      "checks": {
+        "complete_residue_partition": true,
+        "word_formulas": true,
+        "reverse_complements": true,
+        "pure_primary_smith_profile": true
+      }
+    },
+    "4": {
+      "words_checked": 81,
+      "distinct_residue_cells": 81,
+      "expected_cells": 81,
+      "smith_profiles": [
+        [
+          1,
+          1,
+          81,
+          81
+        ]
+      ],
+      "infinity_smith_profiles": [
+        [
+          1,
+          1,
+          81,
+          81
+        ]
+      ],
+      "checks": {
+        "complete_residue_partition": true,
+        "word_formulas": true,
+        "reverse_complements": true,
+        "pure_primary_smith_profile": true
+      }
+    },
+    "5": {
+      "words_checked": 243,
+      "distinct_residue_cells": 243,
+      "expected_cells": 243,
+      "smith_profiles": [
+        [
+          1,
+          1,
+          243,
+          243
+        ]
+      ],
+      "infinity_smith_profiles": [
+        [
+          1,
+          1,
+          243,
+          243
+        ]
+      ],
+      "checks": {
+        "complete_residue_partition": true,
+        "word_formulas": true,
+        "reverse_complements": true,
+        "pure_primary_smith_profile": true
+      }
+    }
+  },
+  "stable_application": {
+    "matrix_b": [
+      [
+        3,
+        4
+      ],
+      [
+        0,
+        1
+      ]
+    ],
+    "eigenvalues": [
+      1,
+      3
+    ],
+    "unit_eigenline": [
+      -2,
+      1
+    ],
+    "fixed_cokernel_class": [
+      [
+        0,
+        1
+      ],
+      [
+        0,
+        0
+      ]
+    ],
+    "levels": {
+      "1": {
+        "modulus": 3,
+        "digits_low_to_high": [
+          1
+        ],
+        "stable_line_residue": 1,
+        "word": [
+          [
+            3,
+            1
+          ],
+          [
+            0,
+            1
+          ]
+        ],
+        "matrix_power": [
+          [
+            3,
+            4
+          ],
+          [
+            0,
+            1
+          ]
+        ],
+        "quotient": [
+          [
+            1,
+            1
+          ],
+          [
+            0,
+            1
+          ]
+        ],
+        "checks": {
+          "stable_line_truncation": true,
+          "digit_formula": true,
+          "power_formula": true,
+          "exact_iwahori_divisibility": true,
+          "weak_not_strong": true
+        }
+      },
+      "2": {
+        "modulus": 9,
+        "digits_low_to_high": [
+          1,
+          2
+        ],
+        "stable_line_residue": 7,
+        "word": [
+          [
+            9,
+            7
+          ],
+          [
+            0,
+            1
+          ]
+        ],
+        "matrix_power": [
+          [
+            9,
+            16
+          ],
+          [
+            0,
+            1
+          ]
+        ],
+        "quotient": [
+          [
+            1,
+            1
+          ],
+          [
+            0,
+            1
+          ]
+        ],
+        "checks": {
+          "stable_line_truncation": true,
+          "digit_formula": true,
+          "power_formula": true,
+          "exact_iwahori_divisibility": true,
+          "weak_not_strong": true
+        }
+      },
+      "3": {
+        "modulus": 27,
+        "digits_low_to_high": [
+          1,
+          2,
+          2
+        ],
+        "stable_line_residue": 25,
+        "word": [
+          [
+            27,
+            25
+          ],
+          [
+            0,
+            1
+          ]
+        ],
+        "matrix_power": [
+          [
+            27,
+            52
+          ],
+          [
+            0,
+            1
+          ]
+        ],
+        "quotient": [
+          [
+            1,
+            1
+          ],
+          [
+            0,
+            1
+          ]
+        ],
+        "checks": {
+          "stable_line_truncation": true,
+          "digit_formula": true,
+          "power_formula": true,
+          "exact_iwahori_divisibility": true,
+          "weak_not_strong": true
+        }
+      },
+      "4": {
+        "modulus": 81,
+        "digits_low_to_high": [
+          1,
+          2,
+          2,
+          2
+        ],
+        "stable_line_residue": 79,
+        "word": [
+          [
+            81,
+            79
+          ],
+          [
+            0,
+            1
+          ]
+        ],
+        "matrix_power": [
+          [
+            81,
+            160
+          ],
+          [
+            0,
+            1
+          ]
+        ],
+        "quotient": [
+          [
+            1,
+            1
+          ],
+          [
+            0,
+            1
+          ]
+        ],
+        "checks": {
+          "stable_line_truncation": true,
+          "digit_formula": true,
+          "power_formula": true,
+          "exact_iwahori_divisibility": true,
+          "weak_not_strong": true
+        }
+      },
+      "5": {
+        "modulus": 243,
+        "digits_low_to_high": [
+          1,
+          2,
+          2,
+          2,
+          2
+        ],
+        "stable_line_residue": 241,
+        "word": [
+          [
+            243,
+            241
+          ],
+          [
+            0,
+            1
+          ]
+        ],
+        "matrix_power": [
+          [
+            243,
+            484
+          ],
+          [
+            0,
+            1
+          ]
+        ],
+        "quotient": [
+          [
+            1,
+            1
+          ],
+          [
+            0,
+            1
+          ]
+        ],
+        "checks": {
+          "stable_line_truncation": true,
+          "digit_formula": true,
+          "power_formula": true,
+          "exact_iwahori_divisibility": true,
+          "weak_not_strong": true
+        }
+      },
+      "6": {
+        "modulus": 729,
+        "digits_low_to_high": [
+          1,
+          2,
+          2,
+          2,
+          2,
+          2
+        ],
+        "stable_line_residue": 727,
+        "word": [
+          [
+            729,
+            727
+          ],
+          [
+            0,
+            1
+          ]
+        ],
+        "matrix_power": [
+          [
+            729,
+            1456
+          ],
+          [
+            0,
+            1
+          ]
+        ],
+        "quotient": [
+          [
+            1,
+            1
+          ],
+          [
+            0,
+            1
+          ]
+        ],
+        "checks": {
+          "stable_line_truncation": true,
+          "digit_formula": true,
+          "power_formula": true,
+          "exact_iwahori_divisibility": true,
+          "weak_not_strong": true
+        }
+      },
+      "7": {
+        "modulus": 2187,
+        "digits_low_to_high": [
+          1,
+          2,
+          2,
+          2,
+          2,
+          2,
+          2
+        ],
+        "stable_line_residue": 2185,
+        "word": [
+          [
+            2187,
+            2185
+          ],
+          [
+            0,
+            1
+          ]
+        ],
+        "matrix_power": [
+          [
+            2187,
+            4372
+          ],
+          [
+            0,
+            1
+          ]
+        ],
+        "quotient": [
+          [
+            1,
+            1
+          ],
+          [
+            0,
+            1
+          ]
+        ],
+        "checks": {
+          "stable_line_truncation": true,
+          "digit_formula": true,
+          "power_formula": true,
+          "exact_iwahori_divisibility": true,
+          "weak_not_strong": true
+        }
+      },
+      "8": {
+        "modulus": 6561,
+        "digits_low_to_high": [
+          1,
+          2,
+          2,
+          2,
+          2,
+          2,
+          2,
+          2
+        ],
+        "stable_line_residue": 6559,
+        "word": [
+          [
+            6561,
+            6559
+          ],
+          [
+            0,
+            1
+          ]
+        ],
+        "matrix_power": [
+          [
+            6561,
+            13120
+          ],
+          [
+            0,
+            1
+          ]
+        ],
+        "quotient": [
+          [
+            1,
+            1
+          ],
+          [
+            0,
+            1
+          ]
+        ],
+        "checks": {
+          "stable_line_truncation": true,
+          "digit_formula": true,
+          "power_formula": true,
+          "exact_iwahori_divisibility": true,
+          "weak_not_strong": true
+        }
+      },
+      "9": {
+        "modulus": 19683,
+        "digits_low_to_high": [
+          1,
+          2,
+          2,
+          2,
+          2,
+          2,
+          2,
+          2,
+          2
+        ],
+        "stable_line_residue": 19681,
+        "word": [
+          [
+            19683,
+            19681
+          ],
+          [
+            0,
+            1
+          ]
+        ],
+        "matrix_power": [
+          [
+            19683,
+            39364
+          ],
+          [
+            0,
+            1
+          ]
+        ],
+        "quotient": [
+          [
+            1,
+            1
+          ],
+          [
+            0,
+            1
+          ]
+        ],
+        "checks": {
+          "stable_line_truncation": true,
+          "digit_formula": true,
+          "power_formula": true,
+          "exact_iwahori_divisibility": true,
+          "weak_not_strong": true
+        }
+      },
+      "10": {
+        "modulus": 59049,
+        "digits_low_to_high": [
+          1,
+          2,
+          2,
+          2,
+          2,
+          2,
+          2,
+          2,
+          2,
+          2
+        ],
+        "stable_line_residue": 59047,
+        "word": [
+          [
+            59049,
+            59047
+          ],
+          [
+            0,
+            1
+          ]
+        ],
+        "matrix_power": [
+          [
+            59049,
+            118096
+          ],
+          [
+            0,
+            1
+          ]
+        ],
+        "quotient": [
+          [
+            1,
+            1
+          ],
+          [
+            0,
+            1
+          ]
+        ],
+        "checks": {
+          "stable_line_truncation": true,
+          "digit_formula": true,
+          "power_formula": true,
+          "exact_iwahori_divisibility": true,
+          "weak_not_strong": true
+        }
+      },
+      "11": {
+        "modulus": 177147,
+        "digits_low_to_high": [
+          1,
+          2,
+          2,
+          2,
+          2,
+          2,
+          2,
+          2,
+          2,
+          2,
+          2
+        ],
+        "stable_line_residue": 177145,
+        "word": [
+          [
+            177147,
+            177145
+          ],
+          [
+            0,
+            1
+          ]
+        ],
+        "matrix_power": [
+          [
+            177147,
+            354292
+          ],
+          [
+            0,
+            1
+          ]
+        ],
+        "quotient": [
+          [
+            1,
+            1
+          ],
+          [
+            0,
+            1
+          ]
+        ],
+        "checks": {
+          "stable_line_truncation": true,
+          "digit_formula": true,
+          "power_formula": true,
+          "exact_iwahori_divisibility": true,
+          "weak_not_strong": true
+        }
+      },
+      "12": {
+        "modulus": 531441,
+        "digits_low_to_high": [
+          1,
+          2,
+          2,
+          2,
+          2,
+          2,
+          2,
+          2,
+          2,
+          2,
+          2,
+          2
+        ],
+        "stable_line_residue": 531439,
+        "word": [
+          [
+            531441,
+            531439
+          ],
+          [
+            0,
+            1
+          ]
+        ],
+        "matrix_power": [
+          [
+            531441,
+            1062880
+          ],
+          [
+            0,
+            1
+          ]
+        ],
+        "quotient": [
+          [
+            1,
+            1
+          ],
+          [
+            0,
+            1
+          ]
+        ],
+        "checks": {
+          "stable_line_truncation": true,
+          "digit_formula": true,
+          "power_formula": true,
+          "exact_iwahori_divisibility": true,
+          "weak_not_strong": true
+        }
+      }
+    }
+  }
+}

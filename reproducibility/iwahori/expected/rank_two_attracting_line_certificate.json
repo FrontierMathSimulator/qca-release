@@ -1,0 +1,1267 @@
+{
+  "schema_version": 1,
+  "purpose": "fixed non-S3 rank-two attracting-line certificate",
+  "resource_ceiling": {
+    "maximum_depth": 16,
+    "maximum_matrix_size": 2,
+    "word_enumeration": false
+  },
+  "local_order": "M_2(Z_2)",
+  "uniformizer": 2,
+  "digit_alphabet": [
+    0,
+    1
+  ],
+  "digit_maps": [
+    "g_0(t)=2t",
+    "g_1(t)=1+2t"
+  ],
+  "projective_recurrence": "H(t)=2t+5",
+  "contraction_factor": 2,
+  "fixed_slope": -5,
+  "matrix_b": [
+    [
+      2,
+      5
+    ],
+    [
+      0,
+      1
+    ]
+  ],
+  "eigenvalues": [
+    1,
+    2
+  ],
+  "unit_eigenline": [
+    -5,
+    1
+  ],
+  "letter_matrices": [
+    [
+      [
+        2,
+        0
+      ],
+      [
+        0,
+        1
+      ]
+    ],
+    [
+      [
+        2,
+        1
+      ],
+      [
+        0,
+        1
+      ]
+    ]
+  ],
+  "reverse_letter_matrices": [
+    [
+      [
+        1,
+        0
+      ],
+      [
+        0,
+        2
+      ]
+    ],
+    [
+      [
+        1,
+        -1
+      ],
+      [
+        0,
+        2
+      ]
+    ]
+  ],
+  "letter_failures": 0,
+  "fixed_nonzero_cokernel_class": [
+    [
+      0,
+      1
+    ],
+    [
+      0,
+      0
+    ]
+  ],
+  "zero_matrix": [
+    [
+      0,
+      0
+    ],
+    [
+      0,
+      0
+    ]
+  ],
+  "levels": {
+    "1": {
+      "modulus": 2,
+      "digits_low_to_high": [
+        1
+      ],
+      "line_residue": 1,
+      "word": [
+        [
+          2,
+          1
+        ],
+        [
+          0,
+          1
+        ]
+      ],
+      "reverse_complement_matrix": [
+        [
+          1,
+          -1
+        ],
+        [
+          0,
+          2
+        ]
+      ],
+      "matrix_power": [
+        [
+          2,
+          5
+        ],
+        [
+          0,
+          1
+        ]
+      ],
+      "quotient": [
+        [
+          1,
+          2
+        ],
+        [
+          0,
+          1
+        ]
+      ],
+      "left_cokernel_smith_diagonal": [
+        1,
+        1,
+        2,
+        2
+      ],
+      "weak": true,
+      "strong": false,
+      "checks": {
+        "word_formula": true,
+        "reverse_formula": true,
+        "reverse_complement": true,
+        "line_truncation": true,
+        "prefix_nesting": true,
+        "power_formula": true,
+        "exact_weak_divisibility": true,
+        "fixed_nonzero_cokernel_class": true
+      }
+    },
+    "2": {
+      "modulus": 4,
+      "digits_low_to_high": [
+        1,
+        1
+      ],
+      "line_residue": 3,
+      "word": [
+        [
+          4,
+          3
+        ],
+        [
+          0,
+          1
+        ]
+      ],
+      "reverse_complement_matrix": [
+        [
+          1,
+          -3
+        ],
+        [
+          0,
+          4
+        ]
+      ],
+      "matrix_power": [
+        [
+          4,
+          15
+        ],
+        [
+          0,
+          1
+        ]
+      ],
+      "quotient": [
+        [
+          1,
+          3
+        ],
+        [
+          0,
+          1
+        ]
+      ],
+      "left_cokernel_smith_diagonal": [
+        1,
+        1,
+        4,
+        4
+      ],
+      "weak": true,
+      "strong": false,
+      "checks": {
+        "word_formula": true,
+        "reverse_formula": true,
+        "reverse_complement": true,
+        "line_truncation": true,
+        "prefix_nesting": true,
+        "power_formula": true,
+        "exact_weak_divisibility": true,
+        "fixed_nonzero_cokernel_class": true
+      }
+    },
+    "3": {
+      "modulus": 8,
+      "digits_low_to_high": [
+        1,
+        1,
+        0
+      ],
+      "line_residue": 3,
+      "word": [
+        [
+          8,
+          3
+        ],
+        [
+          0,
+          1
+        ]
+      ],
+      "reverse_complement_matrix": [
+        [
+          1,
+          -3
+        ],
+        [
+          0,
+          8
+        ]
+      ],
+      "matrix_power": [
+        [
+          8,
+          35
+        ],
+        [
+          0,
+          1
+        ]
+      ],
+      "quotient": [
+        [
+          1,
+          4
+        ],
+        [
+          0,
+          1
+        ]
+      ],
+      "left_cokernel_smith_diagonal": [
+        1,
+        1,
+        8,
+        8
+      ],
+      "weak": true,
+      "strong": false,
+      "checks": {
+        "word_formula": true,
+        "reverse_formula": true,
+        "reverse_complement": true,
+        "line_truncation": true,
+        "prefix_nesting": true,
+        "power_formula": true,
+        "exact_weak_divisibility": true,
+        "fixed_nonzero_cokernel_class": true
+      }
+    },
+    "4": {
+      "modulus": 16,
+      "digits_low_to_high": [
+        1,
+        1,
+        0,
+        1
+      ],
+      "line_residue": 11,
+      "word": [
+        [
+          16,
+          11
+        ],
+        [
+          0,
+          1
+        ]
+      ],
+      "reverse_complement_matrix": [
+        [
+          1,
+          -11
+        ],
+        [
+          0,
+          16
+        ]
+      ],
+      "matrix_power": [
+        [
+          16,
+          75
+        ],
+        [
+          0,
+          1
+        ]
+      ],
+      "quotient": [
+        [
+          1,
+          4
+        ],
+        [
+          0,
+          1
+        ]
+      ],
+      "left_cokernel_smith_diagonal": [
+        1,
+        1,
+        16,
+        16
+      ],
+      "weak": true,
+      "strong": false,
+      "checks": {
+        "word_formula": true,
+        "reverse_formula": true,
+        "reverse_complement": true,
+        "line_truncation": true,
+        "prefix_nesting": true,
+        "power_formula": true,
+        "exact_weak_divisibility": true,
+        "fixed_nonzero_cokernel_class": true
+      }
+    },
+    "5": {
+      "modulus": 32,
+      "digits_low_to_high": [
+        1,
+        1,
+        0,
+        1,
+        1
+      ],
+      "line_residue": 27,
+      "word": [
+        [
+          32,
+          27
+        ],
+        [
+          0,
+          1
+        ]
+      ],
+      "reverse_complement_matrix": [
+        [
+          1,
+          -27
+        ],
+        [
+          0,
+          32
+        ]
+      ],
+      "matrix_power": [
+        [
+          32,
+          155
+        ],
+        [
+          0,
+          1
+        ]
+      ],
+      "quotient": [
+        [
+          1,
+          4
+        ],
+        [
+          0,
+          1
+        ]
+      ],
+      "left_cokernel_smith_diagonal": [
+        1,
+        1,
+        32,
+        32
+      ],
+      "weak": true,
+      "strong": false,
+      "checks": {
+        "word_formula": true,
+        "reverse_formula": true,
+        "reverse_complement": true,
+        "line_truncation": true,
+        "prefix_nesting": true,
+        "power_formula": true,
+        "exact_weak_divisibility": true,
+        "fixed_nonzero_cokernel_class": true
+      }
+    },
+    "6": {
+      "modulus": 64,
+      "digits_low_to_high": [
+        1,
+        1,
+        0,
+        1,
+        1,
+        1
+      ],
+      "line_residue": 59,
+      "word": [
+        [
+          64,
+          59
+        ],
+        [
+          0,
+          1
+        ]
+      ],
+      "reverse_complement_matrix": [
+        [
+          1,
+          -59
+        ],
+        [
+          0,
+          64
+        ]
+      ],
+      "matrix_power": [
+        [
+          64,
+          315
+        ],
+        [
+          0,
+          1
+        ]
+      ],
+      "quotient": [
+        [
+          1,
+          4
+        ],
+        [
+          0,
+          1
+        ]
+      ],
+      "left_cokernel_smith_diagonal": [
+        1,
+        1,
+        64,
+        64
+      ],
+      "weak": true,
+      "strong": false,
+      "checks": {
+        "word_formula": true,
+        "reverse_formula": true,
+        "reverse_complement": true,
+        "line_truncation": true,
+        "prefix_nesting": true,
+        "power_formula": true,
+        "exact_weak_divisibility": true,
+        "fixed_nonzero_cokernel_class": true
+      }
+    },
+    "7": {
+      "modulus": 128,
+      "digits_low_to_high": [
+        1,
+        1,
+        0,
+        1,
+        1,
+        1,
+        1
+      ],
+      "line_residue": 123,
+      "word": [
+        [
+          128,
+          123
+        ],
+        [
+          0,
+          1
+        ]
+      ],
+      "reverse_complement_matrix": [
+        [
+          1,
+          -123
+        ],
+        [
+          0,
+          128
+        ]
+      ],
+      "matrix_power": [
+        [
+          128,
+          635
+        ],
+        [
+          0,
+          1
+        ]
+      ],
+      "quotient": [
+        [
+          1,
+          4
+        ],
+        [
+          0,
+          1
+        ]
+      ],
+      "left_cokernel_smith_diagonal": [
+        1,
+        1,
+        128,
+        128
+      ],
+      "weak": true,
+      "strong": false,
+      "checks": {
+        "word_formula": true,
+        "reverse_formula": true,
+        "reverse_complement": true,
+        "line_truncation": true,
+        "prefix_nesting": true,
+        "power_formula": true,
+        "exact_weak_divisibility": true,
+        "fixed_nonzero_cokernel_class": true
+      }
+    },
+    "8": {
+      "modulus": 256,
+      "digits_low_to_high": [
+        1,
+        1,
+        0,
+        1,
+        1,
+        1,
+        1,
+        1
+      ],
+      "line_residue": 251,
+      "word": [
+        [
+          256,
+          251
+        ],
+        [
+          0,
+          1
+        ]
+      ],
+      "reverse_complement_matrix": [
+        [
+          1,
+          -251
+        ],
+        [
+          0,
+          256
+        ]
+      ],
+      "matrix_power": [
+        [
+          256,
+          1275
+        ],
+        [
+          0,
+          1
+        ]
+      ],
+      "quotient": [
+        [
+          1,
+          4
+        ],
+        [
+          0,
+          1
+        ]
+      ],
+      "left_cokernel_smith_diagonal": [
+        1,
+        1,
+        256,
+        256
+      ],
+      "weak": true,
+      "strong": false,
+      "checks": {
+        "word_formula": true,
+        "reverse_formula": true,
+        "reverse_complement": true,
+        "line_truncation": true,
+        "prefix_nesting": true,
+        "power_formula": true,
+        "exact_weak_divisibility": true,
+        "fixed_nonzero_cokernel_class": true
+      }
+    },
+    "9": {
+      "modulus": 512,
+      "digits_low_to_high": [
+        1,
+        1,
+        0,
+        1,
+        1,
+        1,
+        1,
+        1,
+        1
+      ],
+      "line_residue": 507,
+      "word": [
+        [
+          512,
+          507
+        ],
+        [
+          0,
+          1
+        ]
+      ],
+      "reverse_complement_matrix": [
+        [
+          1,
+          -507
+        ],
+        [
+          0,
+          512
+        ]
+      ],
+      "matrix_power": [
+        [
+          512,
+          2555
+        ],
+        [
+          0,
+          1
+        ]
+      ],
+      "quotient": [
+        [
+          1,
+          4
+        ],
+        [
+          0,
+          1
+        ]
+      ],
+      "left_cokernel_smith_diagonal": [
+        1,
+        1,
+        512,
+        512
+      ],
+      "weak": true,
+      "strong": false,
+      "checks": {
+        "word_formula": true,
+        "reverse_formula": true,
+        "reverse_complement": true,
+        "line_truncation": true,
+        "prefix_nesting": true,
+        "power_formula": true,
+        "exact_weak_divisibility": true,
+        "fixed_nonzero_cokernel_class": true
+      }
+    },
+    "10": {
+      "modulus": 1024,
+      "digits_low_to_high": [
+        1,
+        1,
+        0,
+        1,
+        1,
+        1,
+        1,
+        1,
+        1,
+        1
+      ],
+      "line_residue": 1019,
+      "word": [
+        [
+          1024,
+          1019
+        ],
+        [
+          0,
+          1
+        ]
+      ],
+      "reverse_complement_matrix": [
+        [
+          1,
+          -1019
+        ],
+        [
+          0,
+          1024
+        ]
+      ],
+      "matrix_power": [
+        [
+          1024,
+          5115
+        ],
+        [
+          0,
+          1
+        ]
+      ],
+      "quotient": [
+        [
+          1,
+          4
+        ],
+        [
+          0,
+          1
+        ]
+      ],
+      "left_cokernel_smith_diagonal": [
+        1,
+        1,
+        1024,
+        1024
+      ],
+      "weak": true,
+      "strong": false,
+      "checks": {
+        "word_formula": true,
+        "reverse_formula": true,
+        "reverse_complement": true,
+        "line_truncation": true,
+        "prefix_nesting": true,
+        "power_formula": true,
+        "exact_weak_divisibility": true,
+        "fixed_nonzero_cokernel_class": true
+      }
+    },
+    "11": {
+      "modulus": 2048,
+      "digits_low_to_high": [
+        1,
+        1,
+        0,
+        1,
+        1,
+        1,
+        1,
+        1,
+        1,
+        1,
+        1
+      ],
+      "line_residue": 2043,
+      "word": [
+        [
+          2048,
+          2043
+        ],
+        [
+          0,
+          1
+        ]
+      ],
+      "reverse_complement_matrix": [
+        [
+          1,
+          -2043
+        ],
+        [
+          0,
+          2048
+        ]
+      ],
+      "matrix_power": [
+        [
+          2048,
+          10235
+        ],
+        [
+          0,
+          1
+        ]
+      ],
+      "quotient": [
+        [
+          1,
+          4
+        ],
+        [
+          0,
+          1
+        ]
+      ],
+      "left_cokernel_smith_diagonal": [
+        1,
+        1,
+        2048,
+        2048
+      ],
+      "weak": true,
+      "strong": false,
+      "checks": {
+        "word_formula": true,
+        "reverse_formula": true,
+        "reverse_complement": true,
+        "line_truncation": true,
+        "prefix_nesting": true,
+        "power_formula": true,
+        "exact_weak_divisibility": true,
+        "fixed_nonzero_cokernel_class": true
+      }
+    },
+    "12": {
+      "modulus": 4096,
+      "digits_low_to_high": [
+        1,
+        1,
+        0,
+        1,
+        1,
+        1,
+        1,
+        1,
+        1,
+        1,
+        1,
+        1
+      ],
+      "line_residue": 4091,
+      "word": [
+        [
+          4096,
+          4091
+        ],
+        [
+          0,
+          1
+        ]
+      ],
+      "reverse_complement_matrix": [
+        [
+          1,
+          -4091
+        ],
+        [
+          0,
+          4096
+        ]
+      ],
+      "matrix_power": [
+        [
+          4096,
+          20475
+        ],
+        [
+          0,
+          1
+        ]
+      ],
+      "quotient": [
+        [
+          1,
+          4
+        ],
+        [
+          0,
+          1
+        ]
+      ],
+      "left_cokernel_smith_diagonal": [
+        1,
+        1,
+        4096,
+        4096
+      ],
+      "weak": true,
+      "strong": false,
+      "checks": {
+        "word_formula": true,
+        "reverse_formula": true,
+        "reverse_complement": true,
+        "line_truncation": true,
+        "prefix_nesting": true,
+        "power_formula": true,
+        "exact_weak_divisibility": true,
+        "fixed_nonzero_cokernel_class": true
+      }
+    },
+    "13": {
+      "modulus": 8192,
+      "digits_low_to_high": [
+        1,
+        1,
+        0,
+        1,
+        1,
+        1,
+        1,
+        1,
+        1,
+        1,
+        1,
+        1,
+        1
+      ],
+      "line_residue": 8187,
+      "word": [
+        [
+          8192,
+          8187
+        ],
+        [
+          0,
+          1
+        ]
+      ],
+      "reverse_complement_matrix": [
+        [
+          1,
+          -8187
+        ],
+        [
+          0,
+          8192
+        ]
+      ],
+      "matrix_power": [
+        [
+          8192,
+          40955
+        ],
+        [
+          0,
+          1
+        ]
+      ],
+      "quotient": [
+        [
+          1,
+          4
+        ],
+        [
+          0,
+          1
+        ]
+      ],
+      "left_cokernel_smith_diagonal": [
+        1,
+        1,
+        8192,
+        8192
+      ],
+      "weak": true,
+      "strong": false,
+      "checks": {
+        "word_formula": true,
+        "reverse_formula": true,
+        "reverse_complement": true,
+        "line_truncation": true,
+        "prefix_nesting": true,
+        "power_formula": true,
+        "exact_weak_divisibility": true,
+        "fixed_nonzero_cokernel_class": true
+      }
+    },
+    "14": {
+      "modulus": 16384,
+      "digits_low_to_high": [
+        1,
+        1,
+        0,
+        1,
+        1,
+        1,
+        1,
+        1,
+        1,
+        1,
+        1,
+        1,
+        1,
+        1
+      ],
+      "line_residue": 16379,
+      "word": [
+        [
+          16384,
+          16379
+        ],
+        [
+          0,
+          1
+        ]
+      ],
+      "reverse_complement_matrix": [
+        [
+          1,
+          -16379
+        ],
+        [
+          0,
+          16384
+        ]
+      ],
+      "matrix_power": [
+        [
+          16384,
+          81915
+        ],
+        [
+          0,
+          1
+        ]
+      ],
+      "quotient": [
+        [
+          1,
+          4
+        ],
+        [
+          0,
+          1
+        ]
+      ],
+      "left_cokernel_smith_diagonal": [
+        1,
+        1,
+        16384,
+        16384
+      ],
+      "weak": true,
+      "strong": false,
+      "checks": {
+        "word_formula": true,
+        "reverse_formula": true,
+        "reverse_complement": true,
+        "line_truncation": true,
+        "prefix_nesting": true,
+        "power_formula": true,
+        "exact_weak_divisibility": true,
+        "fixed_nonzero_cokernel_class": true
+      }
+    },
+    "15": {
+      "modulus": 32768,
+      "digits_low_to_high": [
+        1,
+        1,
+        0,
+        1,
+        1,
+        1,
+        1,
+        1,
+        1,
+        1,
+        1,
+        1,
+        1,
+        1,
+        1
+      ],
+      "line_residue": 32763,
+      "word": [
+        [
+          32768,
+          32763
+        ],
+        [
+          0,
+          1
+        ]
+      ],
+      "reverse_complement_matrix": [
+        [
+          1,
+          -32763
+        ],
+        [
+          0,
+          32768
+        ]
+      ],
+      "matrix_power": [
+        [
+          32768,
+          163835
+        ],
+        [
+          0,
+          1
+        ]
+      ],
+      "quotient": [
+        [
+          1,
+          4
+        ],
+        [
+          0,
+          1
+        ]
+      ],
+      "left_cokernel_smith_diagonal": [
+        1,
+        1,
+        32768,
+        32768
+      ],
+      "weak": true,
+      "strong": false,
+      "checks": {
+        "word_formula": true,
+        "reverse_formula": true,
+        "reverse_complement": true,
+        "line_truncation": true,
+        "prefix_nesting": true,
+        "power_formula": true,
+        "exact_weak_divisibility": true,
+        "fixed_nonzero_cokernel_class": true
+      }
+    },
+    "16": {
+      "modulus": 65536,
+      "digits_low_to_high": [
+        1,
+        1,
+        0,
+        1,
+        1,
+        1,
+        1,
+        1,
+        1,
+        1,
+        1,
+        1,
+        1,
+        1,
+        1,
+        1
+      ],
+      "line_residue": 65531,
+      "word": [
+        [
+          65536,
+          65531
+        ],
+        [
+          0,
+          1
+        ]
+      ],
+      "reverse_complement_matrix": [
+        [
+          1,
+          -65531
+        ],
+        [
+          0,
+          65536
+        ]
+      ],
+      "matrix_power": [
+        [
+          65536,
+          327675
+        ],
+        [
+          0,
+          1
+        ]
+      ],
+      "quotient": [
+        [
+          1,
+          4
+        ],
+        [
+          0,
+          1
+        ]
+      ],
+      "left_cokernel_smith_diagonal": [
+        1,
+        1,
+        65536,
+        65536
+      ],
+      "weak": true,
+      "strong": false,
+      "checks": {
+        "word_formula": true,
+        "reverse_formula": true,
+        "reverse_complement": true,
+        "line_truncation": true,
+        "prefix_nesting": true,
+        "power_formula": true,
+        "exact_weak_divisibility": true,
+        "fixed_nonzero_cokernel_class": true
+      }
+    }
+  }
+}

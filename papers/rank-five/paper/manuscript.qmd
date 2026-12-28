@@ -1,0 +1,212 @@
+---
+title: "Exact index images and chain equivalence at PSU(3) level four"
+author: "John Doe"
+date: 2026-12-27
+date-format: long
+license: CC0 1.0 Universal
+version: "1.0.0"
+collection-order: 4
+series-section: chains
+description: "Numerical index images for primitive sites in the triality-zero sector of SU(3) at level four."
+abstract: |
+  For the triality-zero sector of $SU(3)_4$ we compute the numerical index image for every primitive fusion spin chain. For the simple site $A=(3,0)$ the two previously exhibited positive units generate the entire image. A rational rank obstruction excludes a nonregular module at any cut of this chain. At other sites a quadratic character determines whether the nonregular module contributes a square-root index. We also give a two-site test for existence of bounded-spread isomorphisms. For the simple site we derive the upper bound from the half-chain lemma, one-cut proposition and generator test in the companion article, without invoking recurrence.
+keywords:
+  - "quantum cellular automata"
+  - "fusion rings"
+  - "PSU(3)"
+  - "index theory"
+bibliography: [references.bib, collection.bib]
+csl: american-mathematical-society.csl
+link-citations: true
+reference-section-title: References
+format:
+  html:
+    toc: true
+    toc-depth: 3
+    number-sections: true
+    anchor-sections: true
+    html-math-method: mathml
+    theme: cosmo
+    css: paper.css
+    include-in-header: html-head.html
+    format-links: false
+  typst:
+    toc: true
+    number-sections: true
+    section-numbering: "1.1"
+    papersize: us-letter
+    margin:
+      x: 1in
+      y: 0.75in
+    fontsize: 10pt
+    mainfont: Gelasio
+    font-paths: fonts
+    keep-typ: true
+    pdf-standard: "1.7"
+---
+
+# Formula
+
+**Editions and artifacts** · [PDF](paper.pdf) · [Markdown](paper.md) · [Reproducibility package](../reproducibility/chains/index.html) · [Citation](CITATION.cff) · [Source package](../sources.zip) · [All papers](../index.html)
+
+Use the unitary modular category $\mathcal C=PSU(3)_4$ in the convention of [@DoePositive; @BruillardEtAl2016], with simples $1,A,B,C,D$ of weights $(0,0),(3,0),(0,3),(1,1),(2,2)$. Let
+
+$$
+ u=2\cos(2\pi/7),\quad u^3+u^2-2u-1=0,\quad
+ \eta=(-1+\sqrt{-7})/2,\quad w=1+u+u^2 .
+$$
+
+Write $O=\mathbb Z[u]$, $T=\mathbb Z[\eta]$. For any primitive site $x$ write $(\delta,\beta)$ for its coordinates from this table, extended additively.
+
+| Simple | Dimension | Quadratic character |
+|:---|:---|:---|
+| $1$ | $1$ | $1$ |
+| $A$ | $1+u$ | $\eta$ |
+| $B$ | $1+u$ | $\bar\eta$ |
+| $C$ | $u^2+2u$ | $1$ |
+| $D$ | $u^2+u$ | $-1$ |
+
+Here positive means positive at the specified real embedding. Set $S=O[1/\delta]^\times_{>0}$. Let $\pi:O\to\mathbb F_7$ send $u$ to $2$, and $\tau:T\to\mathbb F_7$ send $\eta$ to $3$.
+
+For a quantum cellular automaton $\alpha$ on the $x$ chain, let $A_i$ be the left half-chain factor ending at $i$. Choose $k,n\ge0$ with $A_{-k}\subseteq P=\alpha(A_0)\subseteq A_{n-k}$. Following [@DoeRecurringCuts, Theorem 1] and the index convention after its Lemma 2, we use the positive square root of the normalized Jones index
+
+$$
+ \mathrm{Ind}(\alpha)
+ =\sqrt{\frac{[P:A_{-k}]}{[A_0:A_{-k}]}}
+ =\frac{|Y|}{\delta^k},\qquad |Y|=\sqrt{[P:A_{-k}]} .
+$$
+
+Here $Y$ is the standard arrow for $A_{-k}\subseteq P$. In an ordinary factorization $YZ=x^n$ the size $|Y|$ is the categorical dimension $d(Y)$. The shift carrying $A_0$ to $A_1$ has index $\delta$.
+
+::: {.result}
+**Theorem 1.** The numerical QCA index image is as follows.
+
+1. If $\beta=0$, the image is $S\cup\sqrt w\,S$. These cosets are disjoint.
+2. If $\beta\ne0$ and $\tau(\beta)=0$, the image is $S$.
+3. Otherwise put $H=\tau(T[1/\beta]^\times)$. The image is $\{a\in S:\pi(a)\in H\}$. The group $H$ is either the signs or all of $\mathbb F_7^\times$. In the former case the image has index three in $S$.
+:::
+
+In particular the image for $A$ and for $B$ is exactly $\langle u,1+u\rangle\cong\mathbb Z^2$. For $A$ this proves equality in the lower inclusion of [@DoePositive, Theorem 7.1]. The rank bound excludes nonregular modules at these cuts even though such modules exist over $\mathcal C$.
+
+::: {.result}
+**Theorem 2.** For two primitive sites in this category, bounded-spread isomorphism exists exactly when their dimensions agree and their quadratic coordinates agree up to a sign and complex conjugation. Whenever possible, a two-site blocking and an optional charge conjugation suffice.
+:::
+
+# The rank test
+
+We call a site primitive if some positive tensor power contains all simples. In this category this excludes just the multiples of the tensor unit among nonnegative classes. Indeed $A^6,B^6$ have full support, as do $C^2$ and $D^3$. The level-four fusion rules used here are
+
+$$
+\begin{aligned}
+ A^2&=B+D,&B^2&=A+D,&AB&=1+C,\\
+ AC&=A+C+D,&BC&=B+C+D,\\
+ AD&=B+C,&BD&=A+C,\\
+ C^2&=1+A+B+2C+D,& CD&=A+B+C+D,& D^2&=1+C+D .
+\end{aligned}
+$$
+
+They can be obtained by using the truncated fundamental rule on weights $a,b\ge0$, $a+b\le4$: the three candidate successors are $(a+1,b),(a-1,b+1),(a,b-1)$, retaining only allowed weights. The dual matrix is the transpose. In the row convention the weight $(3,0)$ acts by $F^3-2FF^{\mathsf T}+I$ for this fundamental matrix $F$, and $D$ by $A^2-B$. Restrict to triality zero. The script `chains/verify.py` in the reproducibility package performs this construction. The dimension column is the positive fusion character. Both columns satisfy every relation. Their joint coordinate matrix on the integral bases has absolute determinant seven. The coordinates obey the common residue relation and the latter has index seven, proving
+
+$$
+ K_0(\mathcal C)=O\times_{\mathbb F_7}T.
+$$
+
+In particular rational multiplication by $x^n$ has rank five if $\beta\ne0$, and three otherwise.
+
+::: {.result}
+**Lemma 3.** Any indecomposable semisimple module category has either the regular action with an actual regular generator, or the three-simple action below.
+:::
+
+**Proof.** Let $M$ denote the action of $A$ on its simple basis. Reciprocity gives $M^{\mathsf T}$ for $B$, so $M$ is normal. Its sixth power is strictly positive: $A^6$ contains all simples and every pair of module simples is connected by the action of some simple by indecomposability and rigidity. The regular dimension element gives a positive eigenvector with eigenvalue $1+u$ (apply it to the sum of the basis). The characteristic polynomial over $\mathbb Q$ is therefore
+
+$$
+ (t^3-2t^2-t+1)(t^2+t+2)^j .
+$$
+
+Indeed the displayed factors are irreducible and give the eigenvalues in the two fields above. The Perron root has multiplicity one. The trace $2-j$ gives $j=0,1,2$. We have
+
+$$
+ \operatorname{tr}(M^2)=6-3j,\qquad
+ \operatorname{tr}(MM^{\mathsf T})=6+4j .
+$$
+
+For $j=1,2$ the mean squared row norm is two. If every row had squared norm two, every row sum would be two, contradicting the Perron root. There are no zero rows. Choose a row of squared norm one, with unique entry at column $b$ in row $a$. It is off the diagonal by irreducibility. Column $a$ also has squared norm one by normality.
+
+Suppose the entry is reciprocated. For $j=2$ this contradicts the zero trace of $M^2$. For $j=1$ row and column $a$ agree, supported at $b$. Comparing the $a$ rows of $MM^{\mathsf T}$ and $M^{\mathsf T}M$ shows row and column $b$ agree as well. Thus the skew matrix $M-M^{\mathsf T}$ is supported on three vertices. Its squared Frobenius norm is $2(10-3)=14$. This writes seven as three integer squares, impossible modulo eight.
+
+The chosen row therefore has $(M^2)_{aa}=0$. Its diagonal entries for $A,B,C,D$ are all zero, using $C=AB-1$ and $D=A^2-B$. By reciprocity the internal end of $a$ is the tensor unit. The functor $s\mapsto sa$ is then fully faithful by internal-Hom adjunction and essentially surjective by indecomposability. This is the regular case.
+
+When $j=0$ the spectrum is real, so normality makes $M$ symmetric. Trace two and squared Frobenius norm six on three connected vertices force two loops of weight one and a path with simple edges. The determinant $-1$ forces exactly one loop at an endpoint. With the unlooped endpoint first, the middle second, this is
+
+$$
+ M=\begin{pmatrix}0&1&0\\1&1&1\\0&1&1\end{pmatrix}
+$$
+
+in path order. Equivalently $A=B=M$ on the module, $C=M^2-I$, $D=M^2-M$. The first vertex $a$ has internal end $1+D$. The other two vertices are $Aa$ and $(D-1)a$ as integral classes. $\square$
+
+# Nonsingular sites
+
+Relabel the lower cut $A_{-k}$ as the origin. The half-chain realization [@DoeRecurringCuts, Lemma 2] identifies the diagonal category with $\mathcal C$. By [@DoeRecurringCuts, Proposition 3] the intermediate factor $P$ gives arrows $Y,Z$ with $YZ\simeq x^n$. The summand closure of $\mathcal C Y$ is a finite indecomposable module category of rank at least the rational rank of multiplication by $x^n$. For $\beta\ne0$ this bound is five, so Lemma 3 gives a regular generator $a$.
+
+By the generator test [@DoeRecurringCuts, Lemma 3.1], $a$ is an equivalence and $Y\bar a$ is a diagonal object of dimension $|Y|$. Also $aZ$ is diagonal since $a$ is a summand of $sY$ for some $s\in\mathcal C$. Thus $(Y\bar a)(aZ)\simeq x^n$ is an ordinary positive factorization whose first factor has dimension $\delta^k\mathrm{Ind}(\alpha)$. Conversely, for any ordinary positive factorization, commutativity and semisimplicity identify the products in either order. The alternating construction in the converse of [@DoeRecurringCuts, Theorem 1] realizes the first factor dimension by a generalized translation.
+
+For clarity, positive dimensions of units in the localization at $x$ are exactly the shifted positive factor dimensions. One direction follows from the product equation. Conversely write a positive-dimensional unit and its inverse as $v/x^a$ and $z/x^b$. Then $x^k vz=x^{k+a+b}$ for some $k$. Both numerators have positive dimension, so multiplying them by sufficiently long $x$ tails makes all coefficients positive by primitive Perron convergence. Absorb $k$ into one tail and correct by translation. The same lower argument works even when $x$ is a zero divisor.
+
+The pullback description now gives the upper and lower answers at once. Localize the exact additive difference sequence of the two coordinates and their common residue at $x$. The residue survives if and only if $\pi(\delta)=\tau(\beta)\ne0$. In a pullback, units are compatible pairs of units. If the residue survives, $H$ contains both signs and $\pi(u)=2$ has order three, so the asserted index follows. For computation, $T$ is norm Euclidean: round the imaginary coordinate in steps $\sqrt7/2$, then the real coordinate in steps one. The squared error is at most $7/16+1/4<1$. Hence $H$ is generated by signs and the residues of the prime elements dividing $\beta$, since the only unlocalized units are signs by the norm form. A prime element contributes outside the signs exactly when its norm differs from one modulo seven, since conjugation preserves the residue. Equivalently, with the ramified case already removed, check the **rational** prime divisors of $N(\beta)$. A split prime contributes norm $p$ and an inert prime norm $p^2$. A split prime is a square modulo seven by the norm formula, so cannot be $-1\bmod7$. Thus $H$ is full exactly when some rational prime divisor of the norm lies outside the signs modulo seven. This includes the empty prime list as the signs-only case.
+
+For $A$ we have $\tau(\eta)=3$, a generator of the six-element group. Moreover $1+u$ is a unit since $(1+u)^{-1}=2-u^2$. Thus the index image is $O^\times_{>0}$. The same applies to $B$.
+
+## Certifying the full unit group
+
+Both $u$ and $v=1+u$ are units, with $u^{-1}=u^2+u-2$. In the physical embedding both exceed one, while at the smallest root $|u|>1$ and $|v|<1$. Their logarithmic absolute-value vectors are independent and span the plane of coordinate sum zero. Multiply any unit by powers of these units so its log vector lies in their centered fundamental parallelogram. The trace of its square is bounded by the maximum of $\sum_i |u_i|^{\pm1}|1+u_i|^{\pm1}$ over four common sign choices by convexity. The three rational isolating intervals
+
+$$
+ (1.24,1.25),\quad(-0.45,-0.44),\quad(-1.81,-1.80)
+$$
+
+give a strict bound below six in each case by endpoint estimates. For a reduced unit $a+bu+cu^2$ its trace of the square is thus at most five. The Gram matrix and inverse diagonal are
+
+$$
+ Q=\begin{pmatrix}3&-1&5\\-1&5&-4\\5&-4&13\end{pmatrix},
+ \qquad \mathrm{diag}(Q^{-1})=(1,2/7,2/7).
+$$
+
+Cauchy–Schwarz gives $|a|\le2$, $|b|,|c|\le1$. The nonzero possibilities up to sign are $1,u,u^2-2,u^2+u-1$. The last two are $-v^{-1}$ and $v/u$. This proves $O^\times_{>0}=\langle u,v\rangle$. In the original chain, $A^5=D(2\cdot1+A+4C)$ realizes $uv$, and translation realizes $v$, giving a second explicit check on the lower generators.
+
+# The singular sites
+
+Let $\beta=0$. Then $\pi(\delta)=0$ and localization kills the quadratic coordinate as well as the residue. The positive ordinary factor image is all of $S$. Also $N_{\mathbb Q(u)/\mathbb Q}(w)=7$, so $wO$ is exactly the kernel of $\pi$ by its index, and $w$ becomes a unit on inverting $\delta$. It is not a square in $\mathbb Q(u)$ by its norm.
+
+For the upper bound use the same one-cut module. In the regular case the index is in $O[1/\delta]$. In the rank-three case every object $Y$ there has class $f a$ with $f$ integral in the fusion ring by Lemma 3. The identity $Y\bar Y=f(1+D)\bar f$ holds in the Grothendieck group by bilinearity. Thus its size is $\sqrt w\,|d(f)|$. Consequently the index lies in $O[1/\delta]$ or $\sqrt w\,O[1/\delta]$. Its inverse satisfies the same dichotomy. Since $\sqrt w$ is outside the cubic field, the two types cannot mix in a product equal to one. Since $w$ is a localized unit, this proves the claimed upper bound.
+
+## Constructing the additional ratio
+
+This step uses external categorical existence results. The category is the nondegenerate triality-zero factor of $SU(3)_4$ [@BruillardEtAl2016]. The invertible order-three subcategory is nondegenerate (the simple-current spin at level four is $4/3$ modulo integers), with triality-zero centralizer. Charge conjugation is a braided autoequivalence [@EdieMichell2022] preserving this factor and interchanging $A,B$. The Picard isomorphism [@Picard, Corollary 4.6] gives a nonregular invertible module category. By [@Haploid, Corollary 3.8] it is realized by a haploid Q-system. Its unitary Morita linking category has on the other side the dual fusion category, tensor equivalent to the original by invertibility. We use right actions in left-to-right order, inserting the braided opposite equivalence if needed. Reutter [@Reutter, Theorem 1] makes the tensor identification unitary. Thus both diagonal categories are the stated category, with three mixed simples by Lemma 3. This argument requires actual module existence, not just the three-by-three matrix.
+
+Take the simple $a$ at the unlooped endpoint, so $a\bar a=1+D$. In the other corner $\bar a a$ also has zero quadratic coordinate. To see this, the right action on the three mixed simples likewise has only the cubic summand by the characteristic polynomial argument. The quadratic central idempotent in the rationalized ring acts as zero, hence annihilates $\bar a a$ on the right. Its dimension equals $w$: use $(a\bar a)a=a(\bar a a)$ and pair with a simultaneous strictly positive dimension row, as in the proof of [@DoeRecurringCuts, Theorem 1]. Thus $\bar a a$ is also $1+D$ in the second corner by injectivity of the two coordinates.
+
+The pair $(\delta^2/w,0)$ is integral in the pullback, since $\delta\in wO$. It defines a signed class $b_0$ with $(1+D)b_0=x^2$. Multiply by a sufficiently large power of $x$ to obtain a positive class $b=b_0 x^j$. Now put
+
+$$
+ Y=a,\qquad Z=\bar a b,\qquad YZ=x^{2+j}.
+$$
+
+The second product $\bar a b a$ has zero quadratic coordinate by exactly the same idempotent test and dimension $w d(b)$ by the common dimension row (equivalently compare $(YZ)Y$ with $Y(ZY)$). Therefore $ZY=x^{2+j}$ in the second corner. Equality of classes gives unitary object isomorphisms. The alternating construction in [@DoeRecurringCuts, Theorem 1] realizes $\sqrt w$. Together with $S$ this proves Theorem 1. $\square$
+
+**Examples.** The sites $1+D$ and $2\cdot1+D$ are primitive since $D^2$ contains $C$ and $CD$ contains $A,B$. For $1+D$ the extra ratio $\sqrt w$ occurs at block length one, with $Y=a,Z=\bar a$. For $2\cdot1+D$ the quadratic entry is one. Its index image has index three in its localized scalar group, excluding $u$ while admitting $u^3$. More generally, for each integer $l\ge1$, the two sites $l(1+D)$ and $1+l(1+D)$ have these same respective behaviors relative to their own scalar groups: the first has the extra square root and the second has the index-three restriction. The entire change in the quadratic component is from zero to one.
+
+# Equivalence of chains
+
+**Proof of Theorem 2.** By [@DoeRecurringCuts, Theorem 1], an isomorphism gives a linking pair $YZ\simeq x^m$, $ZY\simeq y^m$ for some $m>0$. Pair $(YZ)Y=Y(ZY)$ with a simultaneous strictly positive dimension row $h$ on the mixed module, as in the proof of that theorem. Then $\delta_x^m h(Y)=\delta_y^m h(Y)$. Since $h(Y)>0$ and both site dimensions are positive, $\delta_x=\delta_y$.
+
+If both quadratic coordinates vanish, the two classes therefore agree in the pullback, giving an isomorphism already at length one. Otherwise the linking pair gives an indecomposable mixed module (any simple $b$ can be reached from $a$ through $b\bar a$). Its rank is at least the rational multiplication rank of each site power, by the same two multiplication maps as in Proposition 3 of [@DoeRecurringCuts]. For the other corner use the opposite mixed category and reverse the pair. Thus the rank is at least five and Lemma 3 gives a regular generator. Conjugation by its equivalence identifies the two corner categories. The commuting fusion ring then makes the two products equal under that identification. Any tensor relabeling preserves dimensions, so the only possible permutation is exchange of $A,B$. This acts as complex conjugation on the quadratic coordinate. The quadratic coordinates after relabeling have equal $m$th powers, so both are nonzero. Their ratio is a root of unity in $\mathbb Q(\sqrt{-7})$, necessarily a sign.
+
+Conversely, apply charge conjugation if necessary and square the two classes. Equality in both coordinates yields identical classes, and the two-site blocking gives an isomorphism. $\square$
+
+In particular, charge conjugation identifies the numerical QCA index images of the $A$ and $B$ chains by a bounded-spread isomorphism. This does not turn charge conjugation into a literal internal on-site symmetry of a fixed $A$ presentation.
+
+# Dependencies and checks
+
+The rank-five proof uses the one-cut factorization into **mixed** arrows, not an assumption that all intermediate modules are regular. The unit computation and trace restriction are independent of the singular-site construction. The companion script checks the fusion table, both coordinates, characteristic factors, integer lattice, unit bound and three-simple action. It does not prove the external categorical existence inputs, the half-chain realization or novelty.
+
+This work is dedicated to the public domain under **CC0 1.0 Universal**.

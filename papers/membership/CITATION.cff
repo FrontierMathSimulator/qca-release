@@ -1,0 +1,24 @@
+cff-version: 1.2.0
+message: Please cite the article in preferred-citation.
+title: Finite tests for cut classes and the unit group of a six-grade chain Reproducibility Package
+type: software
+authors:
+  - family-names: Doe
+    given-names: John
+version: 1.0.0
+date-released: 2026-12-27
+license: CC0-1.0
+abstract: An effective test for positive factorizations in a given linking category and spread estimates for a six-grade chain.
+keywords:
+  - Perron theory
+  - group rings
+  - circuit complexity
+  - quantum cellular automata
+preferred-citation:
+  type: article
+  authors:
+    - family-names: Doe
+      given-names: John
+  title: Finite tests for cut classes and the unit group of a six-grade chain
+  date-published: 2026-12-27
+  abstract: An effective test for positive factorizations in a given linking category and spread estimates for a six-grade chain.

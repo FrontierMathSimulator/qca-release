@@ -1,0 +1,16 @@
+/input/
+/.tools/
+/.venv/
+**/.quarto/
+**/__pycache__/
+*.py[cod]
+**/_freeze/
+.pytest_cache/
+/.scratch/
+/docs/
+/results/
+/tmp/
+/papers/*/paper/main.pdf
+/papers/*/paper/*.typ
+*.quarto_ipynb
+/reproducibility/**/results/

@@ -1,0 +1,834 @@
+{
+  "schema_version": 1,
+  "purpose": "two-character, two-orientation scalar Iwahori certificate",
+  "resource_ceiling": {
+    "maximum_word_depth": 4,
+    "words_per_character_orientation_at_largest_depth": 81,
+    "maximum_application_depth": 10,
+    "maximum_matrix_size": 5,
+    "fiber_product_enumeration": false
+  },
+  "prime": 3,
+  "residual_characters": [
+    "top",
+    "bottom"
+  ],
+  "orientations": {
+    "affine": {
+      "letters": [
+        [
+          [
+            3,
+            0
+          ],
+          [
+            0,
+            1
+          ]
+        ],
+        [
+          [
+            3,
+            1
+          ],
+          [
+            0,
+            1
+          ]
+        ],
+        [
+          [
+            3,
+            2
+          ],
+          [
+            0,
+            1
+          ]
+        ]
+      ],
+      "reverse": [
+        [
+          [
+            1,
+            0
+          ],
+          [
+            0,
+            3
+          ]
+        ],
+        [
+          [
+            1,
+            -1
+          ],
+          [
+            0,
+            3
+          ]
+        ],
+        [
+          [
+            1,
+            -2
+          ],
+          [
+            0,
+            3
+          ]
+        ]
+      ]
+    },
+    "infinity": {
+      "letters": [
+        [
+          [
+            1,
+            0
+          ],
+          [
+            0,
+            3
+          ]
+        ],
+        [
+          [
+            1,
+            0
+          ],
+          [
+            3,
+            3
+          ]
+        ],
+        [
+          [
+            1,
+            0
+          ],
+          [
+            6,
+            3
+          ]
+        ]
+      ],
+      "reverse": [
+        [
+          [
+            3,
+            0
+          ],
+          [
+            0,
+            1
+          ]
+        ],
+        [
+          [
+            3,
+            0
+          ],
+          [
+            -3,
+            1
+          ]
+        ],
+        [
+          [
+            3,
+            0
+          ],
+          [
+            -6,
+            1
+          ]
+        ]
+      ]
+    }
+  },
+  "letter_checks": {
+    "top": {
+      "affine": {
+        "letter_scalar": 3,
+        "reverse_scalar": 1,
+        "checks": [
+          {
+            "digit": 0,
+            "letter_fiber_congruence": true,
+            "reverse_fiber_congruence": true,
+            "two_sided_product": true
+          },
+          {
+            "digit": 1,
+            "letter_fiber_congruence": true,
+            "reverse_fiber_congruence": true,
+            "two_sided_product": true
+          },
+          {
+            "digit": 2,
+            "letter_fiber_congruence": true,
+            "reverse_fiber_congruence": true,
+            "two_sided_product": true
+          }
+        ]
+      },
+      "infinity": {
+        "letter_scalar": 1,
+        "reverse_scalar": 3,
+        "checks": [
+          {
+            "digit": 0,
+            "letter_fiber_congruence": true,
+            "reverse_fiber_congruence": true,
+            "two_sided_product": true
+          },
+          {
+            "digit": 1,
+            "letter_fiber_congruence": true,
+            "reverse_fiber_congruence": true,
+            "two_sided_product": true
+          },
+          {
+            "digit": 2,
+            "letter_fiber_congruence": true,
+            "reverse_fiber_congruence": true,
+            "two_sided_product": true
+          }
+        ]
+      }
+    },
+    "bottom": {
+      "affine": {
+        "letter_scalar": 1,
+        "reverse_scalar": 3,
+        "checks": [
+          {
+            "digit": 0,
+            "letter_fiber_congruence": true,
+            "reverse_fiber_congruence": true,
+            "two_sided_product": true
+          },
+          {
+            "digit": 1,
+            "letter_fiber_congruence": true,
+            "reverse_fiber_congruence": true,
+            "two_sided_product": true
+          },
+          {
+            "digit": 2,
+            "letter_fiber_congruence": true,
+            "reverse_fiber_congruence": true,
+            "two_sided_product": true
+          }
+        ]
+      },
+      "infinity": {
+        "letter_scalar": 3,
+        "reverse_scalar": 1,
+        "checks": [
+          {
+            "digit": 0,
+            "letter_fiber_congruence": true,
+            "reverse_fiber_congruence": true,
+            "two_sided_product": true
+          },
+          {
+            "digit": 1,
+            "letter_fiber_congruence": true,
+            "reverse_fiber_congruence": true,
+            "two_sided_product": true
+          },
+          {
+            "digit": 2,
+            "letter_fiber_congruence": true,
+            "reverse_fiber_congruence": true,
+            "two_sided_product": true
+          }
+        ]
+      }
+    }
+  },
+  "chart_switch_obstruction": {
+    "matrix": [
+      [
+        0,
+        1
+      ],
+      [
+        3,
+        0
+      ]
+    ],
+    "square": [
+      [
+        3,
+        0
+      ],
+      [
+        0,
+        3
+      ]
+    ],
+    "characters": {
+      "top": {
+        "letter_character": 0,
+        "reverse_character": 0,
+        "both_scalar_lifts_forced_divisible": true,
+        "product_cannot_equal_uniformizer": true
+      },
+      "bottom": {
+        "letter_character": 0,
+        "reverse_character": 0,
+        "both_scalar_lifts_forced_divisible": true,
+        "product_cannot_equal_uniformizer": true
+      }
+    }
+  },
+  "levels": {
+    "top": {
+      "affine": {
+        "1": {
+          "words_checked": 3,
+          "word_scalar": 3,
+          "reverse_word_scalar": 1,
+          "smith_profiles": [
+            [
+              1,
+              1,
+              3,
+              3,
+              3
+            ]
+          ],
+          "checks": {
+            "fiber_congruences": true,
+            "reversed_complements": true,
+            "pure_primary_profile": true
+          }
+        },
+        "2": {
+          "words_checked": 9,
+          "word_scalar": 9,
+          "reverse_word_scalar": 1,
+          "smith_profiles": [
+            [
+              1,
+              1,
+              9,
+              9,
+              9
+            ]
+          ],
+          "checks": {
+            "fiber_congruences": true,
+            "reversed_complements": true,
+            "pure_primary_profile": true
+          }
+        },
+        "3": {
+          "words_checked": 27,
+          "word_scalar": 27,
+          "reverse_word_scalar": 1,
+          "smith_profiles": [
+            [
+              1,
+              1,
+              27,
+              27,
+              27
+            ]
+          ],
+          "checks": {
+            "fiber_congruences": true,
+            "reversed_complements": true,
+            "pure_primary_profile": true
+          }
+        },
+        "4": {
+          "words_checked": 81,
+          "word_scalar": 81,
+          "reverse_word_scalar": 1,
+          "smith_profiles": [
+            [
+              1,
+              1,
+              81,
+              81,
+              81
+            ]
+          ],
+          "checks": {
+            "fiber_congruences": true,
+            "reversed_complements": true,
+            "pure_primary_profile": true
+          }
+        }
+      },
+      "infinity": {
+        "1": {
+          "words_checked": 3,
+          "word_scalar": 1,
+          "reverse_word_scalar": 3,
+          "smith_profiles": [
+            [
+              1,
+              1,
+              1,
+              3,
+              3
+            ]
+          ],
+          "checks": {
+            "fiber_congruences": true,
+            "reversed_complements": true,
+            "pure_primary_profile": true
+          }
+        },
+        "2": {
+          "words_checked": 9,
+          "word_scalar": 1,
+          "reverse_word_scalar": 9,
+          "smith_profiles": [
+            [
+              1,
+              1,
+              1,
+              9,
+              9
+            ]
+          ],
+          "checks": {
+            "fiber_congruences": true,
+            "reversed_complements": true,
+            "pure_primary_profile": true
+          }
+        },
+        "3": {
+          "words_checked": 27,
+          "word_scalar": 1,
+          "reverse_word_scalar": 27,
+          "smith_profiles": [
+            [
+              1,
+              1,
+              1,
+              27,
+              27
+            ]
+          ],
+          "checks": {
+            "fiber_congruences": true,
+            "reversed_complements": true,
+            "pure_primary_profile": true
+          }
+        },
+        "4": {
+          "words_checked": 81,
+          "word_scalar": 1,
+          "reverse_word_scalar": 81,
+          "smith_profiles": [
+            [
+              1,
+              1,
+              1,
+              81,
+              81
+            ]
+          ],
+          "checks": {
+            "fiber_congruences": true,
+            "reversed_complements": true,
+            "pure_primary_profile": true
+          }
+        }
+      }
+    },
+    "bottom": {
+      "affine": {
+        "1": {
+          "words_checked": 3,
+          "word_scalar": 1,
+          "reverse_word_scalar": 3,
+          "smith_profiles": [
+            [
+              1,
+              1,
+              1,
+              3,
+              3
+            ]
+          ],
+          "checks": {
+            "fiber_congruences": true,
+            "reversed_complements": true,
+            "pure_primary_profile": true
+          }
+        },
+        "2": {
+          "words_checked": 9,
+          "word_scalar": 1,
+          "reverse_word_scalar": 9,
+          "smith_profiles": [
+            [
+              1,
+              1,
+              1,
+              9,
+              9
+            ]
+          ],
+          "checks": {
+            "fiber_congruences": true,
+            "reversed_complements": true,
+            "pure_primary_profile": true
+          }
+        },
+        "3": {
+          "words_checked": 27,
+          "word_scalar": 1,
+          "reverse_word_scalar": 27,
+          "smith_profiles": [
+            [
+              1,
+              1,
+              1,
+              27,
+              27
+            ]
+          ],
+          "checks": {
+            "fiber_congruences": true,
+            "reversed_complements": true,
+            "pure_primary_profile": true
+          }
+        },
+        "4": {
+          "words_checked": 81,
+          "word_scalar": 1,
+          "reverse_word_scalar": 81,
+          "smith_profiles": [
+            [
+              1,
+              1,
+              1,
+              81,
+              81
+            ]
+          ],
+          "checks": {
+            "fiber_congruences": true,
+            "reversed_complements": true,
+            "pure_primary_profile": true
+          }
+        }
+      },
+      "infinity": {
+        "1": {
+          "words_checked": 3,
+          "word_scalar": 3,
+          "reverse_word_scalar": 1,
+          "smith_profiles": [
+            [
+              1,
+              1,
+              3,
+              3,
+              3
+            ]
+          ],
+          "checks": {
+            "fiber_congruences": true,
+            "reversed_complements": true,
+            "pure_primary_profile": true
+          }
+        },
+        "2": {
+          "words_checked": 9,
+          "word_scalar": 9,
+          "reverse_word_scalar": 1,
+          "smith_profiles": [
+            [
+              1,
+              1,
+              9,
+              9,
+              9
+            ]
+          ],
+          "checks": {
+            "fiber_congruences": true,
+            "reversed_complements": true,
+            "pure_primary_profile": true
+          }
+        },
+        "3": {
+          "words_checked": 27,
+          "word_scalar": 27,
+          "reverse_word_scalar": 1,
+          "smith_profiles": [
+            [
+              1,
+              1,
+              27,
+              27,
+              27
+            ]
+          ],
+          "checks": {
+            "fiber_congruences": true,
+            "reversed_complements": true,
+            "pure_primary_profile": true
+          }
+        },
+        "4": {
+          "words_checked": 81,
+          "word_scalar": 81,
+          "reverse_word_scalar": 1,
+          "smith_profiles": [
+            [
+              1,
+              1,
+              81,
+              81,
+              81
+            ]
+          ],
+          "checks": {
+            "fiber_congruences": true,
+            "reversed_complements": true,
+            "pure_primary_profile": true
+          }
+        }
+      }
+    }
+  },
+  "applications": {
+    "affine": {
+      "1": {
+        "matrix_factorization": true,
+        "top_character_scalar_factorization": true,
+        "bottom_character_scalar_factorization": true
+      },
+      "2": {
+        "matrix_factorization": true,
+        "top_character_scalar_factorization": true,
+        "bottom_character_scalar_factorization": true
+      },
+      "3": {
+        "matrix_factorization": true,
+        "top_character_scalar_factorization": true,
+        "bottom_character_scalar_factorization": true
+      },
+      "4": {
+        "matrix_factorization": true,
+        "top_character_scalar_factorization": true,
+        "bottom_character_scalar_factorization": true
+      },
+      "5": {
+        "matrix_factorization": true,
+        "top_character_scalar_factorization": true,
+        "bottom_character_scalar_factorization": true
+      },
+      "6": {
+        "matrix_factorization": true,
+        "top_character_scalar_factorization": true,
+        "bottom_character_scalar_factorization": true
+      },
+      "7": {
+        "matrix_factorization": true,
+        "top_character_scalar_factorization": true,
+        "bottom_character_scalar_factorization": true
+      },
+      "8": {
+        "matrix_factorization": true,
+        "top_character_scalar_factorization": true,
+        "bottom_character_scalar_factorization": true
+      },
+      "9": {
+        "matrix_factorization": true,
+        "top_character_scalar_factorization": true,
+        "bottom_character_scalar_factorization": true
+      },
+      "10": {
+        "matrix_factorization": true,
+        "top_character_scalar_factorization": true,
+        "bottom_character_scalar_factorization": true
+      }
+    },
+    "infinity": {
+      "1": {
+        "matrix_factorization": true,
+        "top_character_scalar_factorization": true,
+        "bottom_character_scalar_factorization": true
+      },
+      "2": {
+        "matrix_factorization": true,
+        "top_character_scalar_factorization": true,
+        "bottom_character_scalar_factorization": true
+      },
+      "3": {
+        "matrix_factorization": true,
+        "top_character_scalar_factorization": true,
+        "bottom_character_scalar_factorization": true
+      },
+      "4": {
+        "matrix_factorization": true,
+        "top_character_scalar_factorization": true,
+        "bottom_character_scalar_factorization": true
+      },
+      "5": {
+        "matrix_factorization": true,
+        "top_character_scalar_factorization": true,
+        "bottom_character_scalar_factorization": true
+      },
+      "6": {
+        "matrix_factorization": true,
+        "top_character_scalar_factorization": true,
+        "bottom_character_scalar_factorization": true
+      },
+      "7": {
+        "matrix_factorization": true,
+        "top_character_scalar_factorization": true,
+        "bottom_character_scalar_factorization": true
+      },
+      "8": {
+        "matrix_factorization": true,
+        "top_character_scalar_factorization": true,
+        "bottom_character_scalar_factorization": true
+      },
+      "9": {
+        "matrix_factorization": true,
+        "top_character_scalar_factorization": true,
+        "bottom_character_scalar_factorization": true
+      },
+      "10": {
+        "matrix_factorization": true,
+        "top_character_scalar_factorization": true,
+        "bottom_character_scalar_factorization": true
+      }
+    },
+    "affine_mismatched_scalar": {
+      "1": {
+        "sharp_exponent": 1,
+        "sharp_scalar_residue": 2,
+        "sharp_matrix_top_residue": 1,
+        "sharp_fiber_congruence": false,
+        "safe_exponent": 2,
+        "safe_matrix_factorization": true,
+        "safe_scalar_quotient": 12,
+        "safe_scalar_residue": 0,
+        "safe_matrix_top_residue": 0,
+        "safe_fiber_congruence": true
+      },
+      "2": {
+        "sharp_exponent": 2,
+        "sharp_scalar_residue": 1,
+        "sharp_matrix_top_residue": 1,
+        "sharp_fiber_congruence": true,
+        "safe_exponent": 3,
+        "safe_matrix_factorization": true,
+        "safe_scalar_quotient": 24,
+        "safe_scalar_residue": 0,
+        "safe_matrix_top_residue": 0,
+        "safe_fiber_congruence": true
+      },
+      "3": {
+        "sharp_exponent": 3,
+        "sharp_scalar_residue": 2,
+        "sharp_matrix_top_residue": 1,
+        "sharp_fiber_congruence": false,
+        "safe_exponent": 4,
+        "safe_matrix_factorization": true,
+        "safe_scalar_quotient": 48,
+        "safe_scalar_residue": 0,
+        "safe_matrix_top_residue": 0,
+        "safe_fiber_congruence": true
+      },
+      "4": {
+        "sharp_exponent": 4,
+        "sharp_scalar_residue": 1,
+        "sharp_matrix_top_residue": 1,
+        "sharp_fiber_congruence": true,
+        "safe_exponent": 5,
+        "safe_matrix_factorization": true,
+        "safe_scalar_quotient": 96,
+        "safe_scalar_residue": 0,
+        "safe_matrix_top_residue": 0,
+        "safe_fiber_congruence": true
+      },
+      "5": {
+        "sharp_exponent": 5,
+        "sharp_scalar_residue": 2,
+        "sharp_matrix_top_residue": 1,
+        "sharp_fiber_congruence": false,
+        "safe_exponent": 6,
+        "safe_matrix_factorization": true,
+        "safe_scalar_quotient": 192,
+        "safe_scalar_residue": 0,
+        "safe_matrix_top_residue": 0,
+        "safe_fiber_congruence": true
+      },
+      "6": {
+        "sharp_exponent": 6,
+        "sharp_scalar_residue": 1,
+        "sharp_matrix_top_residue": 1,
+        "sharp_fiber_congruence": true,
+        "safe_exponent": 7,
+        "safe_matrix_factorization": true,
+        "safe_scalar_quotient": 384,
+        "safe_scalar_residue": 0,
+        "safe_matrix_top_residue": 0,
+        "safe_fiber_congruence": true
+      },
+      "7": {
+        "sharp_exponent": 7,
+        "sharp_scalar_residue": 2,
+        "sharp_matrix_top_residue": 1,
+        "sharp_fiber_congruence": false,
+        "safe_exponent": 8,
+        "safe_matrix_factorization": true,
+        "safe_scalar_quotient": 768,
+        "safe_scalar_residue": 0,
+        "safe_matrix_top_residue": 0,
+        "safe_fiber_congruence": true
+      },
+      "8": {
+        "sharp_exponent": 8,
+        "sharp_scalar_residue": 1,
+        "sharp_matrix_top_residue": 1,
+        "sharp_fiber_congruence": true,
+        "safe_exponent": 9,
+        "safe_matrix_factorization": true,
+        "safe_scalar_quotient": 1536,
+        "safe_scalar_residue": 0,
+        "safe_matrix_top_residue": 0,
+        "safe_fiber_congruence": true
+      },
+      "9": {
+        "sharp_exponent": 9,
+        "sharp_scalar_residue": 2,
+        "sharp_matrix_top_residue": 1,
+        "sharp_fiber_congruence": false,
+        "safe_exponent": 10,
+        "safe_matrix_factorization": true,
+        "safe_scalar_quotient": 3072,
+        "safe_scalar_residue": 0,
+        "safe_matrix_top_residue": 0,
+        "safe_fiber_congruence": true
+      },
+      "10": {
+        "sharp_exponent": 10,
+        "sharp_scalar_residue": 1,
+        "sharp_matrix_top_residue": 1,
+        "sharp_fiber_congruence": true,
+        "safe_exponent": 11,
+        "safe_matrix_factorization": true,
+        "safe_scalar_quotient": 6144,
+        "safe_scalar_residue": 0,
+        "safe_matrix_top_residue": 0,
+        "safe_fiber_congruence": true
+      }
+    }
+  }
+}

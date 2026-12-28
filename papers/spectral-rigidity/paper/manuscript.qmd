@@ -1,0 +1,216 @@
+---
+title: "Locality and spectral rigidity for fusion spin chains"
+author: "John Doe"
+date: 2026-12-27
+date-format: long
+license: CC0 1.0 Universal
+version: "1.0.0"
+collection-order: 2
+series-section: quaternion
+description: "Two notions of equivalence for fusion chains, with an eight-interval test in the quaternion case."
+abstract: |
+  We give a necessary invariant of isomorphisms of primitive fusion spin chains. On two specified families of intervals we require approximation of one minimal projection per simple summand in both directions, with operator norm error strictly less than one half and sublinear enlargement. On the eventual rational dimension group the isomorphism intertwines powers of both left and right fusion for bounded enlargement. For sublinear enlargement the paired eigenvalues on the stable image agree up to roots of unity, counting algebraic multiplicity. For a fixed quaternion twist and self-dual sites we obtain an equivalence criterion, decided by eight finite interval dimensions. Within this quaternion family we classify the underlying unital approximately finite-dimensional (AF) algebras and construct arbitrarily large families of chains sharing an AF algebra, a site dimension and both index groups of the companion article. No two oriented nets in such a family admit a bounded-spread isomorphism. By the Liu–Zhao identification, the same holds for the corresponding boundaries.
+keywords:
+  - "locality"
+  - "AF algebras"
+  - "fusion categories"
+  - "spectral rigidity"
+bibliography: [references.bib, collection.bib]
+csl: american-mathematical-society.csl
+link-citations: true
+reference-section-title: References
+format:
+  html:
+    toc: true
+    toc-depth: 3
+    number-sections: true
+    anchor-sections: true
+    html-math-method: mathml
+    theme: cosmo
+    css: paper.css
+    include-in-header: html-head.html
+    format-links: false
+  typst:
+    toc: true
+    number-sections: true
+    section-numbering: "1.1"
+    papersize: us-letter
+    margin:
+      x: 1in
+      y: 0.75in
+    fontsize: 10pt
+    mainfont: Gelasio
+    font-paths: fonts
+    keep-typ: true
+    pdf-standard: "1.7"
+---
+
+# The locality question
+
+**Editions and artifacts** · [PDF](paper.pdf) · [Markdown](paper.md) · [Reproducibility package](../reproducibility/quaternion/index.html) · [Citation](CITATION.cff) · [Source package](../sources.zip) · [All papers](../index.html)
+
+Jones, Schatz and Williamson [@JonesSchatzWilliamson2026, introduction] ask about classifying bounded-spread isomorphisms on fusion spin chains. We address **existence** for two families. We do not classify individual morphisms, circuits or their components. The general obstruction uses ordinary finite-dimensional approximation and ordered multiplicities. It does not require a Q-system completeness hypothesis or the index theorems of the companion papers.
+
+Call a site primitive if one fixed tensor power contains every simple, equivalently if its left fusion matrix is primitive. For the forward implication, for any two simples $i,j$ some constituent of $j\otimes\bar i$ occurs in that power, so multiplication by it connects $i$ to $j$ by reciprocity. The analogous argument works on the right. The reverse implication follows by taking the tensor-unit column.
+
+For a primitive site $X$ in a unitary fusion category use the local algebras $\mathrm{End}(X^{\otimes |I|})$ with the standard inclusions, and the unital approximately finite-dimensional (AF) algebra obtained by completion. Let $L,R$ be the commuting integral matrices of left and right multiplication by $[X]$, acting on columns in the simple basis. Let $d$ be the dimension of $X$. Write
+
+$$
+V=\operatorname{im}((LR)^k:\mathbb Q^s \to\mathbb Q^s)
+$$
+
+for $k$ sufficiently large, where $s$ is the number of simples. This is the stable image. Both matrices are invertible on $V$. Use subscripts $A,B$ for two chains. Sites of dimension one are excluded as scalar chains.
+
+Throughout, maps between unital operator algebras called homomorphisms or isomorphisms are unital and preserve the adjoint. A bounded-spread isomorphism takes each interval algebra into the algebra on the interval enlarged on each side by a fixed number of sites, with the same requirement on its inverse.
+
+Given a unital $*$-isomorphism $\theta:A\to B$, take intervals $[-\xi n,\eta n)$ for $(\xi,\eta)=(1,1),(2,1)$. For each large $n$, choose one minimal projection in each summand of the interval algebra. Require that its image have distance strictly less than $1/2$ to the target interval algebra on $[-\xi n-r_n,\eta n+r_n)$, where $r_n \ge0$ is integral and $r_n=o(n)$. Allow the choices and radii to depend on the direction and the ray. Impose the corresponding assumption on the inverse. Exact bounded spread suffices. So does a uniform approximation bound $C|I|e^{-\mu r}$ on images of local norm-one elements in both directions, for fixed $C,\mu>0$, by taking $r>\log(2C|I|)/\mu$. The local distance is measured in operator norm, and the approximant may depend on the chosen projection. No compatible local approximating homomorphisms are assumed.
+
+::: {.result}
+**Theorem 1.** Under these assumptions $d_A=d_B$. The rational $K_0$ isomorphism $T:V_A \to V_B$ matches simultaneous generalized eigenvalue pairs of $(L|_V,R|_V)$ up to a root of unity in each coordinate. Specifically, a block of $T$ from $(\lambda,\rho)$ to $(\mu,\sigma)$ can be nonzero only if both $\mu/\lambda$ and $\sigma/\rho$ are roots of unity. Thus the joint multisets on the stable images agree after raising both coordinates to a common power. Pairs with either coordinate zero lie outside these images and are unconstrained by this conclusion. With bounded $r_n$, $T$ intertwines the actual operators $L_A^h,L_B^h$ and $R_A^h,R_B^h$ for a common $h>0$, including any Jordan structure. For a single ray $(1,1)$ the conclusions about products $LR$ alone hold. For self-dual sites the matrices are symmetric, so the statements concern real eigenvalues up to sign.
+:::
+
+## Proof
+
+Once the interval is sufficiently long, every simple occurs. A minimal projection labelled $j$ has trace $d_j/d^{|I|}$ with $d_j$ the simple dimension. Indeed the categorical trace gives these weights, and adding sites on the two sides induces the matrices $L,R$ on $K_0$ by decomposition of the padded simple. Primitivity on both sides follows from the same full-support power. Their product is primitive since the powers commute and each sufficiently high power is positive. Thus the stationary centered inclusion has unique normalized trace by Perron convergence. In particular $\theta$ preserves trace.
+
+If a projection $p$ is within distance less than $1/2$ of a finite-dimensional subalgebra, take the self-adjoint part of an approximant $b$ with $\|b-p\|=\delta<1/2$. Its spectral projection $q$ above $1/2$ has $\|q-b\|\le\delta$ since the spectrum lies within $\delta$ of zero or one. Thus $\|q-p\|<1$, giving equal $K_0$ classes (polar decomposition of the intertwiner $qp+(1-q)(1-p)$). Applied separately, the rank columns of the resulting projections form an integer matrix $F_n \ge0$. These columns need not arise from a common local homomorphism.
+
+The smallest nonzero target trace is at least $d_B^{-((\xi+\eta)n+2r_n)}$. Comparison with a source minimal trace gives $d_A \le d_B$ in the limit. Reverse the argument to get equality. Each column has entries bounded by $\max_j d_j$ on the source times $d^{2r_n}$. Thus $F_n$ has subexponential size, bounded if $r_n$ is bounded.
+
+For clarity, the rational dimension group here is computed by taking the direct limit of stage $K_0$ groups and tensoring with $\mathbb Q$ [@Rordam, Theorem 6.3.2]. Let $\Pi$ be projection onto $V$ along the eventual kernel of $LR$. It is rational and commutes with both operators. The kernel and image stabilize by finite dimensionality. On the stable image $LR$ is invertible, so each commuting factor is invertible there too. The class of a rank vector $v$ at $[-l,r)$ has coordinate $L^{-l}R^{-r}\Pi v$ in $V$. These coordinates are compatible with both inclusions, kill exactly the eventually zero vectors, and are surjective over $\mathbb Q$ by invertibility on $V$. This gives one coordinate system for both rays, even when the original matrices are singular.
+
+Put $D=L^\xi R^\eta$ and $U=LR$ on each stable space. At source level $n$ the columns represent $D_A^{-n}\Pi_A$. At target level after padding they represent $D_B^{-n}U_B^{-r_n}\Pi_B F_n$. Equating the latter with $T D_A^{-n}\Pi_A$ and restricting to $V_A$ gives
+
+$$
+\Pi_B F_n|_{V_A}=U_B^{r_n}D_B^n T D_A^{-n}.
+$$
+
+For bounded radii only finitely many pairs of radius and integral matrix can occur. Repeating a pair gives $D_B^h T=T D_A^h$ for the difference $h$ of the two levels. Take a common multiple for the two rays, then divide the second relation by the first on the stable spaces to obtain the individual power relations.
+
+For sublinear radii, decompose over a common splitting field into simultaneous generalized eigenspaces. On a nonzero block $T_0$ as in the statement set
+
+$$
+z=\frac{\mu^\xi \sigma^\eta}{\lambda^\xi \rho^\eta},\qquad w=\mu\sigma.
+$$
+
+The corresponding block of the right side is $z^n w^{r_n}$ times $T_0$ multiplied on either side by powers of fixed unipotent matrices. These powers and their inverses have polynomial size at archimedean places by the finite binomial expansion. At a fixed finite place their sizes are bounded, since binomial coefficients of integer exponents are integers. These estimates apply in any fixed bases, with constants depending on the place. Applying the inverses gives a lower bound for the block norm of the form $\exp(n\log |z|_v -o(n))$ at each place $v$. The left side has norm at most $\exp(o(n))$ at every archimedean place and bounded norm at every finite place by integrality and the fixed coordinate changes. Hence $1 \ge |z|_v$ everywhere. Thus $z$ is a nonzero algebraic integer with conjugates of modulus at most one. It is a root of unity: all positive powers have bounded degree and bounded integral minimal-polynomial coefficients, so two coincide.
+
+For the centered ray the ratio is $(\mu/\lambda)(\sigma/\rho)$. For the other it is $(\mu/\lambda)^2(\sigma/\rho)$. Dividing gives the first coordinate ratio and then the second. This use of two rays is unnecessary for the product assertion. Since $T$ is invertible, the total dimensions in each equivalence class of pairs agree. There are finitely many ratios, so a common exponent works. This proves the theorem. $\square$
+
+# A complete criterion for quaternion chains
+
+Fix the twist of $\mathrm{Vec}_{Q_8}$ whose class in $H^3(Q_8,U(1))$ corresponds under the exponential sequence to the second Chern class $c_2$ of the defining representation $Q_8\subset SU(2)$ [@DoeQuaternionBoundaries]. All automorphisms permuting the three noncentral pairs preserve this class. Indeed any permutation of the coordinate axes can be made a proper rotation by sign choices and lifted to $SU(2)$. Conjugation preserves the Chern class. A cohomologous change of associator is implemented by a unitary tensorator from a two-cochain, so these permutations are available as monoidal equivalences.
+
+Write $Q_8=\{e,c,i,ci,j,cj,k,ck\}$ with $c$ the central involution and $i^2=j^2=k^2=c$, $ij=k$. The five entries $(u,v;a,b,f)$ stand for multiplicities $(u,v,a,a,b,b,f,f)$ in this order. These are exactly the inversion-invariant vectors, which are also exactly the central ones.
+
+For a primitive self-dual site use the coordinates $d,\lambda_1,\lambda_2,\lambda_3,t$ in [@DoeQuaternionBoundaries]. Explicitly, for paired multiplicities $(u,v;a,b,f)$ they are $d=u+v+2(a+b+f)$, the three values $d-4(b+f),d-4(a+f),d-4(a+b)$, and $t=u-v$. Define the unordered list with multiplicity
+
+$$
+\mathcal M(x)=(d,|\lambda_1|,|\lambda_2|,|\lambda_3|,|t|,|t|,|t|,|t|).
+$$
+
+::: {.result}
+**Theorem 2.** For two such sites the following conditions are equivalent.
+
+1. Their oriented nets are bounded-spread isomorphic.
+2. There is a unital isomorphism satisfying the two-sided projection approximation assumption on centered intervals alone.
+3. Their lists $\mathcal M$ agree.
+4. The vector-space dimensions of their interval algebras agree at each length from one through eight.
+5. After a monoidal relabeling, their two-site objects are unitarily isomorphic.
+
+In particular, whenever an isomorphism exists under condition 2, there is a possibly different exact isomorphism of spread at most one original site in both directions.
+:::
+
+**Proof.** Centrality gives $L=R$. The rational group algebra splits into four scalar components and the Hamilton component with dimension four. The four linear characters act through $Q_8/\langle c\rangle$. The last component sends $c$ to $-1$ and $i,j,k$ to the quaternion units. To invert the combined coordinate map take the inverse four-character transform to get the pair sums, then combine with the four quaternion entries (pair differences) and divide by two. Thus the inverse has denominators dividing eight. On these components $L$ acts by the four linear values and $t$ respectively. The centered product $LR=L^2$ has nonnegative real spectrum. Theorem 1 for the centered ray identifies all nonzero eigenvalues with multiplicity since positive real roots of unity are one. Both original spaces have dimension eight, so zero multiplicities agree too.
+
+Primitivity singles out $d$ as the unique largest value. Among the seven remaining entries exactly one value occurs at least four times. This recovers $|t|$ even for coincidences and zeros. Permute the other three entries as necessary. The rational coordinates of $x^2$ and the relabeled second square now agree. Injectivity of the coordinates on the group ring and semisimplicity give condition 5. Apply the monoidal equivalence and a chosen unitary on each two-site block. These conjugations respect left and right padding, giving an isomorphism on the cofinal blocked nets. An arbitrary interval enlarges by at most one site at either end to align with blocks. This proves 5 implies 1, and 1 implies 2 immediately.
+
+For length $n$, the algebra dimension is the sum of squares of the coefficients of $x^n$, equal by self-duality to the identity coefficient of $x^{2n}$. The trace of left regular multiplication is eight times that coefficient. Therefore
+
+$$
+8\dim_{\mathbb C} A_{[1,n]}=\sum_{m\in\mathcal M(x)} m^{2n}.
+$$
+
+Newton's identities for eight numbers recover their squares from the first eight power sums. This proves the remaining equivalence. $\square$
+
+By Liu–Zhao [@LiuZhao, Theorem 6.2] this classifies existence of bounded-spread isomorphisms of the corresponding boundary nets, in the same lattice coordinate. The eight dimensions are taken on the **input fusion chains**. We make no transfer claim for selected minimal projections alone. Instead, suppose the map and its inverse approximate the images of **every** element of the local unit ball on **every** sufficiently long interval of length $n$, to error strictly below $1/2$ at radius $r(n)=o(n)$. Precomposing and postcomposing with coordinate changes of spread at most $h$ preserves this condition: use the image in the interval of length $n+2h$, then transport the approximant back. The new radius is at most $2h+r(n+2h)$, and star isomorphisms preserve norms. Thus unequal lists obstruct this stronger uniform approximation on boundaries.
+
+# Another consequence beyond self-duality
+
+::: {.result}
+**Corollary 3.** For primitive objects in the untwisted pointed category of a fixed cyclic group of prime order $p$, even without self-duality, existence of a bounded-spread isomorphism is equivalent to $x^h=\phi(y)^h$ for the corresponding group-ring elements $x,y$, some group automorphism $\phi$ and some integer $h>0$. The projection approximation condition of Theorem 1 on centered intervals suffices. A common exponent $2p$ works.
+:::
+
+**Proof.** Equality of the powers implies equality of the augmentations, since augmentation is multiplicative, invariant under relabeling and positive on these objects. Both multiplication matrices coincide and Fourier diagonalization gives the eigenvalues $x(\zeta^j)$ for a primitive $p$th root $\zeta$. Primitivity separates the augmentation by modulus. All nontrivial evaluations are conjugate. If they vanish, the same holds on the other side by the stable rank. Otherwise Theorem 1 applied to the squared eigenvalues matches $x(\zeta)$ with some $y(\zeta^j)$ up to a root of unity. This ratio belongs to $\mathbb Q(\zeta)$ and has order dividing $2p$. Indeed if its order is $m$, the field also contains the roots of order $\operatorname{lcm}(p,m)$, so the cyclotomic degree formula forces $\varphi(\operatorname{lcm}(p,m))=\varphi(p)$. Galois conjugation propagates the identity of powers to every nontrivial evaluation. The relabeling $g\mapsto g^j$ preserves the trivial twist. The augmentation equality provides the missing trivial Fourier value, so Fourier inversion identifies the powers. Blocking and applying the relabeling and a unitary within each block gives the required isomorphism. For a fixed nontrivial twist, sufficiency by this argument requires a relabeling preserving the twist. $\square$
+
+# Forgetting locality
+
+For an integer $m>0$ let $P(m)$ denote its set of prime divisors, including $P(1)=\varnothing$. Give zero its own marker $\bot$. Replace each entry of $\mathcal M$ by its prime support or zero marker, retaining multiplicities. Also retain $P(d)$ separately.
+
+Following [@DoeQuaternionBoundaries], write $I$ for the image of the Jones–Lim index on bounded-spread automorphisms of the chain. Write $J$ for the subgroup generated by translation indices and the indices of commuting factorizations $yz=zy=x^N$ into two self-dual objects, allowing all blocking lengths $N\ge1$.
+
+::: {.result}
+**Theorem 4.** Two primitive self-dual quaternion chains have isomorphic unital AF algebras exactly when these marked prime-support lists agree. Consequently the two groups $I,J$ from [@DoeQuaternionBoundaries] are determined by the abstract unital AF isomorphism class **within this family**. This means equality of the groups computed in the respective presentations. An arbitrary AF isomorphism need not send local automorphisms to local automorphisms.
+:::
+
+**Necessity.** The unique trace has range $\mathbb Z[1/d]$ on $K_0$: at any sufficiently large length each minimal projection has trace $d^{-n}$. So $P(d)$ is distinguished. Let $G_0$ be the dimension group. In the rational Fourier coordinates on the stable image, the centered direct limit is sandwiched between $8\mathcal D$ and $\mathcal D$, where
+
+$$
+\mathcal D=\bigoplus_{m\in\mathcal M,\ m\ne0}\mathbb Z[1/m].
+$$
+
+Indeed the coordinate map is integral and the inverse has denominator dividing eight. At stage $n$ the surviving coordinates are divided by $m^{2n}$, giving these bounds on the union. Rank recovers the number of omitted zero entries.
+
+For each finite prime set $F$ consider the rational rank of
+
+$$
+\bigcap_{p\in F}\bigcap_{k\ge1} p^k G_0 .
+$$
+
+This counts the nonzero entries whose support contains $F$. The upper bound follows by embedding in $\mathcal D$. For the lower bound take the summands of $8\mathcal D$ divisible by all these primes. Inclusion-exclusion recovers the multiset of supports, including empty ones. The finite universe consists of primes with positive singleton count. This proves necessity, without ignoring the integral gluing at two.
+
+**Sufficiency.** Remove one occurrence of the distinguished support. Among the remaining seven entries the one repeated at least four times is the quaternion support or its zero marker. Permute the three linear labels to match. Use the same Fourier coordinate order on both sides. We give a direct finite-stage intertwining argument.
+
+Start with a full-support stage of length $2n$ on the first chain. At each step choose a strictly later full-support even stage on the other chain. For the first such choice of length $2m$ form the central rational group-ring element $w$ with coordinates
+
+$$
+w_j=\frac{\beta_j^{2m}}{\alpha_j^{2n}}
+$$
+
+on each surviving component, and zero on vanished components. Here $\alpha_j,\beta_j$ are the corresponding scalar eigenvalues including the quaternion scalar. The quaternion coordinate of $w$ is real. We have $x^{2n}w=y^{2m}$. Each coordinate is integral for all sufficiently large $m$ by support equality. If the dimensions are even all nonzero coordinates of both sites are even, so eventually all the ratios are multiples of eight. If the dimensions are odd all scalar eigenvalues, including the real quaternion scalar, are odd and each ratio is $1\bmod8$, since odd squares are one modulo eight. In this case subtract the identity element before applying the inverse Fourier formula. In either case $w$ is integral. For fixed $n$, all its other coordinates divided by its augmentation tend to zero by primitivity of $y$. Its group coefficients are therefore strictly positive eventually.
+
+The left multiplication matrix of $w$ is a unital embedding multiplicity matrix: it takes the block sizes of the first stage to those of the second. Construct the reverse map to a still later first stage by the same rule. Products of consecutive ratios give the original connecting multiplicities, also on vanished components since each stage increment is positive. Two unital $*$-homomorphisms between these finite-dimensional $C^*$-algebras with the same multiplicities are unitarily conjugate in the target: on each target matrix block the two representations have identical decompositions into irreducible representations. Adjust each successive map by such a unitary to commute exactly with the previous triangle. Alternating gives mutually inverse limit isomorphisms. This construction imposes no bounded spread.
+
+Finally, the tests of [@DoeQuaternionBoundaries] depend only on the distinguished support and the recovered linear and quaternion prime supports in odd dimension. In even dimension the scalar group alone suffices. This proves the last assertion. $\square$
+
+## A quantitative separation inside one AF class
+
+Fix $d=39$. Take $a=b=f=1$ and $u+v=33$, with $u-v$ equal to $3,9$ or $27$. The three sites
+
+$$
+(18,15;1,1,1),\quad(21,12;1,1,1),\quad(30,3;1,1,1)
+$$
+
+have $\lambda_1=\lambda_2=\lambda_3=31$ and share the same unital AF algebra and index groups $I,J$. Their depth, the least positive tensor power containing every simple, is one. Yet they admit no pairwise sublinear projection approximation as in Theorem 2. The single-site algebra dimensions are $555,591,915$ respectively. More generally take $d=2^k \cdot 5$ large, keep $a=b=f=1$, and use $t=2,4,\dots,2^j<d-6$. For any desired number $j$ this gives $j$ different locality classes at one dimension with identical AF profile. To obtain arbitrarily many classes with $J$ strictly smaller than $I$, use $d=24n+15$ with $p=d-8$ prime and $t=3,9,\ldots,3^j<d-6$. Take $p\equiv7\bmod24$ arbitrarily large by Dirichlet's theorem [@Sutherland]. All these sites have the same pair of distinct index groups. For each index in $I\setminus J$, both factors in every cut factorization of an automorphism of that index are non-self-dual [@DoeQuaternionBoundaries, Theorem 1].
+
+In the dimension-39 example fix a unital $*$-isomorphism from the $t=27$ chain to the $t=3$ chain. For each interval $[-n,n)$ suppose the selected minimal projections have approximants of error below $1/2$ in $[-n-r_n,n+r_n)$. We claim
+
+$$
+r_n \ge 2n-O(1).
+$$
+
+Indeed there are no missing coordinates. The induced rational map must carry the quaternion subspace to the quaternion subspace. It preserves the trace kernel. Inside that kernel the rational span of elements divisible by every power of three is precisely this subspace, by the sandwich above since the other three entries are $31$. On that block the rank matrix of the proof of Theorem 1 is
+
+$$
+3^{2(n+r_n)-6n}\,T_{\mathrm{quat}}.
+$$
+
+This argument uses only equality of projection classes at a given level. The matrix identity still holds at any such level without the sublinear radius assumption. In fixed Fourier coordinates the rank matrix has denominators dividing eight. For a fixed nonzero entry $\gamma$ of $T_{\mathrm{quat}}$, integrality at three forces $2r_n-4n+v_3(\gamma)\ge0$. This proves the stated bound, with the constant allowed to depend on the isomorphism. Equivalently, any smaller enlargement violating this inequality leaves at least one chosen minimal projection at operator norm distance exactly $1/2$, since the scalar half-identity always gives the opposite inequality. This lower bound applies to the displayed direction and does not assert optimality.
+
+# Reproducibility
+
+The quaternion classification here uses only matrix multiplicities, the trace and the fixed twist. It remains independent of the physical cut theorem needed for the index computation in [@DoeQuaternionBoundaries]. The link to reconstructed boundaries uses [@LiuZhao]. The conclusions about approximate locality use projection norm, with one uniform target interval per source stage. No conclusions about equivalence of bulk phases or all possible isomorphisms follow.
+
+The quaternion reproducibility package [@DoeQuaternionBoundaries] checks spectral and marked-support decoding for the 99,348 primitive multiplicity vectors of dimensions through 36. The checks are finite consistency tests. Classification is by the proofs above. The existence problem for unrestricted fusion categories remains open here.
+
+This work is dedicated to the public domain under **CC0 1.0 Universal**.

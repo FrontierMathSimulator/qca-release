@@ -1,0 +1,229 @@
+---
+title: "An index-one automorphism with exactly linear spread modulo circuits"
+author: "John Doe"
+date: 2026-12-27
+date-format: long
+license: CC0 1.0 Universal
+version: "1.0.0"
+collection-order: 6
+series-section: circuits
+description: "A nonintegral chain with index-one evolution whose powers have exactly linear minimum spread modulo circuits."
+abstract: |
+  Two factors can have the same physical dimension and carry different fusion-ring characters. Building on the character-sensitive transport in symmetric matrix-product unitaries, we construct a spread-one automorphism $\alpha$ on a nonpointed, nonintegral $PSU(3)_4$ fusion chain. Its numerical index is one and all even powers act trivially on the braided DHR category up to tensor isomorphism. We prove that the minimum spread of any representative of the circuit class of $\alpha^n$ is exactly $|n|$. The lower bound follows from a finite-interval division lemma and a valuation at three. We also explain how an earlier pointed bilayer example yields a negative answer to the completeness part of Jones–Lim Question 6.1.
+keywords:
+  - "quantum cellular automata"
+  - "DHR action"
+  - "finite-depth circuits"
+  - "fusion spin chains"
+bibliography: [references.bib, collection.bib]
+csl: american-mathematical-society.csl
+link-citations: true
+reference-section-title: References
+format:
+  html:
+    toc: true
+    toc-depth: 3
+    number-sections: true
+    anchor-sections: true
+    html-math-method: mathml
+    theme: cosmo
+    css: paper.css
+    include-in-header: html-head.html
+    format-links: false
+  typst:
+    toc: true
+    number-sections: true
+    section-numbering: "1.1"
+    papersize: us-letter
+    margin:
+      x: 1in
+      y: 0.75in
+    fontsize: 10pt
+    mainfont: Gelasio
+    font-paths: fonts
+    keep-typ: true
+    pdf-standard: "1.7"
+---
+
+# Context and contribution
+
+**Editions and artifacts** · [PDF](paper.pdf) · [Markdown](paper.md) · [Reproducibility package](../reproducibility/circuits/index.html) · [Citation](CITATION.cff) · [Source package](../sources.zip) · [All papers](../index.html)
+
+The completeness part of Jones–Lim Question 6.1 [@JonesLim2024, Section 6] asks whether the numerical index and the braided DHR action together distinguish fusion-chain automorphisms modulo finite-depth circuits. Jones and Lim also ask which additional invariants might be available. Their Fibonacci theorem and the regular finite-group results [@JonesSchatzWilliamson2026; @MaLiCheng2026] give positive answers in particular settings.
+
+Gong, Sünderhauf, Schuch and Cirac [@Gong, Theorem 2, Fig. 2(d) and supplement, Eqs. S92–S101] already distinguished counterpropagating factors by symmetry characters. Zhang [@Zhang, Section IV.A] developed the arithmetic of symmetry-sensitive transport under strong equivalence, including examples with trivial ordinary index. Their equivalence conventions allow types of stabilization that are not part of the question here. We give a direct comparison on the invariant interval algebras below.
+
+We claim no priority for the bilayer mechanism or for the availability of a negative answer from earlier results. The contribution studied here is an explicit **nonintegral** realization, a local obstruction valid without an on-site group symmetry, and a sharp spread bound after arbitrary circuit corrections. The spread minimum is a statistic on circuit classes; we do not assert that it is a group homomorphism. The main proof is independent of the general classification in [@DoeMarkedCuts].
+
+# Statement and setting
+
+Let $\mathcal C$ be the unitary triality-zero part of $SU(3)_4$, with simples $1,A,B,C,D$ labelled by $(0,0),(3,0),(0,3),(1,1),(2,2)$. Here $A,B$ are dual and $C,D$ self-dual. With integer multiples indicating direct sums, set
+
+$$
+ Y=2\cdot1+2C,\qquad Z=A+B+2D,\qquad X=Y\otimes Z .
+$$
+
+Write $\mathcal A_{(a,b]}=\mathrm{End}_{\mathcal C}(X^{b-a})$ with tensor-identity inclusions. Work in the two-sided quasi-local completion $\mathcal A$. Products of maps are read right to left. The spread is the least nonnegative integer radius by which every interval must be enlarged at each end to contain both the forward and the inverse images of its algebra. A quantum cellular automaton (QCA) is an automorphism of $\mathcal A$ with finite spread.
+
+A finite-depth quantum circuit (FDQC) is a finite composition of layers of conjugations by interval unitaries, with disjoint intervals of uniformly bounded lengths in a layer. No ancillary system, stabilization, or gate periodicity is used. FDQC is normal: conjugating a layer by a QCA gives commuting gates on enlarged intervals, which can be colored into finitely many disjoint layers.
+
+Let $\tau$ denote right translation by one site. Take any unitary interchange $\sigma:YZ\to ZY$, for example the braiding. Let $\delta$ be the one-site generalized translation [@JonesLim2024, Section 4] which moves the exposed $Y$ leg rightwards. Define
+
+$$
+ \alpha=\delta^2\tau^{-1},\qquad
+ \ell([\gamma])=\min_{\beta\gamma^{-1}\in\mathrm{FDQC}}\mathrm{spread}(\beta).
+$$
+
+For a QCA $\gamma$, the minimum runs over all QCAs $\beta$ on $\mathcal A$ in the same circuit class as $\gamma$. Write $\operatorname{Ind}(\gamma)$ for the Jones–Lim numerical index, normalized so that right translation has index equal to the quantum dimension of $X$. Write $\mathrm{DHR}(\gamma)$ for the class of the braided autoequivalence that $\gamma$ induces on the Doplicher–Haag–Roberts category of the chain. Thus $\mathrm{DHR}(\gamma)=1$ means that this functor is isomorphic to the identity as a braided tensor functor.
+
+::: {.result}
+**Theorem.** For every $n\in\mathbb Z$,
+
+$$
+ \operatorname{Ind}(\alpha^n)=1,\qquad \ell([\alpha^n])=|n|,\qquad
+ \mathrm{DHR}(\alpha^{2n})=1 .
+$$
+:::
+
+Thus $n\mapsto[\alpha^{2n}]$ embeds $\mathbb Z$ in the joint kernel. The minimum spread of $[\alpha^{2n}]$ is exactly $2|n|$. Only the final DHR conclusion uses the center calculation below. The spread equality is purely local.
+
+# Two different characters of the fusion ring
+
+The needed rules are
+
+$$
+\begin{aligned}
+ A^2&=B+D,& B^2&=A+D,& AB&=1+C,\\
+ AC&=A+C+D,& BC&=B+C+D,\\
+ AD&=B+C,& BD&=A+C,\\
+ C^2&=1+A+B+2C+D,& CD&=A+B+C+D,\\
+ D^2&=1+C+D .
+\end{aligned}
+$$
+
+These can be obtained by restricting the level-four Pieri matrices to triality zero [@Coxeter, Eq. (20) and Fig. 1]. More precisely, on weights $(a,b)$ with $a,b\ge0$ and $a+b\le4$, the fundamental matrix $F$ has successors $(a+1,b),(a-1,b+1),(a,b-1)$ inside the alcove. Restrict $F^3-2FF^{\mathsf T}+I$ to the indicated five weights to obtain $A$. Take its transpose for $B$, and form the other two from the table. The verification code checks all products and compares each coefficient with the closed formula [@BMW, Eqs. (3)–(6)] using the dual output as third weight.
+
+Put $u=2\cos(2\pi/7)$ and $\eta=(-1+\sqrt{-7})/2$. The following two rows respect multiplication, by $u^3+u^2-2u-1=0$ and $\eta^2+\eta+2=0$.
+
+| Character | $1$ | $A$ | $B$ | $C$ | $D$ |
+|:---|---:|---:|---:|---:|---:|
+| $d$ | $1$ | $1+u$ | $1+u$ | $u^2+2u$ | $u^2+u$ |
+| $\chi$ | $1$ | $\eta$ | $\bar\eta$ | $1$ | $-1$ |
+
+The factor choice follows from $Y=2AB$ and $Z=A^2+B^2$, so $Z-Y=(A-B)^2$ in the fusion ring. Dimension cannot see this difference because $A$ and $B$ are dual. In contrast $\chi(Y)=2\eta\bar\eta$ and $\chi(Z)=(\eta+\bar\eta)^2-2\eta\bar\eta$. Thus the factors have equal dimensions for a structural reason, while their values under the second character have different prime divisors.
+
+The first row is positive and hence is the dimension character. The second is an algebraic-integer character. In particular
+
+$$
+ d(Y)=d(Z),\qquad \chi(Y)=4,\qquad \chi(Z)=-3,\qquad \chi(X)=-12 .
+$$
+
+The site is $8A+8B+8C+12D$ and its square contains every simple. Thus [@JonesLim2024, Proposition 4.1] applies, giving $\operatorname{Ind}(\delta)=d(Y)$ and $\operatorname{Ind}(\tau)=d(X)=d(Y)^2$. This proves the numerical assertion. The unequal absolute values in the second row will survive circuit correction.
+
+# A finite-interval division lemma
+
+We give the argument in a strict unitary model, with the canonical padded identifications understood. Let $E,F,M,N$ be nonzero objects in a unitary fusion category. Suppose a single unitary $U:EF\to MN$ has the following property for every sufficiently long left prefix $P=X^a$ of a primitive chain with $d(X)>1$:
+
+$$
+ (1_P\otimes U)\big(\mathrm{End}(PE)\otimes1_F\big)(1_P\otimes U^*)
+ \ \subseteq\ \mathrm{End}(PM)\otimes1_N .
+$$
+
+::: {.result}
+**Lemma.** There exists an object $Q$ with $M\simeq E Q$.
+:::
+
+**Proof.** Denote the resulting unital star homomorphism by $\phi_P:\mathrm{End}(PE)\to\mathrm{End}(PM)$; tensoring by $1_N$ is faithful. If $E$ is itself a power of $X$, the following argument uses only powers as prefixes. Otherwise extend the property to arbitrary nonzero prefixes by compressing on the left along an isometry into a sufficiently large power. For this extension every fixed multiplicity eventually fits when $d(X)>1$ by primitivity and Perron convergence. The resulting maps agree on the prefix algebra because the conjugating unitary acts only on the suffix.
+
+Choose a long power $H$ containing $\bar E$ as a summand, or just the dual of one simple constituent of $E$. Fix isometries $j:1\to HE$ and $i:1\to EH$. Let $Q$ be the image of $\phi_H(jj^*)$. In $\mathrm{End}(EHE)$ the projections $1_E\otimes jj^*$ and $ii^*\otimes1_E$ are equivalent via the partial isometry $(i\otimes1_E)(1_E\otimes j^*)$. Under $\phi_{EH}$ the first maps to $1_E\otimes \phi_H(jj^*)$ by the common unitary formula, and the second maps to $ii^*\otimes1_M$ because it acts on the prefix alone. Images of equivalent projections are equivalent. Their image objects are $EQ$ and $M$. $\square$
+
+The same proof works with the larger hypothesis replaced by just the two displayed prefixes in the argument. It is crucial that one and the same $U$ works after padding.
+
+# The cut of a power
+
+For the rest of the local proof use left **algebraic** half-chains $L_j=\bigcup_{a<j}\mathcal A_{(a,j]}$. Finite spread preserves the algebraic local union. On $m$ sites the forward rule for $\delta$ sends $f$ to
+
+$$
+ 1_Y\otimes \sigma^{\otimes m} f(\sigma^*)^{\otimes m}\otimes 1_Z
+$$
+
+on the same interval extended by one site at the right. This is just regrouping $YZ$ into $ZY$ on the alternating chain. Its inverse enlarges only at the left by one. Both commute with $\tau$. Hence $\alpha^n$ has spread at most $n$ for $n>0$.
+
+A cut can be described by a finite suffix. Write $V:X^k\to MN$ for a unitary. The cut starting at $j$ with this splitting is the union over $l$ of the algebras $\mathrm{End}(X^l M)\otimes1_N$ embedded in $(j-l,j+k]$ using $1_{X^l}\otimes V$ to identify the words. We claim that $\delta^k(L_j)$ is this cut with $M=Y^k$ and $N=Z^k$ for some fixed $V_k$.
+
+For $k=0$ use the empty splitting. Given $V_k$, use
+
+$$
+ V_{k+1}=1_Y\otimes\big(V_k(\sigma^*)^{\otimes k}\big)\otimes1_Z .
+$$
+
+Indeed the output word is $Y(ZY)^l((ZY)^k) Z$. Undo the $k$ suffix interchanges and apply $V_k$. As $\sigma^{\otimes l}$ is unitary, the variable algebra is exactly $1_Y\otimes\mathrm{End}(((ZY)^l)Y^k)\otimes1_{Z^{k+1}}$ in these coordinates. Its union is the full cut on $(X^l)Y^{k+1}$: the displayed algebra is included there, and every full stage is included in the next displayed stage after padding on the left by $X=YZ$. This proves the claim. In particular $\alpha^n(L_0)$ is obtained from $L_{-n}$ by the split $X^{2n}\to Y^{2n}Z^{2n}$.
+
+# Lower bound against all finite-depth corrections
+
+A circuit sends $L_0$ to a conjugate by a single local unitary. For one layer only the gate crossing the cut matters, and for successive layers the previously accumulated unitary stays local. Consequently if $\beta$ is in the circuit class of $\alpha^n$, write $\beta=\alpha^n\gamma$ with $\gamma$ a circuit. Then for some local unitary $v$,
+
+$$
+ L_{-R}\subseteq\beta(L_0)=v\alpha^n(L_0)v^*
+$$
+
+where $R$ is the spread of $\beta$ and the inclusion uses the inverse spread. Choose $l>\max(n,R)$ large enough to include the support of $v$ in $(-l,l]$. In that window the left side uses $E=X^{l-R}$ and $F=X^{l+R}$. Before conjugation the other cut uses
+
+$$
+ M=X^{l-n}Y^{2n},\qquad N=Z^{2n}X^{l-n}.
+$$
+
+The identifying unitary on the window is the padded $V_{2n}$ composed on its input with $v^*$. It does not depend on how far the window is extended to the left.
+
+For precision, an inclusion of these unions really gives the finite-interval inclusion of the lemma for each prefix. A left-stage element with prefix $P$ belongs to the other cut possibly at a longer prefix $TP$. In split coordinates this means that its image padded on the left by $1_T$ belongs to $\mathrm{End}(TPM)\otimes1_N$. Take the normalized categorical partial trace over $T$. This fixes the original image and leaves the final identity on $N$ unchanged. Thus the image already belongs to $\mathrm{End}(PM)\otimes1_N$. No assertion that an infinite circuit is implemented by one quasi-local unitary is needed.
+
+By the lemma $M\simeq EQ$. Apply $\chi$ to obtain
+
+$$
+ \chi(Q)=\frac{4^{2n}}{(-12)^{n-R}} .
+$$
+
+If $R<n$ this rational number has a nontrivial power of three in its reduced denominator. It cannot be an algebraic integer. This contradiction proves $R\ge n$. Inverse maps give the result at negative powers too. In particular no nonzero power is a circuit. This proof does not use completeness of the marked invariant in the companion work.
+
+# Braided action
+
+For self-dual strong tensor generators the DHR category is the Drinfeld center, with a homomorphism from QCA classes to its group of braided autoequivalences [@JonesDHR2023, Theorem 4.19 and Corollary 4.22]. We show that for this category the latter group has exponent dividing two.
+
+This triality-zero subcategory is the adjoint subcategory. Every simple times its dual has zero triality. Conversely the fundamental representation times its dual contains $C$, and $C^2$ contains all five simples. The conformal weight in the positive convention is $h(a,b)=(a^2+ab+b^2+3a+3b)/21$ [@Coxeter, Eqs. (8), (11)–(12), dividing the diagonal twist by its vacuum entry].
+
+The order-three pointed part of $SU(3)_4$ is nondegenerate (the simple-current conformal weight is $4/3$). Its centralizer is the triality-zero category, which is therefore modular [@BruillardEtAl2016]. Hence the center is braided equivalent to $\mathcal C\boxtimes\mathcal C^{\mathrm{rev}}$ [@DNO2013, Section 2.3, Eq. (9)]. The smallest nonunit simple dimension is $1+u$, whose square exceeds the largest simple dimension $u^2+2u$ by one. Thus the nonunit simples supported on just one factor are recognized by dimension. In particular the two single-factor copies of $C$ are the only simples of their dimension. Their twists are $\exp(\pm 2\pi i\,3/7)$, distinct: the weight $(1,1)$ has conformal weight three divided by seven. A unitary braided equivalence preserves the canonical positive ribbon structure and so fixes each of these two objects. Each copy generates its factor by the formula for $C^2$.
+
+Within a factor the only possible nonidentity permutation is the interchange of $A,B$. A tensor autoequivalence acting trivially on simple classes in this factor is tensor-isomorphic to the identity by Edie-Michell [@EdieMichell2022, Corollary 3.2], at $(r,k)=(2,4)$ rather than the exceptional $(2,3)$. One may choose the isomorphism unitary by polar decomposition. Thus the square of a braided autoequivalence is trivial on both factors. The restrictions determine the full braided functor: its tensorator on $(a,1),(1,b)$ identifies its value on $(a,b)$ with the product of the two restrictions, and compatibility with the reverse order is exactly the braided functor identity for these commuting factors. Associativity then supplies monoidality of these identifications on all pairs, extended by sums. This rules out an additional mixed tensorator ambiguity.
+
+It follows that $\alpha^2$ acts trivially up to braided tensor isomorphism, as do all its powers. The theorem does not require deciding the action of $\alpha$ itself. $\square$
+
+# The mechanism in general
+
+The same local proof works with any primitive self-dual site $X=YZ$ admitting a unitary $YZ\simeq ZY$ with $d(Y)=d(Z)$. For any unital ring homomorphism $\chi$ from the integral fusion ring to a number field with nonzero values on both factors and a prime-ideal valuation $\nu$ with $\nu(\chi(Y))=0$ and $\nu(\chi(Z))>0$, the class of $\delta^2\tau^{-1}$ has optimized spread $|n|$ at every power $n$. Indeed if $0\le R<n$, the required character of $Q$ is $\chi(Y)^{2n}/\chi(X)^{n-R}$ and has negative valuation. Values at integral classes are algebraic integers since the character value is an eigenvalue of an integral multiplication matrix. Finite order of the corresponding braided action then gives an infinite joint kernel. For the concrete example a rational denominator already suffices.
+
+**Scope.** The result addresses the original interval net and its native circuits. It does not contradict the regular finite-group classification [@JonesSchatzWilliamson2026; @MaLiCheng2026]. It does not assert stability under the addition of ancillary sites or an identification of all index-one automorphisms. The finite code checks the fusion rules, the character arithmetic and powers of the obstruction. It does not verify the categorical theorems cited here or settle novelty.
+
+# Appendix. The earlier bilayer in the Jones–Lim setting
+
+The following is our deduction from [@Gong] and standard results, not a statement that [@Gong] addressed the later question. Specialize the bilayer SWAP to $C_3$, with $g$ a primitive one-dimensional character. The trivial two-dimensional layer is $Z_0=2\mathbf1$. Rephase the other layer $\mathbf1+g$ by $g$ to obtain $Y_0=g+g^2$. The scalar phases cancel in conjugation on every local algebra. The representation $X_0=Y_0 Z_0$ is self-dual, and $Y_0^2=2\mathbf1+g+g^2$ gives full support in two steps. Thus the invariant observable net is a fusion spin chain as in [@JonesLim2024, Example 2.3] and [@JonesSchatzWilliamson2026, Section 6]. It is outside the regular-action hypothesis of [@JonesSchatzWilliamson2026, Corollary 1.4].
+
+Move $Y_0$ right and $Z_0$ left one site, swapping the direction if necessary. The restricted automorphism $a$ on invariant observables has index one by [@JonesLim2024, Proposition 4.1], since with the ordinary interchange it is a square of a one-leg translation corrected by one full inverse shift. The following calculation checks the native circuit convention directly.
+
+Write $L$ for the algebraic left half-chain through zero. For $n>0$, if $a^n$ were a native circuit, $a^n(L)=vLv^*$ for a local invariant unitary $v$ by the single-cut argument above. Intersect both sides with the algebra of $(-m,m]$, $m>n$ large enough to contain $v$. The unshifted and shifted intersections are respectively the invariant endomorphisms supported on
+
+$$
+ X_0^m,\qquad Y_0^{m+n} Z_0^{m-n}.
+$$
+
+Indeed the unrestricted tensor factors are permuted by the shift. Intersection forces the identity on all legs outside the window, and each invariant operator on the surviving legs has a local invariant preimage. Both supports have dimension $4^m$. At a generator of $C_3$ their absolute character values are $2^m$ and $2^{m-n}$ since the two layer traces are $-1$ and $2$. Character averaging therefore gives the respective algebra dimensions
+
+$$
+ \frac{16^m+2\cdot4^m}{3},\qquad
+ \frac{16^m+2\cdot4^{m-n}}{3}.
+$$
+
+They differ, contradicting conjugation by $v$ within the window. This rules out every nonzero circuit power by taking inverses as well.
+
+By [@JonesDHR2023, Theorem 4.19 and Corollary 4.22] and [@Homotopy, Theorem 1.1 and Corollary 1.2], the braided action takes values in the isometries of the split metric group on $\mathbb F_3^2$ with quadratic form $jk$ in exponent coordinates. Such isometries preserve or exchange the two isotropic lines and are diagonal or antidiagonal with reciprocal nonzero entries. Each squares to the identity over $\mathbb F_3$. Thus the even powers already give an infinite family in the joint kernel. This pointed comparison only needs the dimension mismatch to exclude circuits. The main theorem proves an exact minimum for the nonintegral chain.
+
+This work is dedicated to the public domain under **CC0 1.0 Universal**.

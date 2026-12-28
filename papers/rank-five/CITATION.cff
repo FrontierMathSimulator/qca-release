@@ -1,0 +1,24 @@
+cff-version: 1.2.0
+message: Please cite the article in preferred-citation.
+title: Exact index images and chain equivalence at PSU(3) level four Reproducibility Package
+type: software
+authors:
+  - family-names: Doe
+    given-names: John
+version: 1.0.0
+date-released: 2026-12-27
+license: CC0-1.0
+abstract: Numerical index images for primitive sites in the triality-zero sector of SU(3) at level four.
+keywords:
+  - quantum cellular automata
+  - fusion rings
+  - PSU(3)
+  - index theory
+preferred-citation:
+  type: article
+  authors:
+    - family-names: Doe
+      given-names: John
+  title: Exact index images and chain equivalence at PSU(3) level four
+  date-published: 2026-12-27
+  abstract: Numerical index images for primitive sites in the triality-zero sector of SU(3) at level four.

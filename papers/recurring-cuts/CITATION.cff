@@ -1,0 +1,24 @@
+cff-version: 1.2.0
+message: Please cite the article in preferred-citation.
+title: Recurring cuts and two-sided factorizations of fusion spin chains Reproducibility Package
+type: software
+authors:
+  - family-names: Doe
+    given-names: John
+version: 1.0.0
+date-released: 2026-12-27
+license: CC0-1.0
+abstract: An isomorphism criterion from alternating factorizations and a rank obstruction at a single cut.
+keywords:
+  - quantum cellular automata
+  - linking categories
+  - Connes fusion
+  - subfactors
+preferred-citation:
+  type: article
+  authors:
+    - family-names: Doe
+      given-names: John
+  title: Recurring cuts and two-sided factorizations of fusion spin chains
+  date-published: 2026-12-27
+  abstract: An isomorphism criterion from alternating factorizations and a rank obstruction at a single cut.

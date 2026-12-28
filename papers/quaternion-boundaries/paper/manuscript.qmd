@@ -1,0 +1,456 @@
+---
+title: "Index spectra and forced non-self-duality on quaternion fusion boundaries"
+author: "John Doe"
+date: 2026-12-27
+date-format: long
+license: CC0 1.0 Universal
+version: "1.0.0"
+collection-order: 1
+series-section: quaternion
+description: "Index spectra and forced non-self-duality for self-dual generators of the twisted quaternion category."
+abstract: |
+  We compute the numerical index image for every boundary in the Liu–Zhao construction associated with a self-dual strong tensor generator in a fixed detecting twist of the quaternion group of order eight. We prove the required pointed cut factorization directly by compressing the intermediate expectation on finite stages. For odd site dimension, three character values and one quaternion scalar decide whether the image is the full scalar unit group or its mod-eight parity kernel. We also compute the subgroup obtained from self-dual factors. The two groups can differ. In an infinite family, index three occurs at one site, yet every cut factorization of every such automorphism uses two non-self-dual objects. Transferring a single multiplicity between central group elements can remove index three while preserving site dimension, category and depth. We determine the smallest examples and prove sharp worst-case growth of order $d\log d$ for the spread needed to realize an admissible prime index in fusion-chain coordinates.
+keywords:
+  - "fusion spin chains"
+  - "quaternion group"
+  - "boundary algebras"
+  - "QCA index"
+bibliography: [references.bib, collection.bib]
+csl: american-mathematical-society.csl
+link-citations: true
+reference-section-title: References
+format:
+  html:
+    toc: true
+    toc-depth: 3
+    number-sections: true
+    anchor-sections: true
+    html-math-method: mathml
+    theme: cosmo
+    css: paper.css
+    include-in-header: html-head.html
+    format-links: false
+  typst:
+    toc: true
+    number-sections: true
+    section-numbering: "1.1"
+    papersize: us-letter
+    margin:
+      x: 1in
+      y: 0.75in
+    fontsize: 10pt
+    mainfont: Gelasio
+    font-paths: fonts
+    keep-typ: true
+    pdf-standard: "1.7"
+---
+
+# Scope and input
+
+**Editions and artifacts** · [PDF](paper.pdf) · [Markdown](paper.md) · [Reproducibility package](../reproducibility/quaternion/index.html) · [Citation](CITATION.cff) · [Source package](../sources.zip) · [All papers](../index.html)
+
+Let $G=Q_8$, write $e$ for the identity and $c$ for the central involution, and take $i^2=j^2=k^2=c$, $ij=k$, $ji=ck$. Write $\Omega=\sum_{g\in G}g$. Use $\mathcal C=\mathrm{Vec}_G^\omega$ for a unitary twist nontrivial on $\langle c\rangle$. For example, use the class corresponding under the exponential sequence to the second Chern class of the defining representation $G\subset SU(2)$. On $\langle c\rangle$ this representation is two copies of the sign line. Its second Chern class is the square of the degree-two generator, nonzero in $H^4(BC_2,\mathbb Z)$. Every nontrivial subgroup contains $c$. In the pointed module-category classification [@Ostrik2003] a stabilizer must trivialize the restricted twist, hence must be trivial. Thus every indecomposable module category is regular, the completeness hypothesis in [@DoePositive].
+
+Take any nonnegative integral multiplicity vector $x$ of a self-dual object $X$ such that a power contains every group element. Inversion pairs precisely the two members of each noncentral conjugacy class. Thus self-duality here is equivalent to centrality in $\mathbb Z[G]$. Put
+
+$$
+x=u e+v c+a(i+ci)+b(j+cj)+f(k+ck),\qquad
+d=u+v+2(a+b+f).
+$$
+
+The four scalar evaluations are $d$ and
+
+$$
+\begin{aligned}
+\lambda_1 &=u+v+2(a-b-f),\\
+\lambda_2 &=u+v+2(-a+b-f),\\
+\lambda_3 &=u+v+2(-a-b+f).
+\end{aligned}
+$$
+
+The image in the Hamilton quaternions is the real scalar $t=u-v$.
+
+Liu and Zhao [@LiuZhao, Theorem 6.2] realize the fusion chain of $X$ as a boundary algebra obtained by Osterwalder–Schrader reconstruction, up to bounded-spread isomorphism. Use any generating basis satisfying their Section 6.3. In this pointed case label the summands of $X$ individually and use the matrix units between words of length $L+1$ of the same product grade, where $L$ is the first full-support power. They are closed under adjoints and have the prescribed source and target supports. This verifies the basis requirement including multiplicities.
+
+The interval algebra on $I$ is the endomorphism algebra of $|I|$ copies of $X$ with tensor-identity inclusions. A QCA is a star automorphism of the completed chain. We require that it and its inverse send each local algebra into the algebra enlarged by at most $R$ sites at either end. The least such $R$ is its spread. A left half-chain at $j$ is the weak closure of the local union through site $j$ in the trace representation. The centered stationary inclusion adds a copy on each side and acts on multiplicities by multiplication by $x^2$, since $x$ is central. This matrix is primitive, so the normalized trace is unique by Perron convergence. For a nonnegative class, mass means the sum of its coefficients, its augmentation $\varepsilon$. Positive factors here are nonzero and may have some zero coefficients.
+
+For a boundary net $B$ with identification $\theta:B\to A(\mathcal C,X)$, assign $\alpha$ the Jones–Lim index of $\theta\alpha\theta^{-1}$. Both directions have finite spread by [@LiuZhao, (5.45)]. Another identification changes the conjugate by an inner conjugation **in the QCA group**, which preserves the index by multiplicativity [@JonesLim2024]. This definition uses no bulk dynamics.
+
+In fact any bounded-spread isomorphism between two such chains preserves numerical index. It preserves the unique trace and identifies their tracial completions. In one completion a transported left half-chain lies between two finite translates of the other left half-chain. For any such factors set $C(P,Q)=[P:L]/[Q:L]$ using a sufficiently deep common left half-chain $L$. The inclusions have finite index by the sandwich. Refinement below any two lower bounds gives transitivity and invariance under common transport. Consequently
+
+$$
+ C(\alpha P,P)=C(\alpha P,\alpha Q)C(\alpha Q,Q)C(Q,P)=C(\alpha Q,Q).
+$$
+
+Taking the positive square root proves the assertion. Here the isomorphisms respect the common oriented interval coordinate as in [@LiuZhao].
+
+The two physical statements from [@DoePositive, Sections 3–4] needed here are stated below and proved directly in the appendix. See also [@DoeObject].
+
+1. Each cut from the arbitrary-cut construction gives $yz=x^N$ with $y,z\in\mathbb N[G]$ and index $\varepsilon(y)d^{-r}$ for integers $N,r\ge0$, where $\varepsilon$ denotes augmentation.
+2. A commuting positive factorization $yz=zy=x^N$ for $N\ge1$ realizes $\varepsilon(y)$ by generalized translation. Ordinary translations permit multiplication by any power of $d$.
+
+The appendix works with an arbitrary intermediate factor between half-chain cuts and allows equality of endpoints. The sign obstruction below applies to every positive ordered factorization with the specified mass, irrespective of how the factors were obtained.
+
+# Classification
+
+Let $S$ be the positive units of $\mathbb Z[1/d]$. For odd $d$ define the sign $\chi_8$ on odd integers to be $+1$ on $\pm1\bmod8$ and $-1$ on $\pm3\bmod8$, extended multiplicatively to odd fractions. Put $K=\ker(\chi_8|_S)$. Use the following two tests only when $d$ is odd, so all four tested integers are odd and nonzero.
+
+- **Linear test.** Some $|\lambda_j|$ has a prime divisor congruent to $3$ or $5$ modulo eight.
+- **Quaternion test.** $|t|$ has a prime divisor congruent to $3$ modulo four.
+
+Write $I$ for the boundary index image and $J$ for the subgroup generated by translations and the indices of commuting factorizations in which both factors are self-dual, allowing arbitrary blocking. The definition of $J$ refers to this fusion-chain presentation.
+
+::: {.result}
+**Theorem 1.** If $d$ is even, $I=J=S$. If $d$ is odd, then
+
+$$
+\begin{aligned}
+J&=\begin{cases}S&\text{if the linear test passes},\\ K&\text{otherwise},\end{cases}\\
+I&=\begin{cases}S&\text{if either test passes},\\ K&\text{otherwise}.\end{cases}
+\end{aligned}
+$$
+
+The kernel equals $S$ precisely when every prime dividing $d$ is congruent to $\pm1$ modulo eight. Otherwise it has index two. In the case $J\ne I$, every cut factorization as in Section 1 for an index outside $J$ has **both** factors non-self-dual. This holds for all blocking lengths.
+:::
+
+## The sign identity
+
+For any integral group-ring element $w$, write its paired coefficients as $u_h,v_h$ at $h,ch$ for $h=e,i,j,k$. Set $A_h=u_h+v_h$, $B_h=u_h-v_h$. The scalar coordinates $(E,L_1,L_2,L_3)$ are $H A$, where $E=\varepsilon(w)$ and
+
+$$
+H=\begin{pmatrix}
+1&1&1&1\\
+1&1&-1&-1\\
+1&-1&1&-1\\
+1&-1&-1&1
+\end{pmatrix}.
+$$
+
+The remaining coordinate is the quaternion with components $B_h$, obtained by sending $c$ to $-1$. Its multiplicative norm is $M(w)=\sum_h B_h^2$. These maps jointly give a rational algebra isomorphism to four rational lines and the rational Hamilton algebra. Indeed each is multiplicative, and the inverse is $A=H(E,L_1,L_2,L_3)^{\mathsf T}/4$ followed by $(A_h\pm B_h)/2$. Thus integral coordinates in the target always recover coefficients in $\frac18\mathbb Z$.
+
+If $E$ is odd, all $L_j$ and $M(w)$ are odd. Orthogonality and $A_h\equiv B_h\bmod2$ give
+
+$$
+E^2+\sum_j L_j^2=4\sum_h A_h^2\equiv4M(w)\pmod {16}.
+$$
+
+An odd square is $1$ or $9$ modulo sixteen according as its sign $\chi_8$ is positive or negative. Comparing the two sides yields the sign identity (1)
+
+$$
+\chi_8(E)\prod_j\chi_8(L_j)=(-1)^{(M(w)-1)/2}.
+$$
+
+This identity also applies to signed, noncentral elements.
+
+## Upper bounds and forced non-self-duality
+
+Every cut has $\varepsilon(y)\varepsilon(z)=d^N$, so its index lies in $S$. Assume now $d$ odd. Each $L_j(y)$ divides $\lambda_j^N$, and $M(y)$ divides $t^{2N}$. If the linear test fails, all the linear signs of $y$ are positive. For self-dual $y$ the quaternion is real, hence its odd norm is a square. Equation (1) forces $\chi_8(\varepsilon(y))=1$. This also applies to $x$ itself, giving $\chi_8(d)=1$. Thus $J\subseteq K$.
+
+If the quaternion test fails as well, every norm divisor is $1$ modulo four, giving $I\subseteq K$. If only the linear test fails and an index has negative sign, both augmentations have negative sign since their product is $d^N$. Applying (1) to each factor forces both norms to be $3$ modulo four. Neither quaternion can be real. In fact each has exactly three odd components. This proves the cut assertion, including cuts after blocking since the product remains a power of $x$.
+
+# Constructing the lower bounds
+
+We explain the integral and positivity steps separately. For any signed integral $a$ of positive augmentation the coefficients of $a x^k/d^k$ converge to those of $\varepsilon(a)\Omega/8$ by primitive convolution [@DoePerron]. If signed $a,b$ of positive augmentation satisfy $ab=ba=x^n$, multiplying each by $x^k$ for large $k$ gives commuting positive factors of $x^{n+2k}$. A shift removes the resulting $d^k$. If $a,b$ are central their positive replacements are self-dual.
+
+For even $d$ and any prime $q\mid d$, use
+
+$$
+a=x^3+\frac{(q-1)d^3}{8}\Omega,\qquad
+b=x^4-\frac{(q-1)d^4}{8q}\Omega.
+$$
+
+Both are integral since $8\mid d^3$ and $q\mid d$. Their nontrivial coordinates are unchanged from the powers, and their augmentations are $qd^3$ and $d^4/q$. Thus $ab=ba=x^7$, even when some nontrivial coordinate vanishes. Positivity and a shift realize $q$ in $J$.
+
+For odd $d$ the following observation avoids any assumption about unique factorization in a quaternion order.
+
+::: {.result}
+**Lemma 2.** Suppose $a$ is integral with nonzero odd augmentation $E$ dividing some power of $d$ up to sign. Suppose each $L_j(a)$ is nonzero, odd and divides some power of $\lambda_j$, and $M(a)$ is odd and divides a power of $|t|$. Then $b=a^{-1}x^n$ is integral for all sufficiently large $n$.
+:::
+
+**Proof.** All coordinates of $a$ are invertible over the rationals in their respective blocks. For large $n$ the coordinates of $b$ are integral, since its quaternion component is $t^n\overline{B}/M(a)$, with $\overline{B}$ quaternion conjugation. The inverse coordinate formula gives denominators dividing eight. On the other hand the determinant of integral left multiplication by $a$ is $E L_1L_2L_3 M(a)^2$, an odd integer. Indeed quaternion multiplication scales squared lengths by $M(a)$ and has positive determinant for nonzero quaternions by continuity. The adjugate gives only odd denominators for $b$. Both restrictions together imply integrality. Centrality of $x$ gives $ba=ab=x^n$. $\square$
+
+It suffices to realize positive integers $q$ supported on the primes of $d$ in the required subgroup. For the kernel, clear denominators by an even power of $d$ to preserve the sign. Choose $\epsilon\in\{1,-1\}$ with $E=\epsilon q$ congruent to $1$ or $5$ modulo eight. We first construct an element of augmentation $E$, then multiply the whole element by $\epsilon$ to make the augmentation positive.
+
+- If $E\equiv1$, take the element $e+((E-1)/8)\Omega$. Its three nontrivial linear coordinates and quaternion coordinate are all one. Both it and its complement in Lemma 2 are central. This realizes $K$ in $J$.
+- If $E\equiv5$ and the linear test passes, select a witnessing prime $p\mid\lambda_j$. Choose $L_j=\pm p\equiv5\bmod8$ and the other two values equal to one. Set $B=(1,0,0,0)$. Reducing the inverse Hadamard formula modulo two after division by four gives $A\equiv(1,0,0,0)$, since the first row sum is $12\bmod8$ and every other sum is $0\bmod8$. The lift is integral and central. Lemma 2 realizes $q$ in $J$.
+- If $E\equiv5$ and the quaternion test passes, take all $L_j=1$. Now $A\equiv(0,1,1,1)\bmod2$. By Lagrange's four-square theorem, write a witnessing prime $p\mid t$ as four squares. Since $p\equiv3\bmod4$, exactly three entries are odd. Place the even one first to obtain $B$ matching $A$ in parity. The lift is integral and $M=p$. Lemma 2 realizes $q$ in $I$.
+
+In every case an overall change of sign preserves all divisibility hypotheses. The complement after this sign choice has positive augmentation. These constructions prove Theorem 1. $\square$
+
+# Equal dimension and depth, different boundaries
+
+::: {.result}
+**Corollary 3.** For each integer $n\ge1$, put $m=2+3n$ and consider
+
+$$
+x_0=m\Omega-e,\qquad x_1=m\Omega-2e+c.
+$$
+
+They have full support at depth one and the same dimension $d=8m-1=15+24n$. The two Liu–Zhao boundary nets are inequivalent under bounded-spread isomorphism. Their index groups satisfy
+
+$$
+I_0=J_0=J_1=K,\qquad I_1=S,\qquad [S:K]=2.
+$$
+:::
+
+**Proof.** Moving one copy from $e$ to $c$ preserves all three nontrivial linear coordinates at $-1$. The quaternion scalar changes from $-1$ to $-3$. Theorem 1 applies, and $3\mid d$ gives $\chi_8(3)=-1$. On the second chain the missing generator has a one-site witness
+
+$$
+y=i+j+k,\qquad z=y+e+c+n\Omega,\qquad yz=zy=x_1.
+$$
+
+Indeed $y^2=\Omega-e+2c$, $y(e+c)=\Omega-e-c$ and $y\Omega=3\Omega$. Thus $\varepsilon(y)=3$. On the first boundary index three is impossible. Invariance under bounded-spread isomorphism proves inequivalence. $\square$
+
+The first equal-depth pair in this particular family has dimension 39. In the ordered basis $(e,c,i,ci,j,cj,k,ck)$ the two multiplicity vectors are
+
+$$
+(4,5,5,5,5,5,5,5),\qquad (3,6,5,5,5,5,5,5).
+$$
+
+Both have scalar units generated by $3,13$. The first permits $3^a13^b$ exactly when $a+b$ is even. The second permits all exponents. Every cut as above of an index-three QCA on the second fusion chain has two non-self-dual factors. The factorization statement on a boundary uses its identification with that chain. It does not assert an intrinsic choice of factor objects on the boundary.
+
+The one-site realization refers to the fusion-chain coordinate. If the identification and its inverse have spread at most $r$, the conjugated boundary automorphism has spread at most $2r+1$. At $n=0$ the same index formulas hold for dimension 15, but the second vector misses $e$ and has depth two, so it is excluded from the equal-depth claim.
+
+# Which dimensions support different spectra?
+
+Call a dimension $d$ **exceptional** if $d\equiv1,7\bmod8$ and at least one prime factor is $3$ or $5$ modulo eight. Denote the three outcomes $(I,J)$ by $F=(S,S)$, $Q=(S,K)$ and $R=(K,K)$, using the last two labels only when $K$ is proper. In particular $Q$ means that some indices force non-self-dual factors.
+
+::: {.result}
+**Theorem 4 (fixed dimension).** A primitive self-dual site exists exactly for $d\ge5$, and a depth-one site exists exactly for $d\ge8$. Among existing sites the possibilities are as follows.
+
+| Dimension | All primitive sites | Depth one only |
+|:---|:---|:---|
+| Nonexceptional | $F$ | $F$ if $d\ge8$ |
+| 9 | $F,Q,R$ | $R$ |
+| Exceptional, $d\ge15$ | $F,Q,R$ | $F,Q,R$ |
+
+Thus nine is the smallest dimension admitting equal-depth boundaries with different spectra. Fifteen is the minimum with full support at a single site. These are minima within the stated quaternion model with the fixed twist.
+:::
+
+**Proof.** Project support to $G/\langle c\rangle=C_2^2$. A subset of size at most two lies in a proper affine line, so no power has full support. For size at least three every nonzero quotient element is a sum of two distinct occupied elements. At least one summand is a noncentral pair, hence both lifts of the sum occur. Squaring a noncentral pair also covers $e,c$. Therefore depth is at most two, and the cheapest primitive choice uses two pairs and a singleton. Add identities to reach all larger dimensions. Full support costs eight copies.
+
+Even dimensions and odd dimensions with $K=S$ are settled by Theorem 1. If $\chi_8(d)=-1$, the site itself is a self-dual translation generator outside $K$, so $J=S$ by Theorem 1. This leaves precisely the exceptional dimensions, the first two being 9 and 15.
+
+Write $(u,v;a,b,f)$ for the five multiplicities. At dimension nine, full support is $\Omega+e$ or $\Omega+c$, giving $R$. Depth-two representatives are
+
+$$
+F:(5,0;1,1,0),\quad Q:(3,0;1,1,1),\quad R:(1,0;2,2,0).
+$$
+
+The last two have linear triples $(1,1,1)$ and $(1,1,-7)$, respectively, and $t=3,1$. On the $Q$ site, $y=i+j+k$ and $z=cy$ give $yz=zy=x$ with both dimensions three.
+
+For exceptional $d\ge15$, set $s=1$ at 15 and otherwise take the integer $s$ with $d=8s\pm1$. Put $w=d-6s$. Then $w$ is odd and at least five. Take $a=b=f=s$ and $(u,v)=((w+t)/2,(w-t)/2)$ for $t=1,3$. These have linear values all equal to $d-8s$, either seven or a sign. They give $R,Q$ respectively. For $F$, take $\ell=5$ if $d\equiv1\bmod8$ and $\ell=3$ otherwise. With $h=(d-\ell)/4$ take $(1,d-2(1+h)-1;1,1,h-1)$. All entries are positive and $\lambda_1=\ell$. This proves every entry. $\square$
+
+**Smallest full-support example.** The ordered vectors are $(5,4,1,1,1,1,1,1)$ and $(6,3,1,1,1,1,1,1)$. For the second, take $y=i+j+k$ and $z=(12,12,179,188,179,188,179,188)$. Then $yz=zy=x^3$. Indeed the augmentation of $z$ is 1125, the three linear values are $-343$ and its quaternion is $-9(i+j+k)$. The next result proves that three original sites per block are necessary even if an arbitrary correcting translation is allowed.
+
+# Exact blocking cost and bounds on physical spread
+
+For a rational $q\in I$ define $b_x(q)$ as the least $N\ge1$ admitting $yz=zy=x^N$ with positive factors and $\varepsilon(y)=qd^r$ for some integer $r$. This counts sites in a single generalized-translation block before the correcting shift. Let $s_x(q)$ be the least two-sided spread of any QCA of index $q$ on the fusion chain. These costs answer different questions. A change of boundary coordinates of spread $r_0$ in both directions changes the minimum physical spread by at most $2r_0$.
+
+::: {.result}
+**Theorem 5.** Let $p$ be a prime congruent to seven modulo 24, $d=p+8$ and
+
+$$
+x=((p+5)/2,(p-1)/2;1,1,1).
+$$
+
+Then $x$ is of type $Q$, and
+
+$$
+b_x(3)=\ell_{p}=\left\lceil\frac{\log 9}{\log(1+8/p)}\right\rceil.
+$$
+
+For $p\ge31$ one has $\ell_{p}\le s_x(3)\le2\ell_{p}-1$. In particular the minimum physical spread is of order $d$ along this family, although the index is always three and the input category and depth stay fixed.
+:::
+
+**Proof.** All three $\lambda_j=p$, $t=3$, and $d$ is a multiple of three. Take $y=i+j+k$. The unique complement $z$ in $x^N$ has augmentation $E=d^N/3$, linear entries $-p^N$ and quaternion $-3^{N-1}(i+j+k)$. It is integral by the odd-determinant argument of Lemma 2, already for $N\ge1$. Its pair sums are
+
+$$
+ (E-3p^N)/4,\quad (E+p^N)/4,\quad (E+p^N)/4,\quad (E+p^N)/4 .
+$$
+
+The last three dominate $3^{N-1}$ since $p^N\ge4\cdot3^{N-1}$. Thus positivity holds exactly when $d^N\ge9p^N$. The regrouping argument in the appendix gives both upper bounds without a correcting shift.
+
+For the lower bound allow *any* positive factorization with augmentations $3d^r,d^{N-r}/3$. Necessarily $0\le r<N$. Write $k=N-r$. On each nontrivial linear character the absolute values are $p^{a_j},p^{N-a_j}$ for $0\le a_j\le N$. Suppose $k<\ell_{p}$ and $3d^r<p^{r+1}$. Then $a_j\le r$. If some $a_j<r$, the second factor has a character of size at least $p^{k+1}$, exceeding its augmentation since $d^k/3<3p^k$. Hence all three absolute values on the second factor are $p^k$.
+
+Write their signs as $\sigma_j$. Integrality of its first pair sum implies
+
+$$
+ 3+\sigma_1+\sigma_2+\sigma_3\equiv0\pmod4,
+$$
+
+since $(d^k/3)/p^k\equiv3\bmod4$. Thus the signs have negative product. One row of the inverse Hadamard transform gives $(d^k/3-3p^k)/4<0$, impossible. This entire argument uses only $yz=x^N$.
+
+If $N<\ell_{p}$ and $p\ge31$, then $3(d/p)^r<27<p$. For $p=7$ one has $\ell_{p}=3$ and $r\le1$ if $N<\ell_{p}$, so $3(d/p)^r< 6.5 < 7$. This proves minimality. For an actual spread $R$ use the inclusion between the cuts at $-R,0,R$ in the pointed cut lemma of the appendix. Locality of the map and its inverse gives both inclusions at the spread bound itself. Thus $N=2R$ and $r=k=R$. Spread zero gives index one. For $p\ge31$ and $0<R<\ell_{p}$ the preceding contradiction applies. Finally Dirichlet's theorem [@Sutherland] supplies infinitely many primes $7\bmod24$, and $\ell_{p}/p$ tends to $(\log9)/8$. $\square$
+
+For $p=7,31,79,103,1999$ the optimal block lengths are respectively $3,10,23,30,551$. The lower bound on physical spread does not determine the exact minimum in general.
+
+## A terminating algorithm for every site
+
+First test membership by Theorem 1. For each $N\ge1$, there are finitely many integer shifts with $1\le qd^r\le d^N$. Require both factor masses to be integers. Enumerate nonnegative eight-tuples of these masses and test both products. The first success gives the exact minimum.
+
+To prove termination, choose $m\ge0$ so that $q'=qd^{2m}$ is an integer. This is possible since $q\in I\subseteq S$. At every length the two targets have exactly the same admissible factor pairs: $q'd^r=qd^{r+2m}$ and shifts range over all integers. Thus $b_x(q')=b_x(q)$. When $d$ is odd, $\chi_8(q')=\chi_8(q)$, so the integer constructions following Lemma 2 apply directly. When $d$ is even, combine the prime witnesses of the even construction with multiplicity. Indeed, if $ab=ba=x^n$ and $uv=vu=x^m$, then $(au)(vb)=(vb)(au)=x^{n+m}$ by centrality, and the shifts add. For the integer one, take $x=e x$.
+
+The numerator and denominator need not be separately admissible. For example, at $x=(5,4;1,1,1)$ neither $3$ nor $5$ belongs to $I=K$, but $3/5$ does. At length three the commuting factors $e+\Omega$ and $(176,175,4,4,4,4,4,4)$ have product $x^3$. The first has mass $9$, giving index $9/15=3/5$.
+
+Here is an explicit stopping bound. For a signed lift $a$ of mass $A>0$ put $C(a)=\sum_j|L_j(a)|+4\max_h|B_h(a)|$ and $\rho=\max(|t|,|\lambda_1|,|\lambda_2|,|\lambda_3|)<d$ by primitivity. The inverse coordinate formula gives
+
+$$
+8\min_g \left[(ax^k)_g\right] \ge A d^k-C(a)\rho^k .
+$$
+
+For a signed pair choose the first positive $k$ with both right sides nonnegative, found by integer arithmetic. The block length is at most $n+2k$ where $ab=x^n$. In Lemma 2 take the least $n\ge1$ meeting its four scalar divisibilities and $M(a)\mid t^n$. The even construction uses $n=7$. These bounds also give an explicit spread upper bound $2(n+2k)-1+|r|$ including the final correcting shift for the resulting block.
+
+## Sharp worst-case growth for prime indices
+
+::: {.result}
+**Theorem 6.** For every prime $q\mid d$ belonging to $I$, both $b_x(q)$ and $s_x(q)$ are $O(d\log d)$ uniformly over the sites here. There is an infinite sequence with fixed $q=3$ on which both costs are $\Theta(d\log d)$. In particular, the factor of $\log d$ cannot be discarded in a uniform bound. This is a worst-case assertion along a sequence, not a lower bound for each dimension.
+:::
+
+**Upper bound.** In odd dimension take $E=\pm q$ in the signed constructions. When the kernel alone suffices use the regular lift. Otherwise one of the two tests passes. In all three branches the complement is integral already with $n=1$: the selected prime divides the relevant coordinate, and the augmentation divides $d$. In both factors each linear coordinate and every quaternion component has absolute value at most $d$. For the quaternion complement this follows from $\|t\overline{B}/M\|=|t|/\sqrt M$. Hence $C\le7d$ on both sides. For even $d$, the explicit lengths three and four give $C\le7d^4$ on both sides. All masses are at least one. Integrality and primitivity imply $\rho\le d-1$. Thus
+
+$$
+ k=\lceil d\log(7d^4)\rceil
+$$
+
+suffices by $(1-1/d)^k < \exp(-k/d)$. The block length is at most $7+2k$ and the correcting shift at most $3+k$, giving the claimed spread order.
+
+**An exact family.** Let $p\equiv19\bmod24$ be prime, set $d=p+8$, and take
+
+$$
+ x=((p+3)/2,(p+1)/2;1,1,1),\qquad
+ h=\left\lceil\frac{\log(p/3)}{\log(d/p)}\right\rceil.
+$$
+
+The three linear values are $p$, and $t=1$. These sites are of type $F$. Then
+
+$$
+ b_x(3)=h+1,\qquad h\le s_x(3)\le 2(h+1).
+$$
+
+To see the upper bound let $N=h+1$, $E=3d^h$, $P=p^N$. Choose the central factors with coordinates
+
+$$
+ y:(E,P,P,P;1),\qquad z:(d/3,1,1,1;1),
+$$
+
+where the final entry denotes the real quaternion scalar. Their product is $x^N$. Since $d\equiv p\equiv3\bmod8$, we have $E\equiv P\bmod8$ and $d/3\equiv1\bmod8$. The factors in the group basis are
+
+$$
+y=\frac{P+1}{2}e+\frac{P-1}{2}c+\frac{E-P}{8}\Omega,\qquad
+z=e+\frac{d/3-1}{8}\Omega .
+$$
+
+The first two terms of $y$ have coefficient sum $P$ and difference one, as required because $c$ maps to $+1$ on the linear characters and to $-1$ on the quaternion component. Both factors are integral and nonnegative since $P$ is odd and $E\ge P$ by the choice of $h$. This realizes three after shifting by $-h$. Equivalently invert the QCA from $z$ and compose with one translation, giving the stated spread upper bound.
+
+For any cut factorization with index three write $r$ and $k=N-r$ as before. If both $r,k<h$, then
+
+$$
+ 3d^r<p^{r+1},\qquad d^k/3<p^{k+1}.
+$$
+
+The absolute values of all three linear coordinates of $y$ must therefore be $p^r$ by divisibility. Its quaternion norm divides one. The left side of the sign identity (1) is $\chi_8(3)(\chi_8(d)\chi_8(p)^3)^r=-1$, while the right side is one. The same contradiction works for $r<h,k=h$, since by minimality $(d/p)^h<(d/p)(p/3)=d/3<3p$. A block with $N\le h$ necessarily has $r<h$ and $k\le h$, and a physical spread less than $h$ gives $r=k<h$. This proves both lower bounds. Dirichlet's theorem [@Sutherland] and $h\sim (p/8)\log p$ finish the proof. $\square$
+
+For example $p=19,43,67,139,163$ gives exact shortest shifted lengths $7,17,29,70,85$. In contrast to Theorem 5, the obstruction here arises even though self-dual factors suffice for every index.
+
+# What the result distinguishes
+
+The examples in [@DoeObject] motivate the exhaustive arithmetic criterion for self-dual $Q_8$ sites, the comparison with self-dual factors, and the paired family on the boundaries of [@LiuZhao]. The quaternion test allows a generator even when all three nontrivial linear characters are units in $\mathbb Z$. It separates the role of the site from that of its cut factors.
+
+There is no inference of distinct gapped bulk phases, a uniform gap, or extension of any boundary automorphism to a bulk evolution. The theorem concerns invertible bounded-spread automorphisms. The non-invertible channels of Seifnashri and Shao [@Seifnashri] do not have an automatic application of the cut ratio used here. Removing invertibility would require a different argument.
+
+# Exact checks and limitations
+
+In `reproducibility/quaternion/`, run `python -B verify.py 9`. The script uses Python integers and no third-party packages. It enumerates all five independent multiplicities from zero through nine and detects primitivity by support iteration. For each case it constructs signed lifts, checks denominators, adds tails, and verifies both products in the original group basis. The finite search caps are implementation checks only. The proof uses convergence.
+
+| Outcome | Primitive sites |
+|:---|---:|
+| Even dimension | 48,357 |
+| Odd, all scalar primes already in the kernel | 13,076 |
+| Odd, nontrivial sign and linear test passes | 34,766 |
+| Odd, nontrivial sign and only quaternion test passes | 334 |
+| Odd, nontrivial sign and neither test passes | 424 |
+| Total | 96,957 |
+
+The separate calculator implements the exact search with character and norm pruning. The accompanying test suite compares 4,621 one-site decisions to direct convolution, and tests the general search at every smaller shifted block length for four examples of Theorem 5 and three of Theorem 6. The companion script `python -B frontier_checks.py` enumerates all 99,348 primitive sites of dimensions one through 36, checks the dimension constructions through 5,000, tests 41 prime-family examples through 2,000 and searches all smaller factorizations for the dimension-15 witness. These are separate from the five-coordinate box above.
+
+The program `verify.py` also checks the sign identity (1) on all 32,768 odd-augmentation coefficient classes modulo four. Adding four to one coefficient flips all four linear signs while preserving the quaternion norm modulo four. The same program checks the paired identity for $0\le n\le1000$. These computations test the constructions. They do not certify the operator-algebra inputs.
+
+# Appendix. A direct pointed cut argument
+
+This appendix gives a second route to the two physical statements in Section 1. It does not assume the general completion argument of [@DoePositive]. We use the standard tracial subfactor index as right module dimension [@JonesLim2024, Section 3]. All interval embeddings below use one normalized unitary associator $\omega(g,h,l)$ for $(gh)l\to g(hl)$.
+
+**Pointed cut lemma.** Write $N$ for a left half-chain factor and $M$ for the extension by a nonzero finite tensor word $U$ of mass $m$ and class $u$. The empty word is allowed and has mass one. The left tail is the homogeneous primitive chain of this paper. For every intermediate factor $N\subseteq P\subseteq M$ there are nonnegative integral classes $y,z$ satisfying
+
+$$
+ yz=u,\qquad [P:N]=\varepsilon(y)^2.
+$$
+
+In particular the endpoints themselves are allowed. Here we only need the twist on $Q_8$ nontrivial on its central involution.
+
+## Restricting an intermediate expectation to the finite stages
+
+Put $V_n=X^n$, with grade spaces $V_{n,g}$ of dimensions $v_{n,g}$. For all sufficiently large $n$ these dimensions are positive. Put $A_n=\mathrm{End}_{\mathcal C}(V_n)$ and $D_n=\mathrm{End}_{\mathcal C}(V_n\otimes U)$. Their weak limits are $N,M$. The traces are the ordinary matrix traces on all grade blocks summed and divided by $d^n$ and $d^n m$, respectively. Primitivity gives the unique trace for the first tower. For the second, the inclusion on total grades is again the primitive left multiplication matrix of $x$. Hence both limits are factors.
+
+Let $D$ denote the same second algebra with each $V_{n,g}$ replaced by a line. Its total-grade $s$ block is the full matrix algebra on $\bigoplus_g U_{g^{-1}s}$. Denote by $p_g$ the projection onto the $g$ summands, across all total grades. The $(g,g')$ corner of $D_n$ is
+
+$$
+ \mathrm{Hom}(V_{n,g'},V_{n,g})\otimes p_g D p_{g'}.
+$$
+
+On $D$ let $\theta_h$ relabel $(g,s)$ as $(hg,hs)$, conjugating on these summands by the scalar $\omega(h,g,g^{-1}s)^{-1}$. This is exactly left padding by a homogeneous line followed by reassociation. On each copy of a grade $h$ in $X$, the step $D_n\to D_{n+1}$ uses this map on the coefficient space, leaving the old matrix entries unchanged within that copy. The cocycle identity gives
+
+$$
+ \theta_h\theta_k=\operatorname{Ad}(\Delta(h,k))\theta_{hk},\qquad
+ \Delta(h,k)=\sum_g\omega(h,k,g)p_{hkg}.
+$$
+
+Indeed the ratio on a vector of labels $(g,s)$ is $\omega(h,k,g)/\omega(h,k,s)$, and the second term cancels in conjugation within a total-grade block. Thus composition differs only by a scalar on each rectangular coefficient space.
+
+Let $\Pi$ be the orthogonal projection onto $L^2(P)$, i.e. the trace expectation. Let $i_n:L^2(D_n)\to L^2(M)$ be the tracial isometry and $J_{n,l}$ the stage inclusion from $n$ to $l\ge n$. Put $\Pi_n=i_n^* \Pi i_n$. Then $\Pi_n=J_{n,l}^* \Pi_l J_{n,l}$ whether or not $\Pi$ preserves stages. Since $\Pi$ commutes with both $N$ actions, the compression commutes with both $A_n$ actions. Consequently on each corner it is the identity on the matrix factor tensored with a contraction $\Phi_n(g,g')$ of the coefficient space with its Hilbert–Schmidt norm. This follows from the full left and right matrix actions, which jointly generate all endomorphisms of the rectangular matrix factor.
+
+For a family $\Phi$ on these coefficient spaces write $(\mathcal R_h \Phi)(g,g')$ for the conjugation of $\Phi(hg,hg')$ back by the restriction of $\theta_h$. The preceding scalar defect cancels, so $\mathcal R_h \mathcal R_k=\mathcal R_{kh}$. Compression from one larger stage gives
+
+$$
+ \Phi_n=\sum_h \frac{x_h}{d}\mathcal R_h \Phi_{n+1},
+$$
+
+where $x_h$ is the multiplicity of $h$ in $X$. To see the weights, test against a single old matrix unit on both sides. Each of the $x_h$ orthogonal padded copies contributes the same inner product in the relabeled corner with trace normalization smaller by $d$.
+
+Iterate through $l$ stages. The weights are the coefficients of $x^l/d^l$ and converge to the uniform distribution by primitive convolution. The families $\Phi_{n+l}$ are uniformly bounded. Hence $\Phi_n$ has distance zero from the invariant subspace: the error relative to the uniform average is bounded by the sum of absolute weight errors. It follows from the recursion that $\Phi_n=\Phi_{n+1}$ for every full-support stage. Denote the common invariant family by $\Phi$.
+
+For full-support stages $l\ge n$, invariance on each padded copy gives $\Pi_l J_{n,l}=J_{n,l} \Pi_n$. Thus for $a\in D_n$ the vectors $\Pi i_n(a)$ and $i_n \Pi_n(a)$ have identical projections at every later stage. The union is dense in $L^2(M)$, so the vectors agree. Only now do we conclude $\Pi(D_n)\subseteq D_n$ for full-support stages. All subsequent stages are taken in this cofinal tail.
+
+## Central blocks and the twist
+
+Set $P_n=P\cap D_n$. Its corners have the same rectangular formula with coefficient spaces $\operatorname{im}\Phi(g,g')$. Choose a projection $p\in A_n$ onto one line in each $V_{n,g}$. Then $pD_np$ identifies with $D$, and $pP_np$ identifies with the same algebra $B\subseteq D$ at every such stage, because the coefficient spaces are fixed. In particular $B$ is a unital star subalgebra containing all $p_g$. Conversely $P_n$ is obtained from $B$ by repeating these corners with the multiplicities $v_{n,g}$. Invariance gives $\theta_h(B)=B$. The union of the $P_n$ is dense in $L^2(P)$ by applying $\Pi$ to the ambient tower.
+
+The induced action on the minimal central projections of $B$ is an ordinary action because $\Delta(h,k)\in B$. It is transitive. Otherwise the sum over a proper orbit is a nontrivial central projection invariant under every $\theta_h$. It commutes with the $p_g$, so it is diagonal in their corners. Repeating each diagonal corner along the identity of $V_{n,g}$ preserves commutation with every rectangular corner of $P_n$. These projections are compatible by invariance under the padding maps and remain nonzero and proper by compression to $B$. Density gives a nontrivial central projection of $P$, contradicting factoriality.
+
+No block is fixed by $c$. Normalization and the nontrivial restriction to $C_2$ give $\omega(c,c,c)=-1$ (the normalized cocycle identity forces its square to be one, and value one gives the trivial restriction). Write $\Delta_c=\Delta(c,c)$. Then $\theta_c^2=\operatorname{Ad}(\Delta_c)$ and $\theta_c(\Delta_c)=-\Delta_c$ by the cocycle identity on $(c,c,c,g)$. On a fixed matrix block $\theta_c$ would be conjugation by a unitary $W$. On this block $\Delta_c$ would be a scalar multiple of $W^2$ and hence fixed, a contradiction. Every nontrivial subgroup contains $c$, so the action is free.
+
+## Recovering the ordered factors and the index
+
+Label the blocks of $B$ by $s\in G$ using one chosen block as origin and left translation. Both inclusion multiplicities for
+
+$$
+ \bigoplus_g\mathbb C p_g\ \subseteq\ B\ \subseteq\ D
+$$
+
+are invariant under simultaneous left translation of their row and column labels. They therefore have entries $y_{g^{-1}s}$ and $z_{s^{-1}t}$ in source-to-target order. Their product is $\dim U_{g^{-1}t}$, so $yz=u$. Each block of $B$ has size $b=\varepsilon(y)$.
+
+At stage $n$ the $s$ block of $P_n$ has size $w_{n,s}=\sum_g v_{n,g}y_{g^{-1}s}$. As a right $A_n$ module this matrix algebra consists of $w_{n,s}$ rows with $y_{g^{-1}s}$ copies of the standard $g$ row in each. After tensoring with $L^2(N)$ over $A_n$, each such standard row has dimension $d^{-n}$, the trace of a minimal projection of grade $g$. The total dimension is
+
+$$
+ d^{-n}\sum_{s,g}w_{n,s}y_{g^{-1}s}=b^2.
+$$
+
+For precision, the induced module identifies with the closure of $P_n N$ in $L^2(P)$. The trace expectation from $M$ to $N$ maps $D_n$ to $A_n$: on the $g$ diagonal take the sum of ordinary partial traces over all $U_l$ in the total-grade blocks $gl$, divided by $m$. Set the other corners to zero. This partial trace commutes with padding, since on each diagonal grade the conjugating phases cancel and off-diagonal grades have zero partial trace. Thus it gives all the ambient inner products against the dense union of the $A_j$. For $a,b'\in P_n$ and $\xi,\eta\in L^2(N)$ the induced-module inner product on $a\otimes\xi,b'\otimes\eta$ is consequently $\langle\xi,E_N(a^*b')\eta\rangle$, exactly that of multiplication. The induced spaces increase with dense union and constant finite dimension. Normality of module dimension gives $[P:N]=b^2$. This proves the lemma. $\square$
+
+## Application to the two physical statements
+
+Taking $P=M$ gives $B=D$, with each block of size $m$. Hence the full extension index is $m^2$. At a cut $A_{-r}\subseteq\alpha(A_0)\subseteq A_k$ use $U=X^{r+k}$, with $A_j$ now denoting half-chain factors. The lemma and the Jones–Lim ratio give $\varepsilon(y)d^{-r}$. No extra site beyond the spread bound is used. The proof is valid whenever these inclusions hold.
+
+For the converse identify each block $X^N$ with $Y\otimes Z$. Choose a unitary from $Y\otimes Z$ to $Z\otimes Y$ by equality of the graded multiplicities. Apply it independently to every block and read the resulting $ZY$ blocks on the alternating chain with the $Z$ at the old block and the $Y$ at the start of the next block. Both groupings are cofinal in the alternating interval net. Tensoring identity maps at the ends gives the same maps on nested intervals by associator coherence. The opposite regrouping with the inverse unitaries is the inverse. The range is at most one block in each direction, hence at most $2N-1$ sites. At a right block endpoint the image of the left half-chain is precisely the extension by the next $Y$ leg: intervals of shifted complete blocks ending there are cofinal. The same full-extension count with $U=Y$ gives index $\varepsilon(y)$ after taking the square root. This is the pointed version of [@JonesLim2024, Proposition 4.1].
+
+This work is dedicated to the public domain under **CC0 1.0 Universal**.

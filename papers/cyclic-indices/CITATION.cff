@@ -1,0 +1,24 @@
+cff-version: 1.2.0
+message: Please cite the article in preferred-citation.
+title: Twist-dependent square-root indices on cyclic fusion chains Reproducibility Package
+type: software
+authors:
+  - family-names: Doe
+    given-names: John
+version: 1.0.0
+date-released: 2026-12-27
+license: CC0-1.0
+abstract: Site periods and associator twists determine which square-root indices occur on cyclic chains.
+keywords:
+  - pointed categories
+  - cyclic groups
+  - group cohomology
+  - duality
+preferred-citation:
+  type: article
+  authors:
+    - family-names: Doe
+      given-names: John
+  title: Twist-dependent square-root indices on cyclic fusion chains
+  date-published: 2026-12-27
+  abstract: Site periods and associator twists determine which square-root indices occur on cyclic chains.

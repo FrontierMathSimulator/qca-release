@@ -1,0 +1,24 @@
+cff-version: 1.2.0
+message: Please cite the article in preferred-citation.
+title: Locality and spectral rigidity for fusion spin chains Reproducibility Package
+type: software
+authors:
+  - family-names: Doe
+    given-names: John
+version: 1.0.0
+date-released: 2026-12-27
+license: CC0-1.0
+abstract: Two notions of equivalence for fusion chains, with an eight-interval test in the quaternion case.
+keywords:
+  - locality
+  - AF algebras
+  - fusion categories
+  - spectral rigidity
+preferred-citation:
+  type: article
+  authors:
+    - family-names: Doe
+      given-names: John
+  title: Locality and spectral rigidity for fusion spin chains
+  date-published: 2026-12-27
+  abstract: Two notions of equivalence for fusion chains, with an eight-interval test in the quaternion case.

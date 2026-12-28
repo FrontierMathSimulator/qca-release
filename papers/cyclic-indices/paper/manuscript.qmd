@@ -1,0 +1,201 @@
+---
+title: "Twist-dependent square-root indices on cyclic fusion chains"
+author: "John Doe"
+date: 2026-12-27
+date-format: long
+license: CC0 1.0 Universal
+version: "1.0.0"
+collection-order: 5
+series-section: chains
+description: "Site periods and associator twists determine which square-root indices occur on cyclic chains."
+abstract: |
+  Using the recurring-cut theorem, we compute the numerical QCA index image for every primitive site and twist of a cyclic pointed category. The rational part is controlled by the primes in the site mass. Additional square classes are determined by the site period and the prime powers in the greatest common divisor of the twist parameter and the group order. For every nonempty product $h$ of distinct eligible full prime powers, the index $\sqrt h$ has minimum spread one. We also give an isomorphism criterion and a finite subgroup test for arbitrary finite abelian hosts.
+keywords:
+  - "pointed categories"
+  - "cyclic groups"
+  - "group cohomology"
+  - "duality"
+bibliography: [references.bib, collection.bib]
+csl: american-mathematical-society.csl
+link-citations: true
+reference-section-title: References
+format:
+  html:
+    toc: true
+    toc-depth: 3
+    number-sections: true
+    anchor-sections: true
+    html-math-method: mathml
+    theme: cosmo
+    css: paper.css
+    include-in-header: html-head.html
+    format-links: false
+  typst:
+    toc: true
+    number-sections: true
+    section-numbering: "1.1"
+    papersize: us-letter
+    margin:
+      x: 1in
+      y: 0.75in
+    fontsize: 10pt
+    mainfont: Gelasio
+    font-paths: fonts
+    keep-typ: true
+    pdf-standard: "1.7"
+---
+
+# Result
+
+**Editions and artifacts** · [PDF](paper.pdf) · [Markdown](paper.md) · [Reproducibility package](../reproducibility/chains/index.html) · [Citation](CITATION.cff) · [Source package](../sources.zip) · [All papers](../index.html)
+
+Use $G=C_n=\mathbb Z/n$ with $n>1$, associator class $t\bmod n$, and a primitive multiplicity function $x:G\to\mathbb N$ of total mass $d>1$. Primitivity means that some positive convolution power has full support. Write $X$ for the object with multiplicities $x$. A finite interval $I$ carries the algebra $\mathcal A_X(I)=\mathrm{End}(X^{|I|})$. For a star isomorphism $\alpha$ to the chain of $X'$, the spread is the least integer $r\ge 0$ such that for every $I$,
+
+$$
+ \alpha(\mathcal A_X(I))\subseteq\mathcal A_{X'}(I^{+r}),\qquad
+ \alpha^{-1}(\mathcal A_{X'}(I))\subseteq\mathcal A_X(I^{+r}),
+$$
+
+where $I^{+r}$ extends $I$ by $r$ sites at each end. A quantum cellular automaton (QCA) is a bounded-spread automorphism. We use the Jones-Lim normalization in which generalized right translation by $Y$ has index $|Y|$, the categorical dimension of $Y$ [@JonesLim2024]. The recurring-cut theorem [@DoeRecurringCuts, Theorem 1] supplies the factorizations used in the necessity arguments for both theorems below.
+
+Define
+
+$$
+ P_x=\{g:x(a+g)=x(a)\text{ for all }a\},\qquad
+ b=|P_x|,\qquad c=\gcd(n,t),\qquad S_d=\mathbb Z[1/d]^\times_{>0}.
+$$
+
+In particular $b$ divides both $d$ and $n$, and $c=n$ in the untwisted case. For each $p\mid c$ write $e_p=v_p(c)$.
+
+::: {.result}
+**Theorem 1.** The numerical index group is
+
+$$
+ S_d\ \Big\langle\,\sqrt p:\ p\mid c,\quad e_p\text{ odd},\quad p^{e_p}\mid b\,\Big\rangle.
+$$
+
+Each eligible prime contributes one independent factor of order two modulo $S_d$. For any nonempty product $h$ of distinct eligible **prime powers** $p^{e_p}$, the ratio $\sqrt h$ has minimum spread exactly one. We make no such claim for the rescaled $\sqrt p$ when $e_p>1$.
+:::
+
+::: {.result}
+**Theorem 2.** Two primitive cyclic chains of orders $n,n'$ and twists $t,t'$ admit a bounded-spread star isomorphism if and only if $n=n'$ and for some unit $s\bmod n$,
+
+$$
+ t\equiv s^2 t'\pmod n,\qquad s_*(x^{2n})=(x')^{2n}.
+$$
+
+Here $s_*$ relabels grades by multiplication by $s$ and powers are convolution powers. Thus at most $2n$ sites per block suffice whenever any such isomorphism exists. In particular a twist obstruction may survive even for sites with identical multiplicities.
+:::
+
+# The abelian reduction
+
+We recall exactly what we use from the categorical literature. In a linking category as in [@DoeRecurringCuts], the category of mixed arrows is an invertible bimodule category. This is the two-corner Morita description: a mixed simple $a$ gives the algebra $a\bar a$; composition identifies mixed objects with its modules and the opposite corner with its bimodules, in composition order. For example the comparison maps take $Y$ to $Y\bar a$ and $V$ to $aV\bar a$. The balanced product $\bar a\otimes_{a\bar a}a$ is the second unit by evaluation, with the standard special normalization. Equivalently this follows from the usual internal-end reconstruction and dual-category theorem [@EGNO2015]. The converse uses the unitary version of the same linking category. For the pointed data below one can work with unitary phases throughout. Alternatively apply [@Haploid] to the indecomposable module and [@Reutter] to the tensor equivalence of its dual with the other corner.
+
+For finite abelian groups $G,G'$ the mixed simples form a transitive set for each action. Indeed a constituent of $b\bar a$ carries $a$ to $b$, and pointed simples act as permutations. Take the stabilizers $H,H'$ of $a$, and the isomorphism
+
+$$
+ f:G/H\longrightarrow G'/H',\qquad g a\simeq a g'\ \Longleftrightarrow\ f([g])=[g'] .
+$$
+
+These are well defined because the groups are abelian and the actions commute. With action $(g,g')a=g a(-g')$ the stabilizer is $L=\{(g,g'):f([g])=[g']\}$. We use the standard test of Galindo–Plavnik [@Galindo, Theorem 7.9 and Remark 7.10]. On $L$ the ratio of pulled-back three-cocycles must be a coboundary $d\mu$. The commutator of the trivializing cochain on the two coordinate kernels must pair them perfectly. In particular $|H|=|H'|=h$ and $|G|=|G'|$. We use the ratio convention in [@Galindo]. Passing to the inverse convention inverts the pairing without changing perfection. Concretely, the mixed commutation scalar is the ratio between the two compositions of the chosen stabilizer intertwiners, one from each coordinate. It is unchanged by a coboundary, and twists inflated from the individual factors have trivial mixed associators in this convention. Once one trivialization is fixed the others differ by two-cocycles. For a fixed finite group these conditions can be decided by finite abelian cohomology (or by integer linear equations on phases modulo one).
+
+For a nonnegative function $v$ on $G/H$, let $\ell_H(v)$ repeat its values on all members of each coset. Let $q_H$ sum the coefficients over each coset. Then $q_H\ell_H(v)=hv$. By reciprocity $a\bar a=\sum_{g\in H}g$ and $\bar a a=\sum_{g'\in H'}g'$. If $Y$ is a sum of translates of $a$ with multiplicities $v$, and $Z$ is a sum of $\bar a g$ with multiplicities $w$ on $G/H$, multiplication gives
+
+$$
+ YZ=\ell_H(v*w),\quad ZY=\ell_{H'}(f_*(v*w)),\quad |Y|=\sqrt h\,\varepsilon(v).
+$$
+
+Here $\varepsilon$ denotes the sum of coefficients. The formulas follow termwise, including the second formula by sliding a translate through $a$.
+
+::: {.result}
+**Proposition 3.** A bounded-spread isomorphism exists precisely if some compatible subgroup and pairing data above satisfy
+
+$$
+ H\subseteq P_x,\quad H'\subseteq P_{x'},\qquad
+ f_*q_H(x^M)=q_{H'}((x')^M)
+$$
+
+for some $M>0$. For the test one can take $M=2\exp(G/H)$.
+:::
+
+**Proof.** Necessity follows from [@DoeRecurringCuts, Theorem 1] and the product formulas. The period subgroup does not change on taking positive powers, since on each Fourier component only vanishing matters. Conversely the common quotient powers are multiples of $h$ coefficientwise by the period conditions. Set $v$ to the identity basis element and $w=q_H(x^M)/h$. The product formulas give the required factorization in both orders. For the exponent assertion both Fourier values lie in the cyclotomic field of the quotient exponent $e$. If their positive powers agree, the two values are zero or their ratio is a root of unity of order dividing $2e$, by the cyclotomic degree formula. Invert the Fourier transform. $\square$
+
+For the same chain, let $S_x^{\mathrm{ord}}$ be the subgroup generated by shifts and dimensions of positive ordinary factors of powers of $x$. The exact image is this subgroup times the group generated by $\sqrt h$ from all passing data in Proposition 3. Indeed for any $Y,Z$ as above, lifting $v$ by choosing one representative in each coset and convolving with $\ell_H(w)$ gives the ordinary factorization of $x^M$. Conversely ordinary factorizations commute and give generalized translations, and $v=1$ in the preceding proof realizes $\sqrt h$. For cyclic hosts $S_x^{\mathrm{ord}}=S_d$ by [@DoePerron]. A short proof of the extraction step is included below.
+
+# Cyclic twists
+
+Write $n=mh$ with $H=H'$ the unique subgroup of size $h$. Any quotient isomorphism is multiplication by a unit modulo $m$, which lifts to a unit $s$ modulo $n$ by choosing nonzero residues at any additional primes. The stabilizer contains the graph of this lift. Triviality on the graph forces $t=s^2t'\bmod n$ because the degree-four integral cohomology generator of a cyclic group is the square of the degree-two generator. For any unit lift $s$, the quotient identification acts on $G/H$ by $s$. The lift exists by the Chinese remainder theorem even when $m=1$. The quotient equality lifts to $s_*x^M=(x')^M$ since both sides are constant on the cosets and their coset sums agree. Here $M=2m$ is available by Proposition 3, so raising both sides to the $h$th power gives exponent $2n$. This proves necessity in Theorem 2. Conversely the twist equality supplies a monoidal relabeling and the site powers give the blocked unitary. This proves Theorem 2.
+
+For a self-isomorphism, use the lift to relabel the second copy before testing the pairing. It preserves the twist class and identifies $L$ with the subgroup
+
+$$
+ L_m=\{(u,u'):u'\equiv u\bmod m\}.
+$$
+
+Here we use relabeling only to compute whether the pairing is possible. The original site need not be fixed by the relabeling. Pullback and the adjustment of cohomologous cocycles in either coordinate preserve perfection. Conversely, for realization we will use the identity quotient map on the original chain.
+
+::: {.result}
+**Lemma 4.** The subgroup $L_m$ admits invertible bimodule data for the same twist on both sides exactly when
+
+$$
+ h\mid t,\qquad \gcd(m,h,t/h)=1 .
+$$
+:::
+
+**Proof.** Use the normalized representative
+
+$$
+ \omega_t(u,v,w)=\exp(2\pi i\,t u\,\lfloor(v+w)/n\rfloor/n)
+$$
+
+on residues from zero through $n-1$. Restricting to the first kernel gives $h\mid t$, by substitution of multiples of $m$. Write $t=h l$. For $A=(u,u')$ put $\Delta_A=(u'-u)/m$ using those representatives. On $L_m$ take
+
+$$
+ \mu(A,B)=\exp(2\pi i\, l u\Delta_B/n).
+$$
+
+Write $B=(v,v')$ and $C=(w,w')$. Let $\kappa(v,w)=\lfloor(v+w)/n\rfloor$ denote the carry. Then $\Delta_{B+C}=\Delta_B+\Delta_C-h(\kappa(v',w')-\kappa(v,w))$. In the coboundary $\mu(B,C)\mu(A,B+C)/(\mu(A+B,C)\mu(A,B))$ the extra first-coordinate carry contributes an integer to the exponent modulo one. The remaining exponent is $tu(\kappa(v,w)-\kappa(v',w'))/n$. Since $t(u'-u)/n$ is integral, this gives precisely the ratio of the two associators.
+
+Take $\alpha=(1,1)$ and $\gamma=(0,m)$, generators of $C_n\times C_h$ in $L_m$. The kernel generators are $m\alpha-\gamma$ and $\gamma$. For $h>1$, the first kernel generator has representatives $(m,0)$ and the second $(0,m)$. Evaluating $\mu$ in this order gives exponent $l m/n=l/h$ modulo one, while in reverse order the first coordinate is zero. Multiplying by any two-cocycle changes that exponent by $mj/h$ for some integer $j$, because the latter commutator is an alternating bicharacter. Every such change occurs by the bicharacter with exponent $j u\Delta_B/h$. Thus perfection requires some $l+mj$ to be coprime to $h$. By the Chinese remainder theorem this is exactly the gcd condition. The case $h=1$ is immediate. $\square$
+
+**Proof of Theorem 1.** Combining Proposition 3 and Lemma 4, the possible orders $h$ are exactly the divisors of $b$ that are unitary divisors of $c$, meaning $\gcd(h,c/h)=1$. Indeed $\gcd(n/h,t/h)=c/h$ for $h\mid c$. Thus a prime in $h$ must occur with its entire exponent in $c$. Since $h\mid d$, even exponents contribute only rational units. Odd exponents contribute independent square classes by prime valuations.
+
+For the converse, take the same subgroup $H$ on both sides, with $|H|=h$ and $H\subseteq P_x$. Lemma 4 allows the identity quotient map. With $M=1$, $v$ the identity basis element and $w=q_H(x)/h$, this choice gives
+
+$$
+ YZ=ZY=\ell_H(q_H(x)/h)=x,\qquad |Y|=\sqrt h.
+$$
+
+Here the two products agree because $f$ is the identity, and the last equality for the multiplicities uses the period condition. Identify $X$ with $YZ$ in the first corner and with $ZY$ in the second. On $[i,j]$ of length $k$, the generalized right translation is
+
+$$
+ \mathrm{End}((YZ)^k)\longrightarrow\mathrm{End}(Z((YZ)^k)Y)
+ =\mathrm{End}((ZY)^{k+1}),\qquad
+ T\longmapsto 1_Z\otimes T\otimes 1_Y
+$$
+
+on $[i,j+1]$. Its inverse sends $U$ on $[i,j]$ to $1_Y\otimes U\otimes 1_Z$ on $[i-1,j]$. Each composite is the usual inclusion with one identity site at either end. Thus the spread is at most one. Spread zero fixes every half-chain as an algebra and has index one, giving the exact minimum for $h>1$. $\square$
+
+## Cyclic ordinary factors
+
+An ordinary factorization $yz=x^N$ gives $\varepsilon(y)\varepsilon(z)=d^N$, so $\varepsilon(y)$ is a positive unit of $\mathbb Z[1/d]$. Shifts contribute powers of $d$, hence $S_x^{\mathrm{ord}}\subseteq S_d$.
+
+Conversely, fix a prime $p\mid d$ and write $n=p^A q$ with $p\nmid q$. Let $u$ generate the subgroup of order $q$ and let $\Omega_q$ be its sum. Take $r>0$ with $pr=1+kq$ and $k\ge0$ (for $q=1$ take $r=1$). The sums $y=\sum_{j=0}^{p-1}u^j$ and $v=\sum_{j=0}^{r-1}u^{pj}$ satisfy $yv=1+k\Omega_q$ and $y\Omega_q=p\Omega_q$. For $N\ge p^A$, $\Omega_q x^N$ is coefficientwise divisible by $p$: on the cyclic quotient of order $p^A$ the augmentation ideal modulo $p$ has that nilpotence bound. Thus
+
+$$
+ z_N=v x^N-(k/p)\Omega_q x^N
+$$
+
+is integral and $y z_N=x^N$. The multiplier has augmentation $1/p$, so primitive convolution gives eventual strict positivity. This realizes every scalar prime, even in a twisted host.
+
+# Test cases and limits
+
+Take $n=9$ and $x=(1+g)(1+g^3+g^6)$ in multiplicative notation. The support contains $1,g$, the period has size three and $d=6$. With $t=0$, $c=9$, so the index image is $\langle2,3\rangle$. With $t=3$, $c=3$, the image is $\langle2,\sqrt3\rangle$. For $h=3$ the two possible pairing exponents have numerators of the form $0+3j$ and $1+3j$, respectively. The latter gives the one-site witness. There is also a self-dual version: replace $1+g$ by $g+g^{-1}$. The period and mass are unchanged, and the quotient support $\{1,-1\}$ in $C_3$ has full sumset in two steps. Hence these examples also give reconstructed boundaries via Liu–Zhao [@LiuZhao]. In that transfer the range bound refers to the input chain; an identification of spread $r$ adds at most $2r$.
+
+More generally take any prime $p$, order $p^2$, period $p$ and compare $t=0$ with $t=p$. The same change occurs for any primitive site with this period. For odd $p$ one can use $(g+g^{-1})\sum_{j=0}^{p-1}g^{pj}$. For $p=2$ use unequal positive multiplicities on the two cosets. The untwisted regular-site case is consistent with Ma–Li–Cheng [@MaLiCheng2026]: a cyclic prime-power component contributes an irrational square class exactly when its exponent is odd.
+
+The accompanying code tests the carry identity on all triples of each $L_m$ through order twelve. Exponents are compared modulo $n$ for $l=1$, which suffices by linearity. It also compares the direct pairing test and the prime-power formula through order one hundred. These tests do not establish the correspondence between cochains and physical QCAs.
+
+The numerical calculation depends on [@DoeRecurringCuts] for the upper bound and on the pointed Morita criterion for the available mixed sectors. It does not classify automorphisms up to circuits. The pairing test is for the ratio cocycle, and checking each kernel restriction separately would miss the gcd condition.
+
+This work is dedicated to the public domain under **CC0 1.0 Universal**.

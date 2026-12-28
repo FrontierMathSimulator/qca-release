@@ -1,0 +1,24 @@
+cff-version: 1.2.0
+message: Please cite the article in preferred-citation.
+title: Index spectra and forced non-self-duality on quaternion fusion boundaries Reproducibility Package
+type: software
+authors:
+  - family-names: Doe
+    given-names: John
+version: 1.0.0
+date-released: 2026-12-27
+license: CC0-1.0
+abstract: Index spectra and forced non-self-duality for self-dual generators of the twisted quaternion category.
+keywords:
+  - fusion spin chains
+  - quaternion group
+  - boundary algebras
+  - QCA index
+preferred-citation:
+  type: article
+  authors:
+    - family-names: Doe
+      given-names: John
+  title: Index spectra and forced non-self-duality on quaternion fusion boundaries
+  date-published: 2026-12-27
+  abstract: Index spectra and forced non-self-duality for self-dual generators of the twisted quaternion category.

@@ -1,0 +1,847 @@
+{
+  "status": "EXACT COMPUTATIONAL CERTIFICATE",
+  "purpose": "bounded regression for the symbolic family theorem",
+  "resource_ceiling": {
+    "prime": 3,
+    "a_multiplicity_max": 2,
+    "d_multiplicity_max": 2,
+    "depth_max": 3,
+    "case_count": 54,
+    "largest_smith_matrix": 8
+  },
+  "smith_cases": [
+    {
+      "a_multiplicity": 0,
+      "d_multiplicity": 0,
+      "chart": "affine",
+      "depth": 1,
+      "contracting_multiplicity": 0,
+      "smith_diagonal": [
+        1,
+        1,
+        3,
+        3
+      ]
+    },
+    {
+      "a_multiplicity": 0,
+      "d_multiplicity": 0,
+      "chart": "affine",
+      "depth": 2,
+      "contracting_multiplicity": 0,
+      "smith_diagonal": [
+        1,
+        1,
+        9,
+        9
+      ]
+    },
+    {
+      "a_multiplicity": 0,
+      "d_multiplicity": 0,
+      "chart": "affine",
+      "depth": 3,
+      "contracting_multiplicity": 0,
+      "smith_diagonal": [
+        1,
+        1,
+        27,
+        27
+      ]
+    },
+    {
+      "a_multiplicity": 0,
+      "d_multiplicity": 0,
+      "chart": "infinity",
+      "depth": 1,
+      "contracting_multiplicity": 0,
+      "smith_diagonal": [
+        1,
+        1,
+        3,
+        3
+      ]
+    },
+    {
+      "a_multiplicity": 0,
+      "d_multiplicity": 0,
+      "chart": "infinity",
+      "depth": 2,
+      "contracting_multiplicity": 0,
+      "smith_diagonal": [
+        1,
+        1,
+        9,
+        9
+      ]
+    },
+    {
+      "a_multiplicity": 0,
+      "d_multiplicity": 0,
+      "chart": "infinity",
+      "depth": 3,
+      "contracting_multiplicity": 0,
+      "smith_diagonal": [
+        1,
+        1,
+        27,
+        27
+      ]
+    },
+    {
+      "a_multiplicity": 0,
+      "d_multiplicity": 1,
+      "chart": "affine",
+      "depth": 1,
+      "contracting_multiplicity": 0,
+      "smith_diagonal": [
+        1,
+        1,
+        1,
+        3,
+        3
+      ]
+    },
+    {
+      "a_multiplicity": 0,
+      "d_multiplicity": 1,
+      "chart": "affine",
+      "depth": 2,
+      "contracting_multiplicity": 0,
+      "smith_diagonal": [
+        1,
+        1,
+        1,
+        9,
+        9
+      ]
+    },
+    {
+      "a_multiplicity": 0,
+      "d_multiplicity": 1,
+      "chart": "affine",
+      "depth": 3,
+      "contracting_multiplicity": 0,
+      "smith_diagonal": [
+        1,
+        1,
+        1,
+        27,
+        27
+      ]
+    },
+    {
+      "a_multiplicity": 0,
+      "d_multiplicity": 1,
+      "chart": "infinity",
+      "depth": 1,
+      "contracting_multiplicity": 1,
+      "smith_diagonal": [
+        1,
+        1,
+        3,
+        3,
+        3
+      ]
+    },
+    {
+      "a_multiplicity": 0,
+      "d_multiplicity": 1,
+      "chart": "infinity",
+      "depth": 2,
+      "contracting_multiplicity": 1,
+      "smith_diagonal": [
+        1,
+        1,
+        9,
+        9,
+        9
+      ]
+    },
+    {
+      "a_multiplicity": 0,
+      "d_multiplicity": 1,
+      "chart": "infinity",
+      "depth": 3,
+      "contracting_multiplicity": 1,
+      "smith_diagonal": [
+        1,
+        1,
+        27,
+        27,
+        27
+      ]
+    },
+    {
+      "a_multiplicity": 0,
+      "d_multiplicity": 2,
+      "chart": "affine",
+      "depth": 1,
+      "contracting_multiplicity": 0,
+      "smith_diagonal": [
+        1,
+        1,
+        1,
+        1,
+        3,
+        3
+      ]
+    },
+    {
+      "a_multiplicity": 0,
+      "d_multiplicity": 2,
+      "chart": "affine",
+      "depth": 2,
+      "contracting_multiplicity": 0,
+      "smith_diagonal": [
+        1,
+        1,
+        1,
+        1,
+        9,
+        9
+      ]
+    },
+    {
+      "a_multiplicity": 0,
+      "d_multiplicity": 2,
+      "chart": "affine",
+      "depth": 3,
+      "contracting_multiplicity": 0,
+      "smith_diagonal": [
+        1,
+        1,
+        1,
+        1,
+        27,
+        27
+      ]
+    },
+    {
+      "a_multiplicity": 0,
+      "d_multiplicity": 2,
+      "chart": "infinity",
+      "depth": 1,
+      "contracting_multiplicity": 2,
+      "smith_diagonal": [
+        1,
+        1,
+        3,
+        3,
+        3,
+        3
+      ]
+    },
+    {
+      "a_multiplicity": 0,
+      "d_multiplicity": 2,
+      "chart": "infinity",
+      "depth": 2,
+      "contracting_multiplicity": 2,
+      "smith_diagonal": [
+        1,
+        1,
+        9,
+        9,
+        9,
+        9
+      ]
+    },
+    {
+      "a_multiplicity": 0,
+      "d_multiplicity": 2,
+      "chart": "infinity",
+      "depth": 3,
+      "contracting_multiplicity": 2,
+      "smith_diagonal": [
+        1,
+        1,
+        27,
+        27,
+        27,
+        27
+      ]
+    },
+    {
+      "a_multiplicity": 1,
+      "d_multiplicity": 0,
+      "chart": "affine",
+      "depth": 1,
+      "contracting_multiplicity": 1,
+      "smith_diagonal": [
+        1,
+        1,
+        3,
+        3,
+        3
+      ]
+    },
+    {
+      "a_multiplicity": 1,
+      "d_multiplicity": 0,
+      "chart": "affine",
+      "depth": 2,
+      "contracting_multiplicity": 1,
+      "smith_diagonal": [
+        1,
+        1,
+        9,
+        9,
+        9
+      ]
+    },
+    {
+      "a_multiplicity": 1,
+      "d_multiplicity": 0,
+      "chart": "affine",
+      "depth": 3,
+      "contracting_multiplicity": 1,
+      "smith_diagonal": [
+        1,
+        1,
+        27,
+        27,
+        27
+      ]
+    },
+    {
+      "a_multiplicity": 1,
+      "d_multiplicity": 0,
+      "chart": "infinity",
+      "depth": 1,
+      "contracting_multiplicity": 0,
+      "smith_diagonal": [
+        1,
+        1,
+        1,
+        3,
+        3
+      ]
+    },
+    {
+      "a_multiplicity": 1,
+      "d_multiplicity": 0,
+      "chart": "infinity",
+      "depth": 2,
+      "contracting_multiplicity": 0,
+      "smith_diagonal": [
+        1,
+        1,
+        1,
+        9,
+        9
+      ]
+    },
+    {
+      "a_multiplicity": 1,
+      "d_multiplicity": 0,
+      "chart": "infinity",
+      "depth": 3,
+      "contracting_multiplicity": 0,
+      "smith_diagonal": [
+        1,
+        1,
+        1,
+        27,
+        27
+      ]
+    },
+    {
+      "a_multiplicity": 1,
+      "d_multiplicity": 1,
+      "chart": "affine",
+      "depth": 1,
+      "contracting_multiplicity": 1,
+      "smith_diagonal": [
+        1,
+        1,
+        1,
+        3,
+        3,
+        3
+      ]
+    },
+    {
+      "a_multiplicity": 1,
+      "d_multiplicity": 1,
+      "chart": "affine",
+      "depth": 2,
+      "contracting_multiplicity": 1,
+      "smith_diagonal": [
+        1,
+        1,
+        1,
+        9,
+        9,
+        9
+      ]
+    },
+    {
+      "a_multiplicity": 1,
+      "d_multiplicity": 1,
+      "chart": "affine",
+      "depth": 3,
+      "contracting_multiplicity": 1,
+      "smith_diagonal": [
+        1,
+        1,
+        1,
+        27,
+        27,
+        27
+      ]
+    },
+    {
+      "a_multiplicity": 1,
+      "d_multiplicity": 1,
+      "chart": "infinity",
+      "depth": 1,
+      "contracting_multiplicity": 1,
+      "smith_diagonal": [
+        1,
+        1,
+        1,
+        3,
+        3,
+        3
+      ]
+    },
+    {
+      "a_multiplicity": 1,
+      "d_multiplicity": 1,
+      "chart": "infinity",
+      "depth": 2,
+      "contracting_multiplicity": 1,
+      "smith_diagonal": [
+        1,
+        1,
+        1,
+        9,
+        9,
+        9
+      ]
+    },
+    {
+      "a_multiplicity": 1,
+      "d_multiplicity": 1,
+      "chart": "infinity",
+      "depth": 3,
+      "contracting_multiplicity": 1,
+      "smith_diagonal": [
+        1,
+        1,
+        1,
+        27,
+        27,
+        27
+      ]
+    },
+    {
+      "a_multiplicity": 1,
+      "d_multiplicity": 2,
+      "chart": "affine",
+      "depth": 1,
+      "contracting_multiplicity": 1,
+      "smith_diagonal": [
+        1,
+        1,
+        1,
+        1,
+        3,
+        3,
+        3
+      ]
+    },
+    {
+      "a_multiplicity": 1,
+      "d_multiplicity": 2,
+      "chart": "affine",
+      "depth": 2,
+      "contracting_multiplicity": 1,
+      "smith_diagonal": [
+        1,
+        1,
+        1,
+        1,
+        9,
+        9,
+        9
+      ]
+    },
+    {
+      "a_multiplicity": 1,
+      "d_multiplicity": 2,
+      "chart": "affine",
+      "depth": 3,
+      "contracting_multiplicity": 1,
+      "smith_diagonal": [
+        1,
+        1,
+        1,
+        1,
+        27,
+        27,
+        27
+      ]
+    },
+    {
+      "a_multiplicity": 1,
+      "d_multiplicity": 2,
+      "chart": "infinity",
+      "depth": 1,
+      "contracting_multiplicity": 2,
+      "smith_diagonal": [
+        1,
+        1,
+        1,
+        3,
+        3,
+        3,
+        3
+      ]
+    },
+    {
+      "a_multiplicity": 1,
+      "d_multiplicity": 2,
+      "chart": "infinity",
+      "depth": 2,
+      "contracting_multiplicity": 2,
+      "smith_diagonal": [
+        1,
+        1,
+        1,
+        9,
+        9,
+        9,
+        9
+      ]
+    },
+    {
+      "a_multiplicity": 1,
+      "d_multiplicity": 2,
+      "chart": "infinity",
+      "depth": 3,
+      "contracting_multiplicity": 2,
+      "smith_diagonal": [
+        1,
+        1,
+        1,
+        27,
+        27,
+        27,
+        27
+      ]
+    },
+    {
+      "a_multiplicity": 2,
+      "d_multiplicity": 0,
+      "chart": "affine",
+      "depth": 1,
+      "contracting_multiplicity": 2,
+      "smith_diagonal": [
+        1,
+        1,
+        3,
+        3,
+        3,
+        3
+      ]
+    },
+    {
+      "a_multiplicity": 2,
+      "d_multiplicity": 0,
+      "chart": "affine",
+      "depth": 2,
+      "contracting_multiplicity": 2,
+      "smith_diagonal": [
+        1,
+        1,
+        9,
+        9,
+        9,
+        9
+      ]
+    },
+    {
+      "a_multiplicity": 2,
+      "d_multiplicity": 0,
+      "chart": "affine",
+      "depth": 3,
+      "contracting_multiplicity": 2,
+      "smith_diagonal": [
+        1,
+        1,
+        27,
+        27,
+        27,
+        27
+      ]
+    },
+    {
+      "a_multiplicity": 2,
+      "d_multiplicity": 0,
+      "chart": "infinity",
+      "depth": 1,
+      "contracting_multiplicity": 0,
+      "smith_diagonal": [
+        1,
+        1,
+        1,
+        1,
+        3,
+        3
+      ]
+    },
+    {
+      "a_multiplicity": 2,
+      "d_multiplicity": 0,
+      "chart": "infinity",
+      "depth": 2,
+      "contracting_multiplicity": 0,
+      "smith_diagonal": [
+        1,
+        1,
+        1,
+        1,
+        9,
+        9
+      ]
+    },
+    {
+      "a_multiplicity": 2,
+      "d_multiplicity": 0,
+      "chart": "infinity",
+      "depth": 3,
+      "contracting_multiplicity": 0,
+      "smith_diagonal": [
+        1,
+        1,
+        1,
+        1,
+        27,
+        27
+      ]
+    },
+    {
+      "a_multiplicity": 2,
+      "d_multiplicity": 1,
+      "chart": "affine",
+      "depth": 1,
+      "contracting_multiplicity": 2,
+      "smith_diagonal": [
+        1,
+        1,
+        1,
+        3,
+        3,
+        3,
+        3
+      ]
+    },
+    {
+      "a_multiplicity": 2,
+      "d_multiplicity": 1,
+      "chart": "affine",
+      "depth": 2,
+      "contracting_multiplicity": 2,
+      "smith_diagonal": [
+        1,
+        1,
+        1,
+        9,
+        9,
+        9,
+        9
+      ]
+    },
+    {
+      "a_multiplicity": 2,
+      "d_multiplicity": 1,
+      "chart": "affine",
+      "depth": 3,
+      "contracting_multiplicity": 2,
+      "smith_diagonal": [
+        1,
+        1,
+        1,
+        27,
+        27,
+        27,
+        27
+      ]
+    },
+    {
+      "a_multiplicity": 2,
+      "d_multiplicity": 1,
+      "chart": "infinity",
+      "depth": 1,
+      "contracting_multiplicity": 1,
+      "smith_diagonal": [
+        1,
+        1,
+        1,
+        1,
+        3,
+        3,
+        3
+      ]
+    },
+    {
+      "a_multiplicity": 2,
+      "d_multiplicity": 1,
+      "chart": "infinity",
+      "depth": 2,
+      "contracting_multiplicity": 1,
+      "smith_diagonal": [
+        1,
+        1,
+        1,
+        1,
+        9,
+        9,
+        9
+      ]
+    },
+    {
+      "a_multiplicity": 2,
+      "d_multiplicity": 1,
+      "chart": "infinity",
+      "depth": 3,
+      "contracting_multiplicity": 1,
+      "smith_diagonal": [
+        1,
+        1,
+        1,
+        1,
+        27,
+        27,
+        27
+      ]
+    },
+    {
+      "a_multiplicity": 2,
+      "d_multiplicity": 2,
+      "chart": "affine",
+      "depth": 1,
+      "contracting_multiplicity": 2,
+      "smith_diagonal": [
+        1,
+        1,
+        1,
+        1,
+        3,
+        3,
+        3,
+        3
+      ]
+    },
+    {
+      "a_multiplicity": 2,
+      "d_multiplicity": 2,
+      "chart": "affine",
+      "depth": 2,
+      "contracting_multiplicity": 2,
+      "smith_diagonal": [
+        1,
+        1,
+        1,
+        1,
+        9,
+        9,
+        9,
+        9
+      ]
+    },
+    {
+      "a_multiplicity": 2,
+      "d_multiplicity": 2,
+      "chart": "affine",
+      "depth": 3,
+      "contracting_multiplicity": 2,
+      "smith_diagonal": [
+        1,
+        1,
+        1,
+        1,
+        27,
+        27,
+        27,
+        27
+      ]
+    },
+    {
+      "a_multiplicity": 2,
+      "d_multiplicity": 2,
+      "chart": "infinity",
+      "depth": 1,
+      "contracting_multiplicity": 2,
+      "smith_diagonal": [
+        1,
+        1,
+        1,
+        1,
+        3,
+        3,
+        3,
+        3
+      ]
+    },
+    {
+      "a_multiplicity": 2,
+      "d_multiplicity": 2,
+      "chart": "infinity",
+      "depth": 2,
+      "contracting_multiplicity": 2,
+      "smith_diagonal": [
+        1,
+        1,
+        1,
+        1,
+        9,
+        9,
+        9,
+        9
+      ]
+    },
+    {
+      "a_multiplicity": 2,
+      "d_multiplicity": 2,
+      "chart": "infinity",
+      "depth": 3,
+      "contracting_multiplicity": 2,
+      "smith_diagonal": [
+        1,
+        1,
+        1,
+        1,
+        27,
+        27,
+        27,
+        27
+      ]
+    }
+  ],
+  "one_scalar_factor_counts": {
+    "a_affine": 3,
+    "a_infinity": 2,
+    "d_affine": 2,
+    "d_infinity": 3
+  },
+  "simultaneous_a_d_factor_counts": {
+    "affine": 3,
+    "infinity": 3
+  },
+  "sharp_residue_gates": [
+    true,
+    false
+  ],
+  "one_spare_digit_gates": [
+    true,
+    true
+  ],
+  "type_c": {
+    "no_scalar": true,
+    "one_a_scalar": false,
+    "one_d_scalar": false
+  }
+}

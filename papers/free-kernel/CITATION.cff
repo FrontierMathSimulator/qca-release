@@ -1,0 +1,24 @@
+cff-version: 1.2.0
+message: Please cite the article in preferred-citation.
+title: A free group invisible to the numerical index and braided action Reproducibility Package
+type: software
+authors:
+  - family-names: Doe
+    given-names: John
+version: 1.0.0
+date-released: 2026-12-27
+license: CC0-1.0
+abstract: A free subgroup in the joint kernel of numerical index and braided action on a six-grade chain.
+keywords:
+  - nonabelian transport
+  - free groups
+  - integral group rings
+  - quantum cellular automata
+preferred-citation:
+  type: article
+  authors:
+    - family-names: Doe
+      given-names: John
+  title: A free group invisible to the numerical index and braided action
+  date-published: 2026-12-27
+  abstract: A free subgroup in the joint kernel of numerical index and braided action on a six-grade chain.

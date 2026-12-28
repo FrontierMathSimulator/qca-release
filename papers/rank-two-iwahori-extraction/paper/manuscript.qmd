@@ -1,0 +1,768 @@
+---
+title: "Attracting-Line Extraction and Complete Digit Systems in Rank-Two Iwahori Orders"
+author: "John Doe"
+date: 2026-12-27
+date-format: long
+license: CC0 1.0 Universal
+version: "1.0.0"
+collection-order: 12
+series-section: iwahori
+description: "Attracting lines and exact digit systems in rank-two orders over discrete valuation rings."
+abstract: |
+  Let $R$ be a complete discrete valuation ring with uniformizer $\pi$ and finite residue field, and let a rank-two endomorphism have one unit eigenvalue and one nonunit eigenvalue. We prove that a complete nested projective digit alphabet with integral reversed complements extracts every prescribed $\pi$-power depth when the Hensel-stable unit line lies in its domain. For the conductor-$\pi$ Iwahori order $I=\left\{\left(\begin{smallmatrix}a&b\\ \pi c&d\end{smallmatrix}\right)\right\}$, we classify complete determinant-$\pi$ alphabets on the two charts, prove that their frame condition is automatic, and compute the cokernel of every length-$b$ word in a single chart alphabet as $(R/\pi^b)^2$. Fiber products with arbitrary multiplicities of the two residual diagonal characters add exactly one cokernel factor and one residue gate per contracting coordinate. Type-C chart switches admit no scalar reverse-complement lift. Over $\mathbb Z[\sqrt2]$ at $\pi=3+\sqrt2$, we construct a seven-letter affine alphabet with lifted word cokernels $(\mathbb Z/7^b)^{2+m_a}$. We also prove that powers of $1+\sqrt2$ realize arbitrary unit normalizations modulo $\pi^b$.
+
+keywords:
+  - "Iwahori orders"
+  - "projective digit systems"
+  - "Smith normal form"
+  - "discrete valuation rings"
+bibliography: [references.bib, collection.bib]
+csl: american-mathematical-society.csl
+link-citations: true
+reference-section-title: References
+format:
+  html:
+    toc: true
+    toc-depth: 3
+    number-sections: true
+    anchor-sections: true
+    html-math-method: mathml
+    theme: cosmo
+    css: paper.css
+    include-in-header: html-head.html
+    format-links: false
+  typst:
+    toc: true
+    number-sections: true
+    section-numbering: "1.1"
+    papersize: us-letter
+    margin:
+      x: 1in
+      y: 0.75in
+    fontsize: 10pt
+    mainfont: Gelasio
+    font-paths: fonts
+    keep-typ: true
+    pdf-standard: "1.7"
+---
+
+# Introduction {#sec-introduction}
+
+**Editions and artifacts** · [PDF](paper.pdf) · [Markdown](paper.md) · [Reproducibility package](../reproducibility/iwahori/index.html) · [Citation](CITATION.cff) · [Source package](../sources.zip) · [All papers](../index.html)
+
+
+Exact divisibility in a rank-two integral block has two faces. On the projective line, a separated unit/nonunit spectrum produces a Hensel-stable attracting line. In the ambient lattice, a divisor word must encode that line to the requested depth and must possess a two-sided integral complement in the correct reverse order. The first statement is dynamical; the second is arithmetic. Confusing them is a basic source of false all-depth claims.
+
+This paper joins those faces. The local theorem starts with a complete DVR and a finite projective iterated-function system whose depth-one images are precisely the residue balls. Every stable line in the chosen domain has one infinite digit code. Truncating that code at depth $b$ gives a word $W_b$ whose image lattice contains the unit line and whose reversed complement $Z_b$ satisfies
+
+$$
+W_bZ_b=Z_bW_b=\pi^b I.
+$$ {#eq-intro-complement}
+
+The spectral projector formula then turns line containment into left divisibility of a power. By a **weak cokernel hit** we mean precisely that the distinguished class of the identity is killed. A **strong cokernel hit** would annihilate the entire word cokernel. No Perron, positivity, or universal-divisor-saturation theorem is used here.
+
+For the rank-two Iwahori order we make each divisibility condition explicit. Its determinant-$\pi$ elements have three residual types. Two types preserve the two oriented charts and yield exactly two classes of complete alphabets. The third switches charts. Scalar fiber products expose a further distinction: a scalar can be aligned with the unit character or with the contracting character. Unit alignment is automatic at the matrix depth; contracting alignment imposes one exact residue equation.
+
+Our results are symbolic and all-depth. The repository also contains five deterministic finite regressions. Those calculations check formulas, Smith diagonals, complements, and boundary examples only; no theorem is inferred from the finite ceilings.
+
+::: {.result #res-main}
+**Theorem A (informal main theorem).** A simple residual unit/nonunit spectrum together with a nested complete projective digit system and integral reversed complements gives weak extraction to every depth when the unit line belongs to the digit domain. In the conductor-$\pi$ rank-two Iwahori order there are exactly two chartwise classes of complete determinant-$\pi$ alphabets; each length-$b$ word in a single chart alphabet has cokernel $(R/\pi^b)^2$. With residual-character multiplicities $(m_a,m_d)$, the affine and infinity profiles are respectively $(R/\pi^b)^{2+m_a}$ and $(R/\pi^b)^{2+m_d}$, with one residue condition for each contracting coordinate.
+:::
+
+The phrase "exactly two" is chartwise: it classifies the two invariant orientations, not all rank-two orders, all determinant-$\pi$ matrices, or every oriented edge. The global result later in the paper concerns one prime of one quadratic ring. It is not a number-field theorem.
+
+## Status map {#sec-status-map}
+
+| Statement | Evidentiary status |
+|---|---|
+| Complete-DVR attracting-line theorem | Written symbolic proof, all depths |
+| Two Iwahori chart alphabets and frame lift | Written symbolic proof, all depths |
+| Word cokernel profiles | Written Smith/module proof, all depths |
+| Scalar residue gates and type-C obstruction | Written symbolic proof |
+| Quadratic unit surjectivity and seven-letter alphabet | Written arithmetic proof |
+| JSON regression snapshots | Exact bounded drift checks |
+| Positivity, categorical realization, or physical interpretation | Not claimed |
+
+# DVR dynamics and digit systems {#sec-dvr}
+
+We use standard notation for complete DVRs, valuations, and Hensel lifting as in [@Serre1979]. Let $R$ be a complete DVR, $K$ its fraction field, $\pi$ a uniformizer, $v=v_\pi$, and $k=R/\pi R$ a finite residue field of order $q$. We set $v(0)=+\infty$ and, for every $N\ge1$, use the convention $N(+\infty)=+\infty$. Let $M$ be a free rank-two $R$-module.
+
+## Separated spectrum and integral projectors {#sec-projectors}
+
+Let $B\in\operatorname{End}_R(M)$ have characteristic polynomial
+
+$$
+\chi_B(T)=(T-\alpha)(T-\beta),\qquad
+\alpha\in R^\times,\quad \beta\in\pi R.
+$$ {#eq-spectrum}
+
+Then $\alpha-\beta$ is a unit, and
+
+$$
+P=\frac{B-\beta I}{\alpha-\beta},\qquad
+Q=\frac{\alpha I-B}{\alpha-\beta}
+$$ {#eq-projectors}
+
+are integral complementary idempotents. In particular,
+
+$$
+B^N=\alpha^NP+\beta^NQ.
+$$ {#eq-power-projectors}
+
+The unit line $L=\operatorname{im}P$ is a primitive direct summand. A basis-free sufficient hypothesis is
+
+$$
+\chi_B(T)\bmod\pi=T(T-a),\qquad a\in k^\times,
+$$ {#eq-residual-spectrum}
+
+because the two simple residual roots lift uniquely. In an affine coordinate $R(u+\theta v)$ around $L$, the induced fractional-linear map has multiplier $\beta/\alpha$ at the fixed point. Thus it is strictly contracting. This dynamical fact identifies digits of $L$ but does not by itself produce divisor matrices.
+
+## Complete projective alphabets {#sec-complete-alphabet}
+
+Let $X$ be a compact-open ball of primitive lines in $\mathbb P(M)$, allowing also a full affine chart (the complement of one residual line class). For primitive lines $L_1=R\ell_1$ and $L_2=R\ell_2$, define their **line-congruence depth** by
+
+$$
+\delta(L_1,L_2)=\sup\{n\ge0:\ell_1-u\ell_2\in\pi^nM\text{ for some }u\in R^\times\}.
+$$ {#eq-line-depth}
+
+This is independent of the primitive generators, and $\delta(L_1,L_2)=+\infty$ exactly when $L_1=L_2$. A **complete projective digit system** is a finite family $(Y_d,V_d)_{d\in D}$ in $\operatorname{End}_R(M)$ such that
+
+$$
+Y_dV_d=V_dY_d=\pi I,
+$$ {#eq-letter-complement}
+
+each $Y_d$ induces a map $g_d:X\to X$, and for every $L\in X$ and every primitive generator $\ell$ of $L$, the vector $Y_d\ell$ is primitive. Moreover,
+
+$$
+\delta(g_dL_1,g_dL_2)=\delta(L_1,L_2)+1
+$$ {#eq-depth-raising}
+
+for distinct $L_1,L_2\in X$, and
+
+$$
+X=\bigsqcup_{d\in D}g_d(X).
+$$ {#eq-partition}
+
+The primitivity clause is what excludes a hidden common factor of $\pi$ before projectivization. The partition iterates. Every $L\in X$ therefore has a unique digit sequence $(d_1,d_2,\ldots)$. For its first $b$ digits define
+
+$$
+W_b=Y_{d_1}\cdots Y_{d_b},\qquad
+Z_b=V_{d_b}\cdots V_{d_1}.
+$$ {#eq-words}
+
+The reversal is mandatory. It gives
+
+$$
+W_bZ_b=Z_bW_b=\pi^bI,\qquad L\subset W_bM.
+$$ {#eq-word-complement}
+
+## All-depth extraction {#sec-matrix-extraction}
+
+::: {.result #res-matrix-extraction}
+**Theorem 2.1 (complete-digit matrix extraction).** Assume @eq-spectrum, let $e=v(\beta)\ge1$, and suppose $L=\operatorname{im}P$ lies in the domain of a complete projective digit system. Let $W_b$ be the length-$b$ prefix selected by $L$. Then
+
+$$
+B^N\in W_b\operatorname{End}_R(M)
+\qquad\text{whenever}\qquad Ne\ge b.
+$$ {#eq-matrix-extraction}
+:::
+
+::: {.proof}
+Because $P(M)\subset L\subset W_bM$, there is an integral $A_b$ with $P=W_bA_b$. From @eq-word-complement, $W_b^{-1}=\pi^{-b}Z_b$ over $K$. Therefore
+
+$$
+W_b^{-1}B^N
+=\alpha^NA_b+\pi^{-b}Z_b\beta^NQ.
+$$ {#eq-extraction-quotient}
+
+The first summand is integral. The second is integral when $Ne\ge b$. Multiplying back by $W_b$ proves the assertion.
+:::
+
+::: {.result #res-alphabet-gate}
+**Corollary 2.2 (uniform coverage).** Suppose the integral letter pairs satisfy @eq-letter-complement and the maps $g_d:X\to X$ preserve primitivity as above. Every $L\in X$ admits a digit sequence with
+$$
+L\in g_{d_1}\cdots g_{d_b}(X)\qquad(b\ge1)
+$$
+if and only if $X=\bigcup_{d\in D}g_d(X)$. For any such sequence, @eq-word-complement holds at every depth, and the divisibility conclusion of Theorem 2.1 holds when $L$ is the unit line of $B$. If the images are disjoint and @eq-depth-raising holds, the sequence is unique and each length-$b$ cell is a ball of relative depth $b$ in $X$.
+:::
+
+::: {.proof}
+Taking $b=1$ gives the cover. Conversely, starting at $L_0=L$, use the cover repeatedly to choose $L_i\in X$ with $L_{i-1}=g_{d_i}(L_i)$. The word sends a primitive generator of $L_b$ to a primitive generator of $L$. Multiplying the integral complements in reverse order now gives @eq-word-complement, so the proof of Theorem 2.1 applies.
+
+Each $g_d$ is injective since $Y_d$ is invertible over $K$. Disjointness thus determines each successive digit and preimage.
+
+Put $h=\min_{L',L''\in X}\delta(L',L'')$. Two lines sharing $b$ initial digits have depth at least $h+b$ by @eq-depth-raising. Hence each cell lies in a ball of depth $h+b$. In a ball of depth $h\ge1$ or a full affine chart with $h=0$, there are $q^n$ subballs of depth $h+n$ for each $n\ge1$, by reducing a slope coordinate modulo $\pi^{h+n}$. By @eq-depth-raising the word sends these to distinct classes of depth $h+b+n$ in the containing ball. These exhaust its $q^n$ classes. The cell is therefore dense in that ball and is closed by compactness. If $X$ is the entire projective line, depth raising is impossible under primitivity, since any letter with singular reduction kills some residual direction and an invertible reduction preserves depth.
+:::
+
+# Lifting from a matrix block to an order {#sec-order-lift}
+
+Let $\Lambda$ be a finite free $R$-order embedded in a product
+
+$$
+A=A_{\mathrm{sel}}\times\prod_{j\in J}A_j,
+\qquad A_{\mathrm{sel}}=\operatorname{End}_R(M),
+$$ {#eq-maximal-product}
+
+of maximal scalar and matrix orders. Fix an $(R/\pi^cR)$-module $C_c$ and a congruence map $\overline\Phi_c:A/\pi^cA\to C_c$ such that
+
+$$
+0\longrightarrow\Lambda\longrightarrow A
+\xrightarrow{\ a\mapsto\overline\Phi_c(\bar a)\ }C_c,
+\qquad
+\Lambda=\{a\in A:\overline\Phi_c(\bar a)=0\}.
+$$ {#eq-conductor-diagram}
+
+This is the concrete product-order form of conductor gluing [@Reiner1975]. The first factor is the **selected component**. In a normalized spectral expansion, a **contracting contribution** is a displayed summand lying in $\pi^cA$; their sum will be denoted $r_b$. The **exact frame** is the remaining tuple $u_b$ in the fixed product coordinates @eq-maximal-product, with no projective rescaling or change of representatives. Suppose letters $y_d,v_d\in\Lambda$ satisfy $y_dv_d=v_dy_d=\pi1$ and select the matrix words above.
+
+::: {.result #res-framed-lift}
+**Theorem 3.1 (product-order lift criterion).** Let $b,N\ge1$ and $x,w_b,z_b\in\Lambda$ satisfy $w_bz_b=z_bw_b=\pi^b1$. Put
+
+$$
+q_b=\pi^{-b}z_bx^N\in A\otimes_RK.
+$$
+
+Assume its selected component is integral, each component indexed by $J$ is integral, and an explicit spectral expansion gives
+
+$$
+q_b=u_b+r_b,\qquad u_b\in A,\quad r_b\in\pi^cA.
+$$ {#eq-frame-split}
+
+Then
+
+$$
+q_b\in\Lambda
+\quad\Longleftrightarrow\quad
+\overline\Phi_c(\overline{u_b})=0.
+$$ {#eq-frame-test}
+
+When these equivalent conditions hold,
+
+$$
+x^N=w_bq_b.
+$$ {#eq-framed-lift}
+:::
+
+::: {.proof}
+The component hypotheses say exactly that $q_b\in A$. Because $r_b\in\pi^cA$, the two tuples $q_b$ and $u_b$ have the same image in $A/\pi^cA$. The kernel description @eq-conductor-diagram proves @eq-frame-test. Finally $w_bz_b=\pi^b1$ gives @eq-framed-lift.
+:::
+
+This criterion separates four operations that are sometimes conflated: matrix extraction, conductor gluing, global lattice descent, and later positivity. Local membership globalizes only under an exact local-to-global lattice criterion, for example a purely $\pi$-primary word cokernel. Positivity can be applied only after the integral factorization exists.
+
+# The conductor-$\pi$ rank-two Iwahori order {#sec-iwahori}
+
+Set
+
+$$
+I=\left\{\begin{pmatrix}a&b\\ \pi c&d\end{pmatrix}:a,b,c,d\in R\right\}
+\subset M_2(R).
+$$ {#eq-iwahori}
+
+This is the split rank-two Iwahori order stabilizing the residual line $ke_1$; the terminology reflects the classical Iwahori subgroup and chamber orientation [@IwahoriMatsumoto1965].
+
+## Complements and the three residual types {#sec-iwahori-types}
+
+Let
+
+$$
+Y=\begin{pmatrix}a&b\\ \pi c&d\end{pmatrix},\qquad
+\det Y=\pi u,\quad u\in R^\times.
+$$ {#eq-det-letter}
+
+::: {.result #res-auto-complement}
+**Proposition 4.1 (automatic two-sided complement).** The unique $V$ satisfying $YV=VY=\pi I$ is
+
+$$
+V=u^{-1}\begin{pmatrix}d&-b\\ -\pi c&a\end{pmatrix},
+$$ {#eq-normalized-adjugate}
+
+and $V\in I$.
+:::
+
+::: {.proof}
+The displayed matrix is $(\pi/\det Y)\operatorname{adj}(Y)$. Adjugation preserves divisibility of the lower-left entry by $\pi$, and the scalar $u^{-1}$ is a unit. Both products are the adjugate identity. Uniqueness holds over $K$.
+:::
+
+Reduction modulo $\pi$ yields exactly three cases:
+
+| Type | Diagonal valuations | Additional condition | Projective behavior |
+|---|---|---|---|
+| A | $a\in R^\times$, $d\in\pi R$ | none | preserves infinity chart |
+| B | $d\in R^\times$, $a\in\pi R$ | none | preserves affine chart |
+| C | $a,d\in\pi R$ | $b,c\in R^\times$ | switches charts |
+
+The exhaustiveness follows from $ad-\pi bc=\pi u$. Type C is a genuine determinant-$\pi$ edge, but it is not a self-map of either fixed chart.
+
+## Classification of complete alphabets {#sec-iwahori-alphabets}
+
+Use
+
+$$
+X_{\mathrm{aff}}=\{R(\theta,1):\theta\in R\},\qquad
+X_\infty=\{R(1,\pi\theta):\theta\in R\}.
+$$ {#eq-charts}
+
+These charts partition $\mathbb P(M)$. A primitive vector with unit second coordinate represents an affine line. Otherwise its first coordinate is a unit and it represents a line in $X_\infty$. The line depth in the two coordinates is respectively $v(\theta-\theta')$ and $1+v(\theta-\theta')$, so chart depths below are relative to the chart.
+
+For type B, projective action is
+
+$$
+g_Y(\theta)=\frac{a\theta+b}{\pi c\theta+d}.
+$$ {#eq-affine-action}
+
+Its denominator is a unit, and the determinant identity gives
+
+$$
+v(g_Y(\theta)-g_Y(\theta'))=v(\theta-\theta')+1,
+\qquad g_Y(R)=\overline{b/d}+\pi R.
+$$ {#eq-affine-similarity}
+
+For type A, acting on $(1,\pi\theta)$ and renormalizing gives
+
+$$
+h_Y(\theta)=\frac{c+d\theta}{a+\pi b\theta},
+\qquad h_Y(R)=\overline{c/a}+\pi R,
+$$ {#eq-infinity-similarity}
+
+with the same one-step valuation increase.
+
+::: {.result #res-alphabet-classification}
+**Theorem 4.2 (two chartwise complete alphabet classes).** A family of $q$ type-B determinant-$\pi$ elements is complete on $X_{\mathrm{aff}}$ exactly when the residues $\overline{b/d}$ run through $k$ once. A family of $q$ type-A elements is complete on $X_\infty$ exactly when $\overline{c/a}$ runs through $k$ once.
+:::
+
+::: {.proof}
+The identities @eq-affine-similarity and @eq-infinity-similarity show that every letter maps its chart bijectively onto one depth-one residue ball. The images form a disjoint cover exactly when their residue parameters exhaust $k$ once. Iteration then partitions the chart into the $q^b$ depth-$b$ balls for every $b$.
+:::
+
+Canonical representatives for a lift $t\in R$ of each residue are
+
+$$
+Y_t^{\mathrm{aff}}=\begin{pmatrix}\pi&t\\0&1\end{pmatrix},\quad
+V_t^{\mathrm{aff}}=\begin{pmatrix}1&-t\\0&\pi\end{pmatrix},
+$$ {#eq-affine-letters}
+
+and
+
+$$
+Y_t^\infty=\begin{pmatrix}1&0\\\pi t&\pi\end{pmatrix},\quad
+V_t^\infty=\begin{pmatrix}\pi&0\\-\pi t&1\end{pmatrix}.
+$$ {#eq-infinity-letters}
+
+**Coset interpretation.** Put $H=I^\times$ and choose one lift $t$ of each residue in $k$. The affine classification is the familiar double-coset decomposition underlying $U_\pi$ in this orientation,
+$$
+H\operatorname{diag}(\pi,1)H
+=\bigsqcup_{t\in k}Y_t^{\mathrm{aff}}H.
+$$
+Indeed, the double coset consists only of type-B letters by reduction of the diagonal entries. Conversely, for a type-B letter $Y$, the matrix $(Y_t^{\mathrm{aff}})^{-1}Y$ has first row $((a-t\pi c)/\pi,(b-td)/\pi)$, unchanged second row and unit determinant. It belongs to $H$ exactly when $t\equiv b/d\bmod\pi$. Each representative itself lies in the double coset by upper unipotent multiplication on the left. Similarly,
+$$
+H\operatorname{diag}(1,\pi)H
+=\bigsqcup_{t\in k}Y_t^\infty H,
+$$
+since $(Y_t^\infty)^{-1}Y$ has second row $(c-ta,d/\pi-tb)$ for type A, and membership in $H$ requires precisely $t\equiv c/a\bmod\pi$. Thus the alphabets select coset representatives. We next use their action on lines to prove extraction in the order and then determine the scalar congruences.
+
+## Automatic frame propagation {#sec-frame-propagation}
+
+::: {.result #res-iwahori-extraction}
+**Theorem 4.3 (sharp Iwahori extraction).** Let $B\in I$ satisfy @eq-spectrum and put $e=v(\beta)$. In the unique chart containing its unit line, choose a complete alphabet as in Theorem 4.2 and select the matching word $W_b$. Then
+
+$$
+B^N\in W_bI\qquad\text{whenever}\qquad Ne\ge b.
+$$ {#eq-iwahori-extraction}
+:::
+
+::: {.proof}
+The matrix quotient @eq-extraction-quotient is integral. Since $\alpha-\beta$ is a unit and $B\in I$, both projectors lie in $I$. Write $P=\ell\varphi$ with $\ell$ primitive and $\varphi$ integral. Digit matching makes $\ell'=W_b^{-1}\ell$ integral and in the same chart. On $X_\infty$, the second coordinate of $\ell'$ lies in $\pi R$, so the lower-left entry of $\ell'\varphi$ lies in $\pi R$. On $X_{\mathrm{aff}}$, the second coordinate of $\ell$ is a unit; since $P\in I$, the first coordinate of $\varphi$ lies in $\pi R$, and the same conclusion holds for $\ell'\varphi$. Both projector contributions are therefore in $I$.
+:::
+
+No extra conductor digit is needed. This is a special structural feature of the Iwahori frame, not a consequence of bare matrix integrality.
+
+## Exact matrix depth and word cokernels {#sec-iwahori-cokernels}
+
+::: {.result #res-exact-matrix-depth}
+**Lemma 4.4 (exact matrix depth).** Under the hypotheses of Theorem 4.3, let $N\ge1$ and interpret $e=v(\beta)$ using $v(0)=+\infty$. Then
+
+$$
+W_b^{-1}B^N\in\operatorname{End}_R(M)
+\quad\Longleftrightarrow\quad Ne\ge b.
+$$ {#eq-exact-matrix-depth}
+:::
+
+::: {.proof}
+Choose primitive generators $\ell\in\operatorname{im}P$ and $m\in\operatorname{im}Q$. The complementary integral projectors give $M=R\ell\oplus Rm$. Put $u=W_b^{-1}\ell$ and $z=W_b^{-1}m$. Digit matching and the primitivity clause in the complete-alphabet definition make $u$ primitive integral. Also $\pi^bz=Z_bm\in M$. Since $(\ell,m)$ is an integral basis and $v(\det W_b)=b$,
+
+$$
+v(\det[u,z])=-b.
+$$
+
+An integral basis change sends $u$ to the first standard vector, after which this determinant is the second coordinate of $z$. Thus that coordinate has valuation exactly $-b$: the vector $z$ has exact denominator $\pi^b$. In the eigenbasis $(\ell,m)$, the two columns of $W_b^{-1}B^N$ are $\alpha^Nu$ and $\beta^Nz$. The first is integral, while the second is integral exactly when $Ne\ge b$. If $\beta=0$, the second column is zero and the asserted equivalence follows from the convention $Ne=+\infty$.
+:::
+
+::: {.result #res-iwahori-cokernel}
+**Theorem 4.5 (pure-primary word profile).** Every length-$b$ word from either chart alphabet satisfies
+
+$$
+I/W_bI\cong(R/\pi^bR)^2.
+$$ {#eq-iwahori-cokernel}
+:::
+
+::: {.proof}
+For a type-B word write $W_b=\left(\begin{smallmatrix}A&B_0\\\pi C&D\end{smallmatrix}\right)$ with $D$ a unit. Iwahori-unit row and column operations reduce it to $\operatorname{diag}(S,1)$, where $S=\det(W_b)/D$ and $v(S)=b$. On the basis $(E_{11},E_{12},\pi E_{21},E_{22})$, left multiplication by this diagonal matrix has two unit invariant factors and two factors associated to $S$. Hence the cokernel is @eq-iwahori-cokernel. Type A reduces similarly to $\operatorname{diag}(1,S)$. This is the Smith-theoretic argument in the sense of [@Newman1972].
+:::
+
+The single-chart restriction matters. Multiplying $\operatorname{diag}(1,\pi)$ by $\operatorname{diag}(\pi,1)$ gives $\pi I_2$, whose cokernel on the order is $(R/\pi R)^4$.
+
+For the integral model $I_{\mathbb Z}$ with lower-left entry in $p\mathbb Z$ at a rational prime $p$, take letters of determinant $\pm p$ in a single chart. Left multiplication by $W_b$ has determinant $(\det W_b)^2$ on the rank-four lattice, as seen on the two columns over $\mathbb Q$. Thus the cokernel has order $p^{2b}$ and localization at $p$ preserves it. Over $\mathbb Z_{(p)}$ the diagonal pivot is a unit, so the same reduction gives $(\mathbb Z/p^b\mathbb Z)^2$ and exact global lattice descent.
+
+## Example and hostile control {#sec-example-control}
+
+Over $\mathbb Z_3$, take the affine alphabet @eq-affine-letters and
+
+$$
+B=\begin{pmatrix}3&4\\0&1\end{pmatrix}.
+$$ {#eq-ternary-B}
+
+The unit eigenline has slope $-2$. Its base-three digits are $1,2,2,\ldots$, so
+
+$$
+W_b=\begin{pmatrix}3^b&3^b-2\\0&1\end{pmatrix},\qquad
+B^b=W_b\begin{pmatrix}1&1\\0&1\end{pmatrix}.
+$$ {#eq-ternary-factorization}
+
+This is an exact all-depth identity. It is weak rather than strong: the nonzero cokernel class of $E_{12}$ is fixed by right multiplication by $B$.
+
+For contrast, in the standard two-dimensional representation of the dihedral group of order eight, every even-augmentation element has characteristic polynomial $T^2$ modulo two. The residual block may have rank one, but it is nilpotent and has no simple unit root. Thus Theorem 2.1 does not apply. This is a spectral obstruction, not a failed alphabet search.
+
+# Scalar fiber products {#sec-scalar}
+
+Let
+
+$$
+\overline I=\left\{\begin{pmatrix}\bar a&\bar b\\0&\bar d\end{pmatrix}\right\}.
+$$
+
+Its only unital $k$-algebra characters are
+
+$$
+\chi_a(\overline A)=\bar a,
+\qquad
+\chi_d(\overline A)=\bar d.
+$$ {#eq-two-characters}
+
+Indeed, the strictly upper-triangular ideal is nilpotent and maps to zero in $k$, so every character factors through $k\times k$ and is one of the two projections.
+
+For $\chi\in\{\chi_a,\chi_d\}$ define
+
+$$
+\Lambda_\chi=\{(s,A)\in R\times I:\bar s=\chi(\overline A)\}.
+$$ {#eq-one-scalar-order}
+
+## One-letter lifts and type C {#sec-one-letter-lifts}
+
+Let $Y,V$ satisfy @eq-normalized-adjugate and seek scalars $r,t$ with
+
+$$
+y=(r,Y),\quad v=(t,V)\in\Lambda_\chi,\qquad rt=\pi.
+$$ {#eq-scalar-lift}
+
+::: {.result #res-one-letter-lift}
+**Theorem 5.1 (one-letter scalar lift).** Put $A=\chi(\overline Y)$ and $C=\chi(\overline V)$. If $A\ne0$, every lift has $r$ a unit lifting $A$ and $t=\pi/r$. If $A=0$ and $C\ne0$, every lift has $t$ a unit lifting $C$ and $r=\pi/t$. If $A=C=0$, no lift exists.
+:::
+
+::: {.proof}
+Because $rt=\pi$, exactly one scalar is a unit. Its nonzero residue must be the unique nonzero value among $A,C$. If both vanish, both scalars would lie in $\pi R$, contradicting $v(rt)=1$.
+:::
+
+For each fixed character $\chi$ and each type A or B letter, exactly one of $\chi(\overline Y)$ and $\chi(\overline V)$ is nonzero. Thus both complete alphabets lift for either character. For type C, both characters vanish on both matrices. Hence type C has no two-sided scalar reverse-complement lift. The matrix $\left(\begin{smallmatrix}0&1\\\pi&0\end{smallmatrix}\right)$, whose square is $\pi I$, is the minimal witness.
+
+For the canonical representatives the scalar pairs can be chosen as follows.
+
+| Chart | Character | Letter scalar | Reverse scalar | Alignment |
+|---|---|---:|---:|---|
+| affine | $\chi_a$ | $\pi$ | $1$ | contracting |
+| affine | $\chi_d$ | $1$ | $\pi$ | unit |
+| infinity | $\chi_a$ | $1$ | $\pi$ | unit |
+| infinity | $\chi_d$ | $\pi$ | $1$ | contracting |
+
+## Exact scalar residue gate {#sec-residue-gate}
+
+For a lifted word write $F_b=(S_b,W_b)$ and $G_b=(T_b,Z_b)$. Then
+
+$$
+F_bG_b=G_bF_b=\pi^b1.
+$$ {#eq-lifted-complement}
+
+In unit alignment, $S_b$ is a unit. In contracting alignment, $v(S_b)=b$.
+
+::: {.result #res-unit-branch}
+**Theorem 5.2 (unit-aligned branch).** If $X=(r,B)\in\Lambda_\chi$ is unit-aligned, then $X^N\in F_b\Lambda_\chi$ whenever $Nv(\beta)\ge b$.
+:::
+
+::: {.proof}
+The matrix quotient $C=W_b^{-1}B^N$ lies in $I$. Reducing $B^N=W_bC$ through the character gives $\bar r^N=\overline S_b\chi(\overline C)$, exactly the remaining fiber congruence.
+:::
+
+::: {.result #res-contracting-branch}
+**Theorem 5.3 (contracting branch).** Put $e=v(\beta)$ and $f=v(r)$. In contracting alignment,
+
+$$
+X^N\in F_b\Lambda_\chi
+$$
+
+if and only if
+
+$$
+Nf\ge b,\qquad Ne\ge b,\qquad
+r^N\equiv\beta^N\pmod{\pi S_b}.
+$$ {#eq-contracting-gate}
+:::
+
+::: {.proof}
+Because $v(S_b)=b$, scalar integrality is equivalent to $Nf\ge b$. Lemma 4.4 makes matrix integrality equivalent to $Ne\ge b$, including the case $\beta=0$. In the contracting character, the unit-projector quotient has character zero and the nonunit projector has character one. Since $W_b^{-1}=\pi^{-b}Z_b$ and $T_b=\pi^b/S_b$, one gets $\chi(\overline C)=\overline{\beta^N/S_b}$. Once the two quotients are integral, their fiber congruence is therefore exactly @eq-contracting-gate. Each condition is necessary and together they suffice. Since $v(\pi S_b)=b+1$, the congruence and either valuation bound imply the other bound.
+:::
+
+If both valuations are strictly beyond $b$, the residue gate is automatic. If both equal $b$, equality of normalized leading residues is necessary and sufficient. If exactly one equals $b$, the gate fails. The uniform sufficient bound
+
+$$
+N\min(e,f)\ge b+1
+$$ {#eq-spare-digit}
+
+clears the residue equation, but it is not necessary.
+
+# Arbitrary scalar multiplicities {#sec-multiscalar}
+
+For $m_a,m_d\ge0$, define
+
+$$
+\Lambda_{m_a,m_d}=
+\left\{((s_{a,i})_i,(s_{d,j})_j,A):
+\bar s_{a,i}=\chi_a(\overline A),\
+\bar s_{d,j}=\chi_d(\overline A)\right\}.
+$$ {#eq-multiscalar-order}
+
+The one-letter classification is coordinatewise. Thus both fixed-chart alphabets lift for all finite multiplicities. Type C is excluded whenever $m_a+m_d>0$.
+
+Define $c_{\mathrm{aff}}=m_a$ and $c_\infty=m_d$.
+
+::: {.result #res-multiscalar-profile}
+**Theorem 6.1 (multi-scalar word profile).** Every length-$b$ lifted word in chart $X$ has
+
+$$
+\Lambda_{m_a,m_d}/F_b\Lambda_{m_a,m_d}
+\cong(R/\pi^bR)^{2+c_X}.
+$$ {#eq-multiscalar-profile}
+:::
+
+::: {.proof}
+Projection to the matrix coordinate gives
+
+$$
+0\longrightarrow(\pi R)^{m_a+m_d}
+\longrightarrow\Lambda_{m_a,m_d}
+\longrightarrow I\longrightarrow0.
+$$ {#eq-fiber-sequence}
+
+On the kernel, every unit-aligned scalar acts invertibly and each contracting scalar contributes $R/\pi^b$. The snake lemma and Theorem 4.5 give an extension of $(R/\pi^b)^2$ by $(R/\pi^b)^{c_X}$. The reverse complement kills the middle cokernel by $\pi^b$. The quotient is free over $R/\pi^b$, hence projective, so the extension splits.
+:::
+
+For divisibility, every unit coordinate is automatic and every contracting coordinate $\ell$ imposes
+
+$$
+Nf_\ell\ge b,\qquad Ne\ge b,\qquad
+r_\ell^N\equiv\beta^N\pmod{\pi S_{\ell,b}}.
+$$ {#eq-simultaneous-gates}
+
+Equivalently, impose the common matrix bound $Ne\ge b$ and all the congruences. Each congruence then implies its scalar bound, and coincident coordinates can give identical congruences. If the contracting set is nonempty, $N\min(e,\min_\ell f_\ell)\ge b+1$ clears all gates. If it is empty, no spare digit is charged: the exact condition remains $Ne\ge b$.
+
+# The quadratic global model {#sec-quadratic}
+
+Let
+
+$$
+\mathcal O=\mathbb Z[s],\quad s^2=2,
+\qquad \pi=3+s,
+\qquad \varepsilon=1+s.
+$$ {#eq-quadratic-setup}
+
+General facts about units and ideal norms may be found in [@Neukirch1999]. We prove every special assertion needed here directly.
+
+## Residues and all finite unit quotients {#sec-unit-surjectivity}
+
+Conjugation gives $N(\pi)=7$. Modulo $\pi$, $s\equiv4\pmod7$, so
+
+$$
+\mathcal O/(\pi)\cong\mathbb F_7,\qquad
+\varepsilon\longmapsto5.
+$$ {#eq-residue-field}
+
+The powers of $5$ modulo seven are $1,5,4,6,2,3,1$, so the fundamental unit reaches every nonzero residue.
+
+For each $b\ge1$, Hensel lifting gives the unique $\rho_b$ with
+
+$$
+\rho_b^2\equiv2\pmod{7^b},\qquad \rho_b\equiv4\pmod7.
+$$ {#eq-hensel-root}
+
+Evaluation $a+cs\mapsto a+c\rho_b$ induces
+
+$$
+\mathcal O/(\pi^b)\cong\mathbb Z/7^b\mathbb Z.
+$$ {#eq-quotient-ring}
+
+Indeed the kernel contains $(\pi^b)$, and both source quotient and target have cardinality $7^b$; equivalently multiplication by $\pi^b$ has Smith diagonal $(1,7^b)$.
+
+At depth two, $\rho_2=39$ and $\varepsilon\mapsto40\pmod{49}$. Its reduction has order six, while
+
+$$
+40^6\equiv36=1+5\cdot7\not\equiv1\pmod{49}.
+$$ {#eq-primitive-depth-two}
+
+Also
+
+$$
+\varepsilon^6-1=14(7+5s),\qquad N(7+5s)=-1,
+$$ {#eq-unit-valuation}
+
+so $v_\pi(\varepsilon^6-1)=1$. The standard odd-prime lifting argument now gives
+
+$$
+\operatorname{ord}_{\pi^b}(\varepsilon)=6\cdot7^{b-1},
+$$ {#eq-unit-order}
+
+the full order of $(\mathcal O/(\pi^b))^\times$.
+
+::: {.result #res-unit-surjectivity}
+**Theorem 7.1 (finite-depth unit surjectivity).** For every $b\ge1$, the map
+
+$$
+\mathcal O^\times\longrightarrow(\mathcal O/(\pi^b))^\times
+$$
+
+is surjective, and its image is generated by $\varepsilon$.
+:::
+
+This is density of global unit powers in the $\pi$-adic unit group. It is not equality of the countable global unit group with the completed local unit group.
+
+## A seven-letter global alphabet {#sec-seven-letter}
+
+The canonical affine letters @eq-affine-letters already work globally with representatives $q=0,\ldots,6$. More generally we may choose any global units $A_q,D_q$. Theorem 7.1 lets us prescribe their unit residues independently modulo any fixed $\pi^b$ by choosing suitable powers of $\varepsilon$. For one explicit choice put
+
+$$
+A_q=\varepsilon^q,\qquad D_q=\varepsilon^{5q},
+$$ {#eq-global-units}
+
+and
+
+$$
+Y_q=\begin{pmatrix}\pi A_q&D_qq\\0&D_q\end{pmatrix}.
+$$ {#eq-global-letter}
+
+The determinant is $\pi A_qD_q$. The normalized adjugate is
+
+$$
+V_q=\begin{pmatrix}A_q^{-1}&-A_q^{-1}q\\0&\pi D_q^{-1}\end{pmatrix},
+$$ {#eq-global-reverse}
+
+and direct multiplication gives $Y_qV_q=V_qY_q=\pi I$. On the affine chart of the completion,
+
+$$
+g_q(\theta)=q+\pi(A_q/D_q)\theta,
+$$ {#eq-global-action}
+
+so $g_q$ maps onto the residue ball $q+\pi\widehat{\mathcal O}_{(\pi)}$. The seven maps form a complete alphabet because their slopes have valuation one and the translations represent all seven residues. Taking $A_q=D_q=1$ recovers the canonical letters without using Theorem 7.1. All diagonal normalizations are global units, so no determinant support is introduced away from $(\pi)$.
+
+For each $\chi_a$ scalar copy take $(\pi A_q,A_q^{-1})$ and for each $\chi_d$ copy take $(D_q,\pi D_q^{-1})$. These pairs multiply to $\pi$ and satisfy the required residues. Thus every fixed multiplicity lifts globally.
+
+::: {.result #res-global-cokernel}
+**Theorem 7.2 (global word cokernel).** For any of these global affine alphabets, any length-$b$ lifted word $F_b$ and any $m_a,m_d\ge0$, we have
+
+$$
+\Lambda_{m_a,m_d}(\mathcal O)/F_b\Lambda_{m_a,m_d}(\mathcal O)
+\cong(\mathcal O/(\pi^b))^{2+m_a}
+\cong(\mathbb Z/7^b\mathbb Z)^{2+m_a}.
+$$ {#eq-global-cokernel}
+:::
+
+::: {.proof}
+The lower-right entry of the matrix word is a global unit and its determinant is $\pi^b$ times a global unit. Iwahori-unit operations reduce it to $\operatorname{diag}(\pi^bu,1)$. The matrix cokernel is therefore $(\mathcal O/(\pi^b))^2$. The multi-scalar exact sequence adds one copy for each contracting affine $\chi_a$ coordinate. The identification @eq-quotient-ring gives the underlying abelian group.
+:::
+
+The contracting gate remains independent of unit globalization. For the explicit choice @eq-global-units, $B=Y_0=\operatorname{diag}(\pi,1)$ and scalar $r=\pi\varepsilon$ have the correct valuation at $b=N=1$, but the normalized scalar residue is $\varepsilon\equiv5$, while the matrix quotient has $\chi_a$-residue one. At $N=2,b=1$, the spare valuation digit clears the mismatch.
+
+# Counterexamples and exact boundaries {#sec-boundaries}
+
+The hypotheses cannot be suppressed.
+
+1. **Incomplete digits.** In $M_2(\mathbb Z_p)$ the single pair $Y=\operatorname{diag}(1,p)$, $V=\operatorname{diag}(p,1)$ satisfies $YV=pI$ but misses most lines. For $W_b=Y^b$ one has $\mathbb Z_p(1,\theta)\subset W_b\mathbb Z_p^2$ exactly when $v_p(\theta)\ge b$. A stable unit line with $\theta\ne0$ therefore fails extraction at every $b>v_p(\theta)$, since its primitive generator is preserved up to a unit by every power. For instance, the idempotent $\left(\begin{smallmatrix}1&0\\p&0\end{smallmatrix}\right)$ admits extraction at depth one only.
+2. **Local is not global.** In $M_2(\mathbb Z)$, $w=\operatorname{diag}(6,1)$ locally divides $a=\operatorname{diag}(3,1)$ at three, but not integrally; the word cokernel has a two-primary part.
+3. **Weak is not strong.** In @eq-ternary-factorization, the identity class is hit while a nonzero $E_{12}$ class survives every right power.
+4. **Order matters.** Reversing noncommutative factors is not justified by individual cokernel properties. The reverse-complement order in @eq-words is similarly nonnegotiable.
+5. **Type C stays excluded under scalar gluing.** Both character residues vanish, forcing both scalar factors into $\pi R$ even though their product must have valuation one.
+
+::: {.boundary}
+**Nonclaims.** We do not classify all rank-two orders, all determinant-$\pi$ elements, higher conductor, higher matrix rank, ramified scalar orders, or other number fields and primes. We do not prove strong annihilation, right divisibility, arbitrary factor reordering, positivity, a based-ring model, a fusion-category lift, or any physical realization. A finite regression range is not an all-parameter proof.
+:::
+
+# Dependency diagram and exported interface {#sec-interface}
+
+~~~text
+simple residual unit root
+  -> integral spectral projectors
+  -> Hensel-stable primitive unit line
+
+primitive digit cover + reversed complements
+  -> nested word lattice containing the line
+  -> all-depth weak matrix extraction
+
+Iwahori chart orientation
+  -> automatic frame propagation
+  -> two exact word-cokernel factors
+
+residual scalar characters
+  -> unit/contracting alignment
+  -> one extra cokernel factor and residue gate per contracting coordinate
+
+global affine letters + pure-primary word cokernel
+  -> integral quadratic example
+
+finite-depth unit surjectivity
+  -> prescribed unit normalizations at any fixed depth
+~~~
+
+The stable interface exported to later work is:
+
+1. a complete DVR and a simple residual unit/nonunit spectrum;
+2. one chosen invariant chart and a complete residue alphabet;
+3. two-sided integral letter complements, reversed in words;
+4. a conductor frame proving membership in the full order;
+5. explicit scalar-character alignments and contracting residue equations;
+6. a purely primary global word cokernel or another exact descent criterion;
+7. the Smith profile $2+m_a$ or $2+m_d$ appropriate to the chart.
+
+Any positivity or categorical application must supply its own positive letters, global host, and interchange theorem.
+
+# Reproducibility {#sec-reproducibility}
+
+The computational package includes the programs, tests and five expected JSON certificates. The proofs establish the all-depth assertions.
+
+The single reproduction entry point runs the focused unit tests, regenerates five regression snapshots in an ignored temporary directory, compares each complete JSON object with the committed expectation, and reports sizes and SHA-256 digests. The bounded envelopes are:
+
+| Audit | Fixed ceiling |
+|---|---|
+| Binary full-matrix line | depths $1$ through $16$ |
+| Ternary Iwahori alphabets | words through depth $5$; application through $12$ |
+| One-scalar fiber products | words through depth $4$; applications through $10$ |
+| Multi-scalar profiles | $0\le m_a,m_d\le2$, both charts, depths $1$ through $3$ |
+| Quadratic global alphabet | 399 words through depth $3$; unit orders through depth $5$ |
+
+These are regression ceilings only. The all-depth conclusions follow from the displayed proofs.
+
+Run the Iwahori calculations with the command in the [reproducibility guide](reproducibility/README.md). The [manifest](reproducibility/MANIFEST.md) lists the included files.
+
+# Conclusion {#sec-conclusion}
+
+A cover by primitive digit maps provides nested words for every line in the domain. Disjoint images give uniqueness, and the depth increase identifies the word cells with successive balls. Reversed complements and integral projectors then give the power factorization. In the rank-two conductor-$\pi$ Iwahori order, each of the two oriented charts has a complete alphabet class with automatic frame propagation. Every word in a single chart has two pure-primary cokernel factors.
+
+Scalar gluing makes the remaining obstruction visible. Unit-aligned coordinates cost nothing. Every contracting coordinate adds one cyclic cokernel factor and one normalized leading-residue equation, while a single spare valuation digit clears all of them simultaneously. Over $\mathbb Z[\sqrt2]$ the canonical seven-letter affine alphabet already works globally at $\pi=3+\sqrt2$. The fundamental unit allows us to prescribe the two unit normalizations of each letter modulo any fixed power of $\pi$.
+
+None of these statements supplies positivity or a physical model. What the paper supplies is the exact local and arithmetic engine, with its hypotheses, failure modes, and reproducible finite controls exposed.
+
+This work is dedicated to the public domain under **CC0 1.0 Universal**.

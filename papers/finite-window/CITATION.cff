@@ -1,0 +1,24 @@
+cff-version: 1.2.0
+message: Please cite the article in preferred-citation.
+title: A finite-window integer index for a nonintegral fusion chain Reproducibility Package
+type: software
+authors:
+  - family-names: Doe
+    given-names: John
+version: 1.0.0
+date-released: 2026-12-27
+license: CC0-1.0
+abstract: An integer invariant computed from a finite inclusion matrix on a nonintegral fusion chain.
+keywords:
+  - quantum cellular automata
+  - integer index
+  - fusion categories
+  - module categories
+preferred-citation:
+  type: article
+  authors:
+    - family-names: Doe
+      given-names: John
+  title: A finite-window integer index for a nonintegral fusion chain
+  date-published: 2026-12-27
+  abstract: An integer invariant computed from a finite inclusion matrix on a nonintegral fusion chain.
