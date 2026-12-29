@@ -1,0 +1,25 @@
+cff-version: 1.2.0
+message: Please cite the article in preferred-citation.
+title: Local reduced states determine chiral topological phases Reproducibility Package
+type: software
+authors:
+  - family-names: Doe
+    given-names: John
+version: 1.0.0
+date-released: 2026-12-29
+license: CC0-1.0
+abstract: A clustering pure state that agrees with a gauged invertible fermion state on regions of one size, up to a constant error, is in the same phase. This covers chiral phases with non-Abelian anyons.
+keywords:
+  - topological order
+  - chiral phases
+  - Kitaev honeycomb model
+  - invertible states
+  - bosonization
+preferred-citation:
+  type: article
+  authors:
+    - family-names: Doe
+      given-names: John
+  title: Local reduced states determine chiral topological phases
+  date-published: 2026-12-29
+  abstract: A clustering pure state that agrees with a gauged invertible fermion state on regions of one size, up to a constant error, is in the same phase. This covers chiral phases with non-Abelian anyons.

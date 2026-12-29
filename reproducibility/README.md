@@ -14,7 +14,7 @@ python3 -m venv .venv
 bash scripts/reproduce.sh
 ~~~
 
-Run a single computation group by appending `quaternion`, `chains`, `circuits`, `transport` or `iwahori`. Pass `--list` to display the programs and their arguments. The runner uses the same interpreter for each program and stops at the first failing process. The programs use Python integers, fractions and symbolic arithmetic. The programs for finite resolution, the chiral translation, local probes, local determination and entropy conditions also use floating-point arithmetic and random samples with fixed seeds. The regrouping sample uses a fixed seed and exact phase exponents.
+Run a single computation group by appending `quaternion`, `chains`, `circuits`, `transport` or `iwahori`. Pass `--list` to display the programs and their arguments. The runner uses the same interpreter for each program and stops at the first failing process. The programs use Python integers, fractions and symbolic arithmetic. The programs for finite resolution, the chiral translation, local probes, local determination, entropy conditions and chiral phases also use floating-point arithmetic and random samples with fixed seeds. The regrouping sample uses a fixed seed and exact phase exponents.
 
 ## Examples
 

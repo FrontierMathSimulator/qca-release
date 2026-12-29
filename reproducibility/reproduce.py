@@ -21,6 +21,7 @@ GROUPS = {
         ("check_stable.py",), ("check_resolution.py",),
         ("check_chiral.py",), ("check_hidden_flow.py",),
         ("check_local_determination.py",), ("check_entropy_gap.py",),
+        ("check_chiral_phases.py",),
     ],
     "transport": [
         ("check_free.py", "10"), ("check_window.py",),

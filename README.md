@@ -31,6 +31,7 @@ Each paper has one canonical Quarto manuscript. The Pages workflow generates ful
 | Local probes do not separate quantum cellular automata of unknown range from circuits | [Manuscript](papers/hidden-flow/paper/manuscript.qmd) | [CFF](papers/hidden-flow/CITATION.cff) |
 | Quantum phases are determined at the correlation scale | [Manuscript](papers/local-determination/paper/manuscript.qmd) | [CFF](papers/local-determination/CITATION.cff) |
 | Local entropy conditions imply a gapped parent Hamiltonian | [Manuscript](papers/entropy-gap/paper/manuscript.qmd) | [CFF](papers/entropy-gap/CITATION.cff) |
+| Local reduced states determine chiral topological phases | [Manuscript](papers/chiral-phases/paper/manuscript.qmd) | [CFF](papers/chiral-phases/CITATION.cff) |
 <!-- papers:end -->
 
 ## Build the collection
