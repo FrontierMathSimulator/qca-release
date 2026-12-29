@@ -21,6 +21,16 @@ Each paper has one canonical Quarto manuscript. The Pages workflow generates ful
 | A finite-window integer index for a nonintegral fusion chain | [Manuscript](papers/finite-window/paper/manuscript.qmd) | [CFF](papers/finite-window/CITATION.cff) |
 | Finite tests for cut classes and the unit group of a six-grade chain | [Manuscript](papers/membership/paper/manuscript.qmd) | [CFF](papers/membership/CITATION.cff) |
 | Attracting-Line Extraction and Complete Digit Systems in Rank-Two Iwahori Orders | [Manuscript](papers/rank-two-iwahori-extraction/paper/manuscript.qmd) | [CFF](papers/rank-two-iwahori-extraction/CITATION.cff) |
+| A completeness criterion for the index and braided action on primitive fusion chains | [Manuscript](papers/joint-kernel/paper/manuscript.qmd) | [CFF](papers/joint-kernel/CITATION.cff) |
+| The arithmetic of hidden transport on fusion chains | [Manuscript](papers/hidden-arithmetic/paper/manuscript.qmd) | [CFF](papers/hidden-arithmetic/CITATION.cff) |
+| A growth classification for quantum cellular automata on primitive fusion chains | [Manuscript](papers/spread-growth/paper/manuscript.qmd) | [CFF](papers/spread-growth/CITATION.cff) |
+| A dimension–range tradeoff for quantum cellular automata on fusion chains | [Manuscript](papers/resource-law/paper/manuscript.qmd) | [CFF](papers/resource-law/CITATION.cff) |
+| A stable classification of quantum cellular automata on fusion chains | [Manuscript](papers/stable-classification/paper/manuscript.qmd) | [CFF](papers/stable-classification/CITATION.cff) |
+| Completeness of the index and braided action at finite resolution | [Manuscript](papers/finite-resolution/paper/manuscript.qmd) | [CFF](papers/finite-resolution/CITATION.cff) |
+| The range cost of a chiral fermion translation | [Manuscript](papers/chiral-range/paper/manuscript.qmd) | [CFF](papers/chiral-range/CITATION.cff) |
+| Local probes do not separate quantum cellular automata of unknown range from circuits | [Manuscript](papers/hidden-flow/paper/manuscript.qmd) | [CFF](papers/hidden-flow/CITATION.cff) |
+| Quantum phases are determined at the correlation scale | [Manuscript](papers/local-determination/paper/manuscript.qmd) | [CFF](papers/local-determination/CITATION.cff) |
+| Local entropy conditions imply a gapped parent Hamiltonian | [Manuscript](papers/entropy-gap/paper/manuscript.qmd) | [CFF](papers/entropy-gap/CITATION.cff) |
 <!-- papers:end -->
 
 ## Build the collection

@@ -1,0 +1,535 @@
+---
+title: "Local entropy conditions imply a gapped parent Hamiltonian"
+author: "John Doe"
+date: 2026-12-29
+date-format: long
+license: CC0 1.0 Universal
+version: "1.0.0"
+collection-order: 22
+series-section: circuits
+description: "Fast decay of correlations and of one family of conditional mutual informations makes a pure lattice state the ground state of a local Hamiltonian with a gap. The deformed toric code on the plane satisfies both conditions up to its critical point."
+abstract: |
+  We give conditions on a pure state of a quantum lattice system in any dimension that guarantee a parent Hamiltonian with a spectral gap. The first condition is that cubes decouple from their distant surroundings faster than every power of the distance. The second is that a combination of entropies of bounded regions, which is equal to a conditional mutual information, is small at a sequence of scales. From such a state we construct a frustration-free Hamiltonian with superpolynomially decaying interactions. In the infinite system the state is its unique ground state in the corresponding representation, separated by a gap. No commuting structure is assumed, and topological order is allowed. The proof converts strong subadditivity into an operator inequality for projections that test on a cube whether the system is in the given state. The loss in this inequality grows so slowly with the size of the region that one step of coarse graining gives the gap. We apply the result to the toric code with a string tension on the infinite plane. We prove both conditions on the whole range above the critical tension with a screening argument for the Ising model. So the state has a gapped parent Hamiltonian on this range, uniformly away from the critical point. It is mapped to a product state by a local evolution. This proves the infinite-volume form of a conjecture of Manoj, Weinstein and Alicea, with superpolynomial tails and a different Hamiltonian.
+keywords:
+  - "spectral gap"
+  - "parent Hamiltonian"
+  - "conditional mutual information"
+  - "deformed toric code"
+bibliography: [references.bib, collection.bib]
+csl: american-mathematical-society.csl
+link-citations: true
+reference-section-title: References
+format:
+  html:
+    toc: true
+    toc-depth: 3
+    number-sections: true
+    anchor-sections: true
+    html-math-method: mathml
+    theme: cosmo
+    css: paper.css
+    include-in-header: html-head.html
+    format-links: false
+  typst:
+    toc: true
+    number-sections: true
+    section-numbering: "1.1"
+    papersize: us-letter
+    margin:
+      x: 1in
+      y: 0.75in
+    fontsize: 10pt
+    mainfont: Gelasio
+    font-paths: fonts
+    keep-typ: true
+    pdf-standard: "1.7"
+---
+
+# The question
+
+**Editions and artifacts** · [PDF](paper.pdf) · [Markdown](paper.md) · [Reproducibility package](../reproducibility/circuits/index.html) · [Citation](CITATION.cff) · [Source package](../sources.zip) · [All papers](../index.html)
+
+A gap above the ground state forces correlations to decay [@HastingsKoma; @NachtergaeleSims]. We ask for a converse. Which properties of a pure state on finite regions guarantee that it is the ground state of a local Hamiltonian with a gap? Decay of correlations alone does not suffice in general. On a torus there are states with exponentially decaying correlations whose local parent Hamiltonians are gapless or have an unbounded degeneracy, under assumptions stated in [@SahayEtAl]. For states that satisfy the axioms of the entanglement bootstrap exactly in two dimensions, a parent Hamiltonian made of commuting projections exists [@KimLinRanardShi]. Its gap follows from the commutation. This route uses support projections of reduced states. They are not continuous in the state, and we do not see a direct approximate form of the argument.
+
+We show that two approximate conditions suffice, in every dimension. Cubes decouple from their distant surroundings, and a combination of entropies of bounded regions, which is equal to a conditional mutual information, is small. The Hamiltonian is constructed from the state. The proof turns an inequality between entropies into an inequality between operators.
+
+As an application we treat the deformed toric code on the infinite plane. We prove that it has a gapped parent Hamiltonian and lies in the trivial phase on the whole range above its critical point.
+
+## Setting
+
+There is a Hilbert space of dimension at most $q$ on every site of $\mathbb Z^d$. $A_X$ is the algebra of the sites in $X$. Distances are taken in the maximum metric. A tail function is a function $g(r)\ge0$ that decreases faster than every power of $r$. All tail functions may be taken to be nonincreasing. Entropies use natural logarithms. $C$ denotes constants that depend only on $d$ and $q$ and may change from line to line. For a pure state $\omega$ let $\Omega$ be its vector in the GNS representation. We write operators for their images in this representation.
+
+**Decoupling.** The state $\omega$ satisfies (C) with tail $g$ if
+
+$$
+ \lVert\omega_{A\cup E}-\omega_A\otimes\omega_E\rVert_1\le g(u)\,(a+u)^d
+$$
+
+for all $a,u\ge1$, every cube $A$ of side $a$ and every finite set $E$ at distance at least $u$ from $A$. By density the bound extends to infinite $E$.
+
+**Conditional decoupling.** Tile $\mathbb Z^d$ by cubes of side $w$, called cells. Let $Q$ be a finite box of cells and $D$ a cell in $Q$. Let $N$ be the cube of side $3w$ that consists of $D$ and the cells around it. Order the cells lexicographically. Let $C_D$ be the union of the cells of $Q\cap N$ that precede $D$, and let $E_D=N\setminus(D\cup C_D)$. Cells of $N$ outside $Q$ belong to $E_D$. For a state $\sigma$ put
+
+$$
+ F_D(\sigma)=S(DC_D)-S(C_D)+S(DE_D)-S(E_D)=S_\sigma(D|C_D)+S_\sigma(D|E_D) .
+$$
+
+The state $\omega$ satisfies (M) with tail $g$ at the scale $w$ if $F_D(\omega)\le g(w)$ for all $Q$ and $D$. Let $Z$ be the complement of $N$. Since $\omega$ is pure, $S(DE_D)=S(C_DZ)$ and $S(E_D)=S(DC_DZ)$, so $F_D(\omega)$ is the conditional mutual information $I(D:Z|C_D)$. Only finitely many shapes of $C_D$ occur.
+
+**Scales.** Put $\kappa=d+3$. The choice is explained after Lemma 3. A set $W$ of scales is admissible if it contains, for arbitrarily large $w$, a sequence $L_0=w,L_1,L_2,\dots$ with $L_m^\kappa\le L_{m+1}\le L_m^{\kappa+1}$. The set of all multiples of a fixed number is admissible.
+
+## Results
+
+::: {.result}
+**Theorem 1.** Let $\omega$ be a pure state that satisfies (C) with tail $g$, and (M) with tail $g$ at every scale of an admissible set $W$. There are operators $h_x$, $x\in\mathbb Z^d$, with $0\le h_x\le1$ and $h_x\Omega=0$, and a tail function $\tau$ such that $h_x$ is within norm distance $\tau(r)$ of the algebra of the ball of radius $r$ around $x$, for every $r$. The Hamiltonian $H=\sum_xh_x$ satisfies
+
+$$
+ H\ge\gamma\,(1-|\Omega\rangle\langle\Omega|),\qquad\gamma>0,
+$$
+
+in the GNS representation of $\omega$. The function $\tau$ and the number $\gamma$ depend only on $d$, $q$, $g$ and $W$.
+:::
+
+So $\omega$ is the unique ground state in its representation of a frustration-free Hamiltonian with superpolynomially decaying interactions and a gap.
+
+The deformed toric code is defined as follows. Put a qubit on every edge of $\mathbb Z^2$ and an Ising spin $s_v=\pm1$ on every vertex. For a finite box $\Lambda$ let $s_v=+1$ outside $\Lambda$, and let $ds$ be the configuration of the qubits with value $1$ on the edges between unequal spins. The state is
+
+$$
+ \psi_\beta^\Lambda=\mathcal N^{-1/2}\sum_se^{-\beta|ds|}\,|ds\rangle ,
+$$
+
+where $|ds|$ is the number of edges with value $1$. The configurations $ds$ are the closed loops of the dual lattice, with a tension $\beta$. At $\beta=0$ this is the ground state of the toric code [@Kitaev]. The probability of $ds$ is the weight of $s$ in the Ising model at inverse temperature $\beta$ with $+$ boundary condition. Let $\beta_c=\frac12\ln(1+\sqrt2)$ be its critical point. The state $\omega_\beta$ is the limit of $\psi_\beta^\Lambda$ as $\Lambda$ grows. This is the wave function of [@CastelnovoChamon].
+
+::: {.result}
+**Theorem 2.** Let $\beta_1>\beta_c$. For all $\beta\ge\beta_1$ the state $\omega_\beta$ is pure and satisfies (C) and (M) at every scale with a tail that depends only on $\beta_1$. It is the unique ground state in its representation of a Hamiltonian as in Theorem 1, with a gap that is bounded below uniformly in $\beta\ge\beta_1$.
+:::
+
+An automorphism is called local if it is generated by a time-dependent interaction with a tail function, as in [@DoeLocalDetermination].
+
+::: {.result}
+**Theorem 3.** For every $\beta>\beta_c$ there is a local automorphism $c$ with $\omega_\beta=\phi_0\circ c$, where $\phi_0$ is the product state $|0\cdots0\rangle$. So the states $\omega_\beta$ with $\beta>\beta_c$ are in one phase, the trivial one.
+:::
+
+In particular the projections $c^{-1}(n_e)$ with $n_e=|1\rangle\langle1|$ on the edge $e$ commute and annihilate $\omega_\beta$. Their sum is a second parent Hamiltonian with superpolynomial tails, and its gap is $1$.
+
+## Scope
+
+The Hamiltonian in Theorem 1 is constructed from $\omega$. Other Hamiltonians with the ground state $\omega$ can be gapless. The interactions have tails, and the gap is that of the infinite system. No bound for finite systems with boundary or for tori is claimed.
+
+Condition (M) is sufficient and not necessary. Some states prepared by shallow circuits have spurious contributions to the entropy, which are constant terms without topological order [@ZouHaah; @WilliamsonDuaCheng]. An example is a one-dimensional cluster state along a line that is bent at the boundaries of the cells. For $w=2,4,6,8,12$ we find such lines with $F_D=\ln2$. The conclusion of Theorem 1 is preserved by local automorphisms, so it holds for states prepared by circuits. The two- and three-dimensional toric codes and the X-cube model have $F_D=0$ for all shapes at $w=2$ and $w=3$. In the code of Haah [@Haah] we find $F_D=0$ for all shapes at $w=3,6$ and $F_D=\ln2$ for some shapes at $w=2,4,5$. This suggests (M) at the multiples of $3$, which we do not prove. It is the reason to require (M) along a sequence of scales only. We do not prove (M) for a chiral state.
+
+The result on the deformed toric code concerns the plane. On a torus, parent Hamiltonians of the state that is invariant under all closed loops of $Z$ operators, including those that wind around the torus, are gapless or have an unbounded degeneracy, under assumptions stated in [@SahayEtAl]. There is no conflict. Around a cylinder of finite circumference the loops that wind create correlations that do not decay, so (C) fails beyond the circumference.
+
+## Relation to earlier work
+
+*Entropy.* Kim showed that states with small conditional mutual information are approximately determined by their local reduced states [@KimCompleteness]. The order of the cells, the use of weak monotonicity for the cells that are not yet reached, and the mixture of two states in Lemma 3 are taken from this work. In the bound there the error enters through the distance of the reduced states. That distance is of the order of the square root of the energy, which is not sufficient for a gap. The new element is Lemma 2, which is linear in the energy up to a logarithm.
+
+*Entanglement bootstrap.* The first axiom states that a disc has no mutual information with its distant surroundings, the second that a conditional mutual information of the type in (M) vanishes. For exact axioms in two dimensions see [@KimLinRanardShi; @KimRanard]. Condition (C) is an approximate form of the first axiom, required at all scales and distances. Condition (M) is an approximate form of the second axiom on one family of regions. Approximate Markov properties are studied for the modular commutator in [@Yang]. Exact extendibility conditions, which are invariant under circuits of constant depth, are studied in [@KimKitaevRanard]. In [@LiLinAlavirad] Hamiltonians built from entropy combinations are proposed and conjectured to be local. Superpolynomial decay of mutual information and of conditional mutual information for partitions of the whole system is shared by all states of a gapped phase if one of them has it, and it holds for a large class of phases [@YiLiLiuLiZou]. The regions in (M) do not fill the system, so (M) does not follow from this result.
+
+*Gaps from properties of states.* In one dimension pure finitely correlated states have gapped parent Hamiltonians [@FannesNachtergaeleWerner]. In every dimension an invertible state is the ground state of a gapped Hamiltonian with almost local interactions [@ArtymowiczKapustinSopenko]. Theorem 1 does not assume invertibility, and it applies to states with anyons. For projected entangled pair states, factorization of the boundary states implies a gap [@KastoryanoLuciaPerezGarcia], which is used for the hexagonal AKLT model in [@KastoryanoAKLT]. For mixed states of full rank, a spatial mixing condition implies a gap of a canonical Hamiltonian of a purification [@LuciaPerezGarciaPerezHernandez]. For commuting Gibbs states, strong decay of correlations along a path implies quasi-local evolutions, and also a gap if there is a product state on the path [@YinKhemani]. That condition is uniform in the outside configuration. Conditions (C) and (M) are averages over the state.
+
+*Finite-size criteria.* A local gap that closes slowly with the size of the region implies a gap of the infinite system [@GossetMozgunov; @KastoryanoLucia; @Anshu]. Sections 4 and 5 contain a criterion of this kind for interactions with tails. It compares the energy in a region with the state in the interior, so gapless modes at the boundary of the region do no harm.
+
+*Deformed toric code.* Manoj, Weinstein and Alicea constructed a gapped parent Hamiltonian for large $\beta$ on finite tori, with exponential tails. They gave an informal argument that the axioms of the entanglement bootstrap hold approximately at large $\beta$, and they conjectured that the whole range $\beta>\beta_c$ is a trivial phase with a gapped parent Hamiltonian [@ManojWeinsteinAlicea]. Theorems 2 and 3 prove this in infinite volume, with superpolynomial tails and another Hamiltonian. Their Hamiltonian, exponential tails and finite tori are not treated here. A gapless window above $\beta_c$ was suggested in [@Corso], with reference to the results of [@SahayEtAl] on the torus. That the entropy of a region is the Shannon entropy of Ising spins on its boundary is known [@CastelnovoChamon; @ManojWeinsteinAlicea].
+
+# Vacuum projections
+
+For a cube $X$ of side $s$ let $X^+$ be the concentric cube that is larger by $\lceil s/10\rceil$ on every side. We add to every site an ancilla of dimension $q^{10}$ in a fixed pure state $|0\rangle$, and denote the extended state again by $\omega$. Conditions (C) and (M) are not changed.
+
+::: {.result}
+**Lemma 1.** Let $\varepsilon(s)=g(s/10)(2s)^d$. For every cube $X$ of side $s$ there is a projection $\Pi_X\in A_{X^+}$ with
+
+$$
+ \Pi_X\,O\,\Pi_X=\omega(O)\,\Pi_X\quad(O\in A_X),\qquad\lVert(1-\Pi_X)\Omega\rVert\le\varepsilon(s)^{1/2}.
+$$
+
+:::
+
+**Proof.** Let $c=X^+\setminus X$ and let $E$ be the complement of $X^+$. Since $\omega$ is pure, the Hilbert space is $\mathcal H_X\otimes\mathcal H_c\otimes\mathcal H_E$. Let $q_X$ and $q_c$ be the dimensions of the spaces of $X$ and $c$ without the ancillas. The rank of $\omega_X$ is at most $q_X$ and the rank of $\omega_E$ is at most $q_Xq_c$, because the ancillas are in a pure product state. Choose purifications $|a\rangle\in\mathcal H_X\otimes c_1$ of $\omega_X$ and $|b\rangle\in c_2\otimes\mathcal H_E$ of $\omega_E$ with auxiliary spaces of these dimensions. We have $|c|\ge|X|/5$, so the ancillas in $c$ have a total dimension of at least $q^{2|X|}\ge q_X^2$, and $c_1\otimes c_2$ embeds in $\mathcal H_c$. The vectors $\Omega$ and $a\otimes b$ purify $\omega_{XE}$ and $\omega_X\otimes\omega_E$. By (C) the distance of these states is at most $\varepsilon(s)$. By Uhlmann's theorem [@Uhlmann] the embedding can be chosen such that $\lVert\Omega-a\otimes b\rVert\le\varepsilon(s)^{1/2}$. Put $\Pi_X=|a\rangle\langle a|\otimes1_{c_2}\otimes1_E$, extended by zero. The first property holds because $a$ purifies $\omega_X$. The second holds because $\Pi_X$ fixes $a\otimes b$. $\square$
+
+Only the two properties in Lemma 1 are used below. The first gives $\lVert O\Pi_X\rVert^2=\lVert\Pi_XO^*O\Pi_X\rVert=\omega(O^*O)$ for $O\in A_X$. Hence every operator $O$ satisfies
+
+$$
+ \lVert O\,\Pi_X\rVert\le\lVert O\Omega\rVert+2\operatorname{dist}(O,A_X).
+$$ {#eq-null}
+
+**Exact annihilators.** Let $X=X_0\subset X_1\subset\cdots$ be concentric cubes of sides $s_k$, where $s_{k+1}$ is $2s_k$ or $2s_k+1$ and $X_k^+\subset X_{k+1}$. Such cubes exist for $s\ge10$, which we assume. Put $P_k=\Pi_{X_k}$ and
+
+$$
+ g_X=\lim_{n\to\infty}(1-P_0)(1-P_1)\cdots(1-P_n),\qquad h_X=g_X^*g_X .
+$$
+
+Consecutive products differ by an operator of norm at most $\lVert(1-P_{n-1})P_n\rVert\le\varepsilon(s_{n-1})^{1/2}$, by @eq-null and Lemma 1. So the limit exists in norm. We have $\lVert g_X\rVert\le1$. Since $\lVert(1-P_n)\Omega\rVert\to0$, we have $g_X\Omega=0$ exactly. There is a tail function $\tau$, depending on $g$, $d$ and $q$ only, with
+
+$$
+ \lVert g_X-(1-\Pi_X)\rVert\le\tau(s),\qquad\lVert h_X-(1-\Pi_X)\rVert\le2\tau(s),
+$$ {#eq-ann}
+
+and such that for every $r\ge2s$ the operator $g_X$ is within $\tau(r)$ of an operator of norm at most one in the algebra of the concentric cube of side $r$. The function $\tau$ is the same for all cubes. Below $\tau$ may be replaced finitely many times by a larger tail function with the same dependence, so all later tails depend on $g$, $d$ and $q$ only.
+
+# From entropy to a local gap
+
+Let $h(x)=-x\ln x-(1-x)\ln(1-x)$, and let $\bar h(x)=h(\min(x,\frac12))$. The function $\bar h$ is concave and nondecreasing, and $\bar h(x+y)\le\bar h(x)+\bar h(y)$. Also $\bar h(x)\le x\ln(1/x)+x$ for $0<x\le1$.
+
+Let $D$ be a cell of side $w$, and let $X_D$ be the concentric cube of side $5w$. The function $F_D(\sigma)$ depends on $\sigma$ on the cube $N\subset X_D$ only. It is concave, because conditional entropies are concave. It is nonnegative by weak monotonicity, that is $S(D|C)+S(D|E)\ge0$ for disjoint $C$, $D$, $E$. Both facts are forms of strong subadditivity [@LiebRuskai].
+
+::: {.result}
+**Lemma 2.** Suppose that (M) holds at the scale $w$. Every state $\sigma$ with $\eta=\sigma(1-\Pi_{X_D})$ satisfies
+
+$$
+ F_D(\sigma)\le C\bigl(\eta\,w^d+\bar h(\eta)\bigr)+2g(w).
+$$
+
+:::
+
+**Proof.** Write $\Pi=\Pi_{X_D}$ and $U=2\Pi-1$. Let $\sigma'(O)=\sigma(UOU)$ and $\bar\sigma=\frac12(\sigma+\sigma')$. Then $\bar\sigma(O)=\sigma(\Pi O\Pi)+\sigma((1-\Pi)O(1-\Pi))$. For $O\in A_{X_D}$ the first term is $(1-\eta)\,\omega(O)$ by Lemma 1. Hence $\lVert\bar\sigma-\omega\rVert_1\le2\eta$ on $X_D$. Since $F_D$ is nonnegative and concave,
+
+$$
+ F_D(\sigma)\le F_D(\sigma)+F_D(\sigma')\le2F_D(\bar\sigma).
+$$
+
+The continuity bound for conditional entropies [@Winter] gives $F_D(\bar\sigma)\le F_D(\omega)+C(\eta w^d+\bar h(\eta))$. $\square$
+
+The reduced states of $\sigma$ and $\omega$ can differ by an amount of order $\eta^{1/2}$. The reflection $U$ removes the terms of this order, and positivity of $F_D$ transfers the bound from the average to $\sigma$.
+
+::: {.result}
+**Lemma 3 (local gap).** For every $M\ge1$ there are $B_M$, depending on $d$, $q$ and $M$, and $w_M$, depending also on $g$, with the following property. Let $w\ge w_M$ be a scale at which (M) holds and let $w^\kappa\le L\le w^{\kappa+1}$. Let $G$ be a cube of side $5L$, and let $Q$ be the smallest box of cells of side $w$ that contains $G^+$. Then
+
+$$
+ h_G\le B_M\,w^d\sum_{D\subset Q}h_{X_D}+L^{-M}.
+$$
+
+:::
+
+**Proof.** Let $v$ be a vector state, $p=v(1-\Pi_G)$, $e=\sum_{D\subset Q}v(1-\Pi_{X_D})$, and let $n$ be the number of cells in $Q$. Then $n\le CL^d$. Let $K$ be a classical bit with two equally likely values, and let $\rho$ be the state in which the lattice is in the state $\omega$ or $v$ according to the value of $K$.
+
+*Lower bound.* The measurement of $\Pi_G$ does not increase the information. With $p_0=\omega(1-\Pi_G)\le\varepsilon(5L)$ this gives
+
+$$
+ I_\rho(K:Q)\ge h\bigl(\tfrac{p+p_0}2\bigr)-\tfrac12h(p)-\tfrac12h(p_0)\ge\tfrac{\ln2}2\,p-2\bar h(p_0).
+$$
+
+Here we used that $h(p/2)-\frac12h(p)-\frac{\ln2}2p$ vanishes at $p=0$ and has the derivative $\frac12\ln\frac{1-p/2}{1-p}\ge0$.
+
+*Upper bound.* Let $D_1,\dots,D_n$ be the cells of $Q$ in lexicographic order and $P_j=D_1\cup\dots\cup D_{j-1}$. Write $C_j$ and $E_j$ for the sets that belong to $D_j$. Then $C_j\subset P_j$, and $E_j$ is disjoint from $P_j\cup D_j$. By the chain rule and weak monotonicity,
+
+$$
+\begin{aligned}
+ I(K:Q)&=\sum_jI(K:D_j|P_j)\le\sum_jI\bigl(K\,(P_j\setminus C_j):D_j\,|\,C_j\bigr)\\
+ &=\sum_j\bigl(S(D_j|C_j)-S(D_j|KP_j)\bigr)\le\sum_j\bigl(S(D_j|C_j)+S(D_j|E_j)\bigr)=\sum_jF_{D_j}(\rho).
+\end{aligned}
+$$
+
+On the lattice $\rho$ is $\frac12(\omega+v)$. We apply Lemma 2 with $\eta_j=\frac12(\omega+v)(1-\Pi_{X_{D_j}})\le v(1-\Pi_{X_{D_j}})+\varepsilon(5w)$. By concavity $\sum_j\bar h(v(1-\Pi_{X_{D_j}}))\le n\bar h(e/n)\le e\ln(n/e)+e$. Together
+
+$$
+ p\le C\,e\,\bigl(w^d+1+\ln(n/e)\bigr)+C\,L^d\,\tau(w).
+$$
+
+If $e\ge L^{-M-d-2}$, the logarithm is at most $C_M\ln L\le C_M'w^d$. Otherwise $e(1+\ln(n/e))$, which increases with $e$ for $e\le n$, is at most $C_ML^{-M-d-2}\ln L$. In both cases $p\le C_Mw^d\,e+C_ML^{-M-d-1}+CL^d\tau(w)$. All terms are affine in $v$, so this is an operator inequality. By @eq-ann we may replace $1-\Pi$ by $h$ on both sides, with an additional error of at most $C_Mw^dL^d\tau(w)+\tau(L)$. Since $L\le w^{\kappa+1}$, the sum of all errors is at most $L^{-M}$ for large $w$. $\square$
+
+The loss $w^d$ is small compared with $L/w$. This is the reason for the choice $\kappa=d+3$.
+
+# From one scale to all scales
+
+Fix a sequence $L_0=w,L_1,\dots$ in $W$ as in the definition of admissible sets. Let $\mathcal G_m$ be the family of the cubes $X_D$ of side $5L_m$ for the cells $D$ of side $L_m$. The Hamiltonian is
+
+$$
+ H=\sum_{X\in\mathcal G_0}h_X .
+$$
+
+On vectors $O\Omega$ with local $O$ the sum $\sum_Xh_XO\Omega=\sum_X[h_X,O]\Omega$ converges by the tails of $h_X$.
+
+**The operator $H$.** The interaction decreases faster than every power, so it generates a group $\alpha_t$ of automorphisms with Lieb–Robinson bounds [@NachtergaeleSimsYoungI]. It is implemented by a unitary group $e^{itH}$ with $e^{itH}O\Omega=\alpha_t(O)\Omega$, and its generator extends the operator above. Local vectors are a core for it. To see this, let $\mathcal D$ be the span of the vectors $\alpha_t(O)\Omega$ with $t\in\mathbb R$ and $O$ local. It is dense, invariant under the group and contained in the domain, so it is a core. The operators $\alpha_t(O)$ have tails, and their local approximations $O_k$ satisfy $\sum_X\lVert[h_X,O_k-\alpha_t(O)]\rVert\to0$. So the vectors in $\mathcal D$ are limits of local vectors in the graph norm. For $y$ in the domain of $H$ approximation by local vectors gives $\langle y|H|y\rangle=\sum_X\lVert g_Xy\rVert^2$. In particular $H\ge0$ and $H\Omega=0$.
+
+For $m\ge0$ and $y$ in the domain of $H$ put
+
+$$
+ \mathcal E_m(y)=\sum_{G\in\mathcal G_m}\langle y|h_G|y\rangle=\sum_{G\in\mathcal G_m}\lVert g_Gy\rVert^2 .
+$$
+
+So $\mathcal E_0(y)=\langle y|H|y\rangle$. The errors in Lemma 3 are additive, and in infinite volume there are infinitely many cubes. The next lemma makes the errors relative to the energy. For a site $x$ and $n\ge0$ let $G_n(x)\in\mathcal G_n$ be the cube whose central cell contains $x$. It contains the ball of radius $2L_n$ around $x$.
+
+::: {.result}
+**Lemma 4 (small operators).** For every tail function $\theta$ there are a tail function $t$ and a scale $w_\theta$, depending only on $\theta$, $g$, $d$ and $q$, such that the following holds for $w\ge w_\theta$. Let $m\ge0$, let $x$ be a site and let $K$ be self-adjoint with
+
+$$
+ K\Omega=0,\qquad K\le\mu\le1,\qquad\operatorname{dist}(K,A_{G_n(x)})\le\theta(L_n)\ \text{ for all }n>m .
+$$
+
+Then $K\le\sum_{n>m}\nu_n\,h_{G_n(x)}$ with $\nu_{m+1}=2\max(\mu,t(L_{m+1}))$ and $\nu_n=t(L_n)$ for $n\ge m+2$.
+:::
+
+**Proof.** Write $G_n=G_n(x)$. We first note a bound for one step. Let $K'$ be self-adjoint with $K'\le\mu'$ and $\lVert K'\Pi\rVert\le u\le1$ for a projection $\Pi$, and let $\hat\mu=\max(\mu',u^{1/2})$. For $v=v_1+v_2$ with $v_1=\Pi v$,
+
+$$
+ \langle v|K'|v\rangle\le u\lVert v_1\rVert^2+2u\lVert v_1\rVert\lVert v_2\rVert+\hat\mu\lVert v_2\rVert^2\le\Bigl(u+\frac{u^2}{\hat\mu}\Bigr)\lVert v\rVert^2+2\hat\mu\lVert v_2\rVert^2 .
+$$
+
+So $K'\le2\hat\mu(1-\Pi)+2u$.
+
+Define $K_m=K$ and $K_n=K_{n-1}-\nu_nh_{G_n}$ for $n>m$. All $K_n$ annihilate $\Omega$. The center of $G_i$ has distance at most $L_i$ from $x$, so $h_{G_i}$ is within $2\tau(L_n)$ of $A_{G_n}$ for $i<n$. As long as $\sum\nu_i\le4$, @eq-null gives $\lVert K_{n-1}\Pi_{G_n}\rVert\le u_n$ with $u_n=2\theta(L_n)+16\tau(L_n)$. Let $\mu_{n-1}\ge0$ be an upper bound of $K_{n-1}$ and set $\nu_n=2\max(\mu_{n-1},u_n^{1/2})$. The one-step bound and @eq-ann give $K_n\le\mu_n$ with $\mu_n=2u_n+2\nu_n\tau(L_n)$. This is a tail function of $L_n$, and also of $L_{n+1}\le L_n^{\kappa+1}$. So $\nu_{m+1}=2\max(\mu,u_{m+1}^{1/2})$, and $\nu_n$ is bounded by a tail function of $L_n$ for $n\ge m+2$. For large $w$ the sum of all $\nu_n$ is at most $4$, as assumed. Increasing the numbers $\nu_n$ to the stated values is allowed because $h_{G_n}\ge0$. Since $\mu_n\to0$ and the sum converges in norm, the claim follows. $\square$
+
+::: {.result}
+**Lemma 5 (all scales).** There are a constant $C$ and a scale $w_0$, where $w_0$ depends only on $d$, $q$ and $g$, such that for $w\ge w_0$ and all $y$ in the domain of $H$
+
+$$
+ \mathcal E_1(y)\le C\,w^d\,\mathcal E_0(y),\qquad\mathcal E_n(y)\le2L_n^d\,\mathcal E_0(y)\quad(n\ge0).
+$$
+
+:::
+
+**Proof.** Put $M=(\kappa+1)d+1$, and let $B=B_M$ be the constant in Lemma 3. For $G\in\mathcal G_{m+1}$ let
+
+$$
+ K_G=h_G-B\,L_m^d\sum_{D\subset Q}h_{X_D},
+$$
+
+where $D$ runs over the cells of side $L_m$ in the box of Lemma 3. Then $K_G\Omega=0$ and $K_G\le L_{m+1}^{-M}$. The distance of $K_G$ from $A_{G_n(x)}$ is a tail in $L_n$ for $n\ge m+2$, where $x$ is the center of $G$. Lemma 4 with $m+1$ in place of $m$ applies. We sum over $G$. Each $D$ occurs for at most $C$ cubes $G$. Each cube in $\mathcal G_n$ is equal to $G_n(x)$ for at most $C(L_n/L_{m+1})^d$ cubes $G$. Hence, for large $w$,
+
+$$
+ \mathcal E_{m+1}\le C_1L_m^d\,\mathcal E_m+C_1L_{m+1}^{-M+\kappa d}\,\mathcal E_{m+2}+\sum_{n\ge m+3}t(L_n)\,L_n^d\,\mathcal E_n ,
+$$ {#eq-scales}
+
+with a constant $C_1\ge1$ and a tail function $t$.
+
+Let $y=O\Omega$ with local $O$. Then $\mathcal E_n(y)=\sum_G\lVert[g_G,O]\Omega\rVert^2$. If $L_n$ is larger than the size of the support of $O$, at most $Ck^d$ cubes of $\mathcal G_n$ have distance at most $kL_n$ from the support, and the other commutators are bounded by tails. So $\mathcal E_n(y)$ is finite and bounded uniformly in $n$. Define weights by $t_0=1$ and $t_{m+1}=t_m/(4C_1L_m^d)$. Since $L_j\le L_n^{\kappa^{-(n-j)}}$, the product of the $L_j^d$ with $j<n$ is at most $L_n^{d/(\kappa-1)}\le L_n^{d/3}$. For large $w$ this gives $t_n\ge L_n^{-d}$. The sum $\Sigma=\sum_mt_m\mathcal E_m(y)$ is finite. Multiply @eq-scales by $t_{m+1}$ and sum over $m\ge0$. The first terms contribute $\frac14\Sigma$. In the second terms the coefficient of $\mathcal E_{m+2}$ is
+
+$$
+ C_1L_{m+1}^{-M+\kappa d}\,t_{m+1}=4C_1^2\,L_{m+1}^{-M+(\kappa+1)d}\,t_{m+2}\le\tfrac18t_{m+2}
+$$
+
+for large $w$, because the exponent is $-1$. In the last terms the coefficient of $\mathcal E_n$ is at most $2t(L_n)L_n^d\le\frac18t_n$. So $\Sigma\le\mathcal E_0(y)+\frac12\Sigma$, and $t_n\mathcal E_n(y)\le\Sigma\le2\mathcal E_0(y)$. This is the claim for local vectors, since $t_1^{-1}=4C_1w^d$.
+
+For $y$ in the domain of $H$ choose local vectors $y_k\to y$ with $Hy_k\to Hy$. Then $\mathcal E_0(y_k)\to\mathcal E_0(y)$, and $\mathcal E_n(y)\le\liminf\mathcal E_n(y_k)$ since $\mathcal E_n$ is a sum of nonnegative bounded forms. $\square$
+
+::: {.result}
+**Corollary 6.** Let $\theta$ be a tail function. There is a tail function $t$ with the following property for all sufficiently large $w$. Let $m\ge1$, and for every $X\in\mathcal G_0$ let $K_X$ be an operator with $K_X\Omega=0$, $\lVert K_X\rVert\le2$ and $\operatorname{dist}(K_X,A_{G_n(x)})\le\theta(L_n)$ for all $n>m$, where $x$ is the center of $X$. Let $0\le\lambda\le1$. Then for $y$ in the domain of $H$
+
+$$
+ \lambda\sum_{X\in\mathcal G_0}\lVert K_Xy\rVert^2\le\Bigl(C\,L_{m+1}^{2d}\,\lambda\sup_X\lVert K_X\rVert^2+t(L_{m+1})\Bigr)\mathcal E_0(y).
+$$
+
+:::
+
+**Proof.** Apply Lemma 4 to $\frac14\lambda K_X^*K_X$. Its distance from $A_{G_n(x)}$ is at most $2\theta(L_n)$. Each cube of $\mathcal G_n$ occurs for at most $CL_n^d$ cubes $X$, and $\mathcal E_n\le2L_n^d\mathcal E_0$ by Lemma 5. $\square$
+
+# The gap
+
+**Localization in time.** Let $\delta=1/(4(d+1))$. The bounds below keep track of the dependence on $w$.
+
+::: {.result}
+**Lemma 7.** There are a constant $C$ and a tail function $\tau_1$ that does not depend on $w$ such that for $X\in\mathcal G_0$, $t\in\mathbb R$ and $r\ge w^{1+\delta}$, with $w$ large, $\alpha_t(g_X)$ is within $(1+|t|)^{d+1}\tau_1(r)$ of an operator of norm at most one in the algebra of the cube of side $\rho=C\,r^{d+1}w^{-d}(1+|t|)$ concentric with $X$.
+:::
+
+**Proof.** Replace every $g_X$ by its approximation $g_X^{(r)}$ in the concentric cube of side $r$ and $h_X$ by $h_X^{(r)}=g_X^{(r)*}g_X^{(r)}$. A cube of side $r$ meets at most $J=C(r/w)^d$ of these cubes. Let $\alpha^{(r)}$ be the truncated evolution and $A_t=\alpha^{(r)}_t(g_X^{(r)})$. The iteration of the evolution equation for commutators gives, for $O$ at distance $\ell$ from the center of $X$,
+
+$$
+ \lVert[A_t,O]\rVert\le2\lVert O\rVert\sum_{k\ge k_0}\frac{(2J|t|)^k}{k!},\qquad k_0\ge\frac{\ell}{r}-2 .
+$$
+
+If $k_0\ge4eJ(1+|t|)$, the sum is at most $2\cdot2^{-k_0}$. For $\ell\ge\frac12\rho$ and a suitable constant in the definition of $\rho$ this is at most $2\cdot 2^{-J}2^{-\ell/(4r)}$. Since $r\ge w^{1+\delta}$, $J$ is at least a power of $r$, so $2^{-J}$ is a tail in $r$ uniformly in $w$. Averaging over the unitary group outside the cube of side $\rho$ gives an operator of norm at most one in this cube at the distance of a tail in $r$ from $A_t$.
+
+It remains to compare the two evolutions. By Duhamel's formula
+
+$$
+ \lVert\alpha_t(g_X^{(r)})-A_t\rVert\le\int_0^{|t|}\sum_{Y\in\mathcal G_0}\lVert[h_Y-h_Y^{(r)},A_{\pm s}]\rVert\,ds .
+$$
+
+For the at most $C(\rho/w)^d$ cubes $Y$ at distance at most $\rho$ from $X$ the commutator is at most $4\tau(r)$ up to a constant. For $Y$ at distance between $k\rho$ and $(k+1)\rho$ with $k\ge1$ we approximate $h_Y-h_Y^{(r)}$ in the cube of side $k\rho/2$ around $Y$. The commutator is at most $C\tau(k\rho/2)+C\tau(r)2^{-k}$. The sum over $Y$ is at most $C\rho^d$ times a tail in $r$. Since $\rho\le Cr^{d+1}(1+|t|)$, the powers of $r$ are absorbed. $\square$
+
+**Proof of Theorem 1, the gap.** Put $\epsilon_0=c\,w^{-d}$ with a constant $c\le1$ that is chosen below and depends on $d$ and $q$ only. Let $y$ be in the spectral subspace of $H$ for $[0,\epsilon_0]$. Let $\varphi$ be a fixed smooth function with $0\le\varphi\le1$, $\varphi=1$ on $[0,1]$ and support in $[-2,2]$, and put $f(E)=\varphi(E/\epsilon_0)$. Then $y=f(H)y$ and
+
+$$
+ f(H)=\int\hat f(t)\,e^{itH}dt,\qquad\hat f(t)=\epsilon_0\hat\varphi(\epsilon_0t),\qquad\int|\hat f(t)|\,dt\le C .
+$$
+
+For $X\in\mathcal G_0$ with center $x$ let $G=G_1(x)$. The distance of $X$ from the complement of $G$ is at least $L_1$. Split
+
+$$
+ g_Xy=g_Xf(H)\,g_G\,y+g_Xf(H)(1-g_G)\,y .
+$$
+
+*First term.* Fix $G$. The vector $f(H)g_Gy$ is in the domain of $H$, so
+
+$$
+ \sum_{X:\,G_1(x)=G}\lVert g_Xf(H)g_Gy\rVert^2\le\langle g_Gy|f(H)Hf(H)|g_Gy\rangle\le2\epsilon_0\lVert g_Gy\rVert^2 .
+$$
+
+The sum over $G$ is at most $2\epsilon_0\mathcal E_1(y)\le2C\epsilon_0w^d\,\mathcal E_0(y)$ by Lemma 5.
+
+*Second term.* Let $K_{X,t}=\alpha_{-t}(g_X)(1-g_G)$. Then
+
+$$
+ g_Xf(H)(1-g_G)y=\int\hat f(t)\,e^{itH}K_{X,t}\,y\,dt,
+$$
+
+so by the Cauchy–Schwarz inequality
+
+$$
+ \sum_X\lVert g_Xf(H)(1-g_G)y\rVert^2\le C\int|\hat f(t)|\sum_X\lVert K_{X,t}y\rVert^2dt .
+$$ {#eq-second}
+
+We have $K_{X,t}\Omega=\alpha_{-t}(g_X)\Omega=e^{-itH}g_X\Omega=0$ and $\lVert K_{X,t}\rVert\le2$.
+
+*Times $|t|\le w^{d+1/2}$.* Use Lemma 7 with $r=L_n^\sigma$, $\sigma=(1+\delta)/(d+3)$, for $n\ge1$. Since $L_n\ge w^{d+3}$, we have $r\ge w^{1+\delta}$. The cube has the side
+
+$$
+ \rho\le C\,L_n^{\sigma(d+1)}\,w^{1/2}\le C\,L_n^{(d+7/4)/(d+3)}\le L_n
+$$
+
+for large $w$. So $\alpha_{-t}(g_X)$ is within a tail in $L_n$ of $A_{G_n(x)}$, for all $n\ge1$. For $n\ge2$ the same holds for $1-g_G$ and for $K_{X,t}$. For $n=1$ we use @eq-ann and @eq-null and obtain
+
+$$
+ \lVert K_{X,t}\rVert\le\lVert\alpha_{-t}(g_X)\Pi_G\rVert+\tau(5L_1)\le\theta(L_1)
+$$
+
+with a tail function $\theta$. This is also a tail in $L_2$. Corollary 6 with $m=1$ and $\lambda=1$ bounds the sum in @eq-second by a tail in $w$ times $\mathcal E_0(y)$.
+
+*Times $|t|>w^{d+1/2}$.* Let $m\ge1$ be the least number with $L_m\ge t^2$. Then $L_m\le|t|^{2(\kappa+1)}$. This follows from $L_{m-1}<t^2$ if $m\ge2$, and from $L_1\le w^{\kappa+1}$ if $m=1$. For $n>m$ use Lemma 7 with $r=L_n^{1/(4(d+1))}$. We have $L_n\ge L_2\ge w^{(d+3)^2}$, and $(d+3)^2\ge8(d+1)$, so $r\ge w^2\ge w^{1+\delta}$. The side is $\rho\le CL_n^{1/4}(1+L_n^{1/2})\le L_n$. So $K_{X,t}$ is within a tail in $L_n$ of $A_{G_n(x)}$ for all $n>m$. Since $\epsilon_0|t|\ge c|t|^{1/(2d+1)}$, the number $|\hat f(t)|$ is bounded by a tail function of $|t|$ that does not depend on $w$. The same holds after multiplication with $L_{m+1}^{2d}$, which is at most a power of $|t|$. Corollary 6 with $\lambda=\min(1,|\hat f(t)|)=|\hat f(t)|$ shows that the integrand in @eq-second is at most a tail in $|t|$ times $\mathcal E_0(y)$. The integral over these $t$ is at most a tail in $w$ times $\mathcal E_0(y)$.
+
+*Conclusion.* Together
+
+$$
+ \mathcal E_0(y)=\sum_X\lVert g_Xy\rVert^2\le\bigl(C\epsilon_0w^d+t_*(w)\bigr)\,\mathcal E_0(y)
+$$
+
+with a tail function $t_*$ that depends on $c$. Choose $c$ such that $C\epsilon_0w^d=Cc\le\frac14$, and then a sequence $L_0=w,L_1,\dots$ in $W$ with $w$ so large that $t_*(w)\le\frac14$ and all conditions above hold. Then $\mathcal E_0(y)=0$, so $Hy=0$. So $H$ has no spectrum in $(0,\epsilon_0]$.
+
+*Kernel.* Let $Hy=0$ and $\lVert y\rVert=1$. By Lemma 5 $\mathcal E_n(y)=0$ for all $n$, so $g_Gy=0$ and $\lVert(1-\Pi_G)y\rVert\le\tau(5L_n)$ for all $G\in\mathcal G_n$. For a local operator $O$ choose $G\in\mathcal G_n$ around its support. By Lemma 1 $\langle y|O|y\rangle$ differs from $\omega(O)$ by at most $4\tau(5L_n)\lVert O\rVert$. As $n\to\infty$ this shows that the vector state of $y$ is $\omega$. In an irreducible representation $y$ is then a multiple of $\Omega$. So $H\ge\epsilon_0(1-|\Omega\rangle\langle\Omega|)$.
+
+*Removal of the ancillas.* Let $h_X'=\langle0|h_X|0\rangle$ be the partial expectation in the state of all ancillas. It is an operator on the original lattice with $0\le h_X'\le1$ and the same tails. The original $\Omega$ satisfies $\langle\Omega|h_X'|\Omega\rangle=0$, so $h_X'\Omega=0$. For local vectors $y$ we have $\sum_X\langle y|h_X'|y\rangle=\langle y\otimes0|H|y\otimes0\rangle$, so the lower bound holds for $\sum_Xh_X'$ on local vectors. They are a core. Assign each $X$ to a site $x$ near its center and put $h_x=h'_X$, and $h_x=0$ for the other sites. $\square$
+
+# Entropies of the deformed toric code
+
+We turn to Theorem 2. The box $\Lambda$ is finite and large. All bounds are uniform in $\Lambda$, and they pass to the limit since the reduced states on finite regions converge. The site $v\in\mathbb Z^2$ owns the edges to its right and upper neighbors, so $q=4$. A set of sites is identified with the set of edges that it owns. For a set $R$ of edges let $\partial R$ be the set of vertices that touch an edge in $R$ and an edge outside $R$. The spins on $\partial R$ are denoted by $\tau_R$, and $[\tau_R]$ is their class up to a common sign. $\mu$ is the Ising measure with $+$ boundary, $H(\cdot)$ is the Shannon entropy under $\mu$, and $I(\cdot:\cdot)$ is the corresponding information.
+
+::: {.result}
+**Lemma 8.** (a) Let $R$ be a connected finite set of edges in the interior of $\Lambda$ whose complement is connected. Then $S(R)=H([\tau_R])$. (b) Let $A$ be a square and let $E$ be the set of all edges outside a larger concentric square. If the edges between $A$ and $E$ form a connected set, then $I(A:E)\le I(\tau_A:\tau_E)$.
+:::
+
+**Proof.** (a) For given $\tau=\tau_R$ the weights inside and outside of $R$ factor, so $\psi=\sum_\tau\mu(\tau)^{1/2}|R_\tau\rangle|R^c_\tau\rangle$ with unit vectors. The values of $ds$ on the complement determine $\tau$, because the complement is connected and contains the boundary, where the spins are known. So the $|R^c_\tau\rangle$ are orthonormal. The values of $ds$ on $R$ determine $\tau$ up to a common sign. So $|R_\tau\rangle=|R_{-\tau}\rangle$, and vectors of different classes are orthogonal. Hence the spectrum of the reduced state on $R$ is the law of $[\tau]$.
+
+For (b), part (a) and purity give $S(A)=H([\tau_A])$ and $S(E)=H([\tau_E])$. The values of $ds$ on $A$ determine $[\tau_A]$. Those on $E$ determine $\tau_E$, and the edges between $A$ and $E$ determine $(\tau_A,\tau_E)$ up to a common sign. After the trace over these edges the only coherent terms are those between $(\tau_A,\tau_E)$ and $(-\tau_A,-\tau_E)$. So the state on $A\cup E$ is block diagonal in $([\tau_A],[\tau_E])$, and $S(AE)\ge H([\tau_A],[\tau_E])$. Hence $I(A:E)\le I([\tau_A]:[\tau_E])\le I(\tau_A:\tau_E)$. $\square$
+
+::: {.result}
+**Lemma 9 (screening).** Let $S_1\subset S_2$ be concentric squares, $X$ a set of vertices in $S_1$, $Y$ a set of vertices outside $S_2$, and $m$ an arbitrary set of vertices. Let $\delta$ be the probability that there is no circuit of neighboring $+$ spins in $S_2\setminus S_1$ that surrounds $S_1$. Then
+
+$$
+ I(X:Y\,|\,m)\le2\bigl(|X|\,\delta\ln2+\bar h(\delta)\bigr).
+$$
+
+For given spins on $m\cup Y$ the law of the spins on $X$ differs from a law that depends only on the spins on $m$ by a total variation whose mean is at most $\delta$.
+:::
+
+**Proof.** It suffices to let $Y$ be the set of all vertices in $\Lambda$ outside $S_2$. Fix the spins $\varsigma$ on $m$ and $\eta$ on $Y$. Let $\nu_\eta$ be the measure conditioned on $\varsigma$ and $\eta$, and let $\nu_+$ be the measure conditioned on $\varsigma$ and on the value $+$ on $Y\setminus m$. By the FKG inequality [@FKG], which holds for fixed spins on $m$, $\nu_\eta\le\nu_+$. We sample a pair $(s,s^+)$ with these laws and $s\le s^+$ as follows. Start with the vertices outside $S_2$ and on $m$. As long as there is an unexplored vertex in $S_2\setminus S_1$ that is adjacent, including diagonally, to an explored vertex outside $m$ with $s=-1$, sample the two spins on it with the monotone coupling of their conditional laws. The conditional laws are ordered by the FKG inequality, because the explored spins are ordered.
+
+Suppose that $s$ has a circuit of $+$ spins as in the definition of $\delta$. Diagonal paths do not cross this circuit, and a vertex with $s=+1$ is not a source of the exploration. So no vertex inside the circuit is explored, apart from $m$, and no explored vertex outside $m$ with $s=-1$ is adjacent to $S_1$. When the exploration ends, every explored vertex that is adjacent to an unexplored one is in $m$, or it has $s=+1$ and then also $s^+=+1$. So the boundary values for the unexplored region agree. By the Markov property the two laws in this region are equal, and we choose the two samples equal. Hence the law of $X$ under $\nu_\eta$ differs in total variation from its law under $\nu_+$ by at most $\nu_\eta(\text{no circuit})$. The law under $\nu_+$ does not depend on $\eta$. The mean over $(\varsigma,\eta)$ is $\delta$. For fixed $\varsigma$ the entropy of $X$ given $\eta$, and the entropy of its mixture over $\eta$, are compared with the entropy of the law under $\nu_+$. By the continuity of the entropy and the concavity of $\bar h$ each difference is at most $|X|\delta\ln2+\bar h(\delta)$ on average. $\square$
+
+::: {.result}
+**Lemma 10.** Let $\beta_1>\beta_c$. There are $C,c>0$ such that for all $\beta\ge\beta_1$, all $\Lambda$ and all squares $S_1$ of side $\ell$ and $S_2$ of side $\ell+2u$ in $\Lambda$, $\delta\le C(\ell+u)\,e^{-cu}$.
+:::
+
+**Proof.** We use the random-cluster representation with cluster weight $2$, $p=1-e^{-2\beta}$ and wired boundary [@Grimmett]. All vertices in clusters that are connected to the boundary have the spin $+$. It suffices that the outer half of $S_2\setminus S_1$ contains a circuit of open edges that surrounds $S_1$ and is connected to the boundary. The wired measures decrease when $\Lambda$ increases and when $\beta$ decreases, and a circuit that is connected to infinity is connected to the boundary of $\Lambda$. So the probability of this event is at least that of an open circuit connected to infinity, in infinite volume and at $\beta_1$. The dual model is subcritical, and its connection probabilities decay exponentially [@AizenmanBarskyFernandez; @DuminilCopinTassion]. If there is no open circuit, a path of the dual model crosses the outer half. This has a probability of at most $C(\ell+u)e^{-cu}$. If there is an open circuit that is not connected to infinity, a circuit of the dual model surrounds it. This circuit crosses a fixed half-line at a distance $k\ge\frac12(\ell+u)$ from the center and has a diameter of at least $k$. The sum over $k$ of $Ce^{-ck}$ is at most $Ce^{-cu/2}$. $\square$
+
+**Condition (C).** Let $A$ be a square of side $a$, and let $E$ be at distance at least $u$ from $A$. For bounded $u$ there is nothing to prove. Enlarge $E$ to the complement of the square of side $a+2u-2$ around $A$. By Lemmas 8 and 9 with $|X|\le C(a+1)$,
+
+$$
+ I(A:E)\le C\bigl((a+1)\,\delta+\bar h(\delta)\bigr),\qquad\delta\le C(a+u)e^{-cu} .
+$$
+
+With $\bar h(\delta)\le2\sqrt\delta$ and Pinsker's inequality, $\lVert\omega_{AE}-\omega_A\otimes\omega_E\rVert_1\le(2I(A:E))^{1/2}\le C(a+u)e^{-c'u}$. This is (C) with $d=2$.
+
+**Condition (M).** Let $D$ be a cell of side $w$, and let $\mathsf C=C_D$ and $\mathsf E=E_D$ be the two parts of the ring of the eight cells around it. Assume first that $\mathsf C$ is not empty. Relative to $D$ the preceding cells in the box are those to the left, namely the left cell and the lower left and upper left cells if they are in the box, together with the lower cell, if it is in the box. So $\mathsf C$ is one of the arcs {left}, {left, upper left}, {lower left, left, lower}, {lower left, left, upper left, lower}, {lower}. In all cases $\mathsf C$ and $\mathsf E$ are complementary arcs of the ring, and $\mathsf C$, $\mathsf E$, $\mathsf CD$, $D\mathsf E$ are connected and have connected complements.
+
+A vertex touches edges owned by at most three sites. We divide the vertices on the boundaries into
+
+- $m$: those that touch both $\mathsf C$ and $\mathsf E$,
+- $a$: those that touch $\mathsf C$ and $D$ and not $\mathsf E$, and $b$: those that touch $\mathsf E$ and $D$ and not $\mathsf C$,
+- $c$: those that touch $\mathsf C$ and the outside and not $\mathsf E$, and $e$: those that touch $\mathsf E$ and the outside and not $\mathsf C$.
+
+No vertex touches both $D$ and the outside. Hence
+
+$$
+ \partial\mathsf C=a\cup c\cup m,\quad\partial\mathsf E=b\cup e\cup m,\quad\partial(\mathsf CD)=b\cup c\cup m,\quad\partial(D\mathsf E)=a\cup e\cup m .
+$$
+
+The set $m$ consists of the two interfaces between $\mathsf C$ and $\mathsf E$, and each contains a straight segment of at least $w-1$ vertices. Choose $m_0\in m$. It lies in all four boundaries, so the class $[\tau_R]$ of each region is equivalent to the relative spins $t_v=s_vs_{m_0}$ on $\partial R$. By Lemma 8
+
+$$
+ F_D=H(t_b,t_c,t_m)+H(t_a,t_e,t_m)-H(t_a,t_c,t_m)-H(t_b,t_e,t_m)
+$$
+$$
+ =I(t_a:t_c|t_m)+I(t_b:t_e|t_m)-I(t_b:t_c|t_m)-I(t_a:t_e|t_m)\le I(t_a:t_c|t_m)+I(t_b:t_e|t_m) .
+$$
+
+The common sign $g=s_{m_0}$ satisfies
+
+$$
+ I(t_a:t_c|t_m)\le I(t_a:t_c\,g|t_m)\le H(g|t_m)+I(s_a:s_c|s_m),
+$$
+
+and the same holds for $b$ and $e$. The informations between the spins are at most $C(w\delta+\bar h(\delta))$ with $\delta\le Cwe^{-cw}$ by Lemmas 9 and 10, because $a$ and $b$ lie on the boundary of $D$ and $c$ and $e$ on the boundary of the ring.
+
+It remains to bound $H(g|t_m)$. Choose $k\ge\frac12\sqrt w-1$ vertices $v_1,\dots,v_k$ in $m$ with mutual distances of at least $\sqrt w$. We apply the last statement of Lemma 9 to $X=\{v_i\}$ and a square around $v_i$ that does not contain the other $v_j$. It follows that the joint law of these spins differs from the product of its marginals by at most $k$ times $Cwe^{-c\sqrt w}$ in total variation. Each spin has a mean of at least the spontaneous magnetization at $\beta_1$, which is positive. By Hoeffding's inequality the sum of the $s_{v_i}$ is positive except with a probability of at most $C e^{-c\sqrt w}$. Then $g$ is the sign of $\sum_it_{v_i}$. By Fano's inequality $H(g|t_m)\le\bar h(Ce^{-c\sqrt w})$. So $F_D\le Ce^{-c\sqrt w}$ with other constants.
+
+If $\mathsf C$ is empty, $F_D=S(D)+S(D\mathsf E)-S(\mathsf E)$, which is the mutual information of $D$ and the complement of the ring by purity in $\Lambda$. The estimate for (C) applies. This proves (M) at every scale, with a tail that depends only on $\beta_1$.
+
+**Purity.** Theorem 1 requires a pure state. The state $\psi_\beta^\Lambda$ is pure and satisfies (C) uniformly in $\Lambda$, so Lemma 1 gives projections $\Pi^\Lambda_X\in A_{X^+}$. For the countably many cubes $X$ they converge along a subsequence of boxes. The limits satisfy
+
+$$
+ \Pi_XO\Pi_X=\omega_\beta(O)\Pi_X\quad(O\in A_X),\qquad\omega_\beta(1-\Pi_X)\le\varepsilon(s).
+$$
+
+Let $\omega_\beta=\lambda\omega_1+(1-\lambda)\omega_2$ with $0<\lambda<1$. Then $\omega_1(1-\Pi_X)\le\varepsilon(s)/\lambda$. For local $O$ and cubes $X$ that grow, $\omega_1(O)$ is the limit of $\omega_1(\Pi_XO\Pi_X)=\omega_\beta(O)\,\omega_1(\Pi_X)$, so $\omega_1(O)=\omega_\beta(O)$. Hence $\omega_\beta$ is pure. All hypotheses of Theorem 1 hold with constants that depend only on $\beta_1$. This proves Theorem 2. $\square$
+
+# One phase up to the critical point
+
+We prove Theorem 3. Let $n_e$ be the projection on the value $1$ of the qubit $e$, and $\hat n_e=n_e-\omega_\beta(n_e)$. In a finite box $\psi_\beta^\Lambda$ is proportional to $e^{-\beta\sum_en_e}\sum_s|ds\rangle$. We differentiate.
+
+::: {.result}
+**Lemma 11.** For local $O$ the function $\beta\mapsto\omega_\beta(O)$ is continuously differentiable on $(\beta_c,\infty)$ and
+
+$$
+ \frac{d}{d\beta}\,\omega_\beta(O)=-\sum_e\omega_\beta\bigl(\hat n_eO+O\hat n_e\bigr).
+$$
+
+The sum converges absolutely. The convergence is uniform for $\beta\ge\beta_1$ and for all operators $O$ of norm at most one with a common center and a common tail function.
+:::
+
+**Proof.** In finite volume the formula is a direct computation. If $O$ is supported in a cube of side $a$ and $e$ is at distance $u$ from it, (C) bounds the term by $2\lVert O\rVert\,g(u)(a+u)^2$, uniformly in the volume. So the sum converges uniformly in the volume and in $\beta\ge\beta_1$. We integrate the formula over an interval of $\beta$ and pass to the limit of infinite volume. The limits $\omega_\beta(O)$ are Lipschitz in $\beta$, so the terms are continuous, and the sum is continuous by uniform convergence. An operator with a tail is a sum of operators $O_k$ in cubes of side $2^k$ with norms that are tails in $2^k$, and the sum over $e$ for $O_k$ is at most $C8^k\lVert O_k\rVert$. $\square$
+
+**Choice of the Hamiltonians.** For fixed $\beta$ let $H_\beta$ be the Hamiltonian of Theorem 1, on the original lattice. The scale $w$ and the constant $\gamma$ are the same for all $\beta\ge\beta_1$. The operators depend on the choice of the projections in Lemma 1. For each cube $X$ the set of projections in $A_{X^+}$ with the two properties of Lemma 1 is compact and not empty, and its graph over $\beta$ is closed, because $\omega_\beta$ is continuous in $\beta$ on $X^+$. So there is a choice that is Borel measurable in $\beta$ [@KuratowskiRyllNardzewski]. Then all $h_x$ and their evolutions $\alpha_t$ are measurable in $\beta$.
+
+**The generator.** Let $V$ be a real, odd and smooth function with $V(E)=1$ for $E\ge\gamma$, and write $V(E)=\int v(t)e^{itE}dt$. The function $v$ is odd and imaginary. Since the derivative of $V$ is smooth with compact support, $t\,v(t)$ is a Schwartz function. Put
+
+$$
+ A_e=\int_0^\infty v(t)\,\bigl(\alpha_t(\hat n_e)-\alpha_{-t}(\hat n_e)\bigr)\,dt .
+$$
+
+The integral converges at $0$, because the commutators of $n_e$ with $H_\beta$ are bounded. The operators $A_e$ have a common tail around $e$ by the Lieb–Robinson bounds, uniformly in $\beta\ge\beta_1$, and $A_e^*=-A_e$. The vector $\hat n_e\Omega$ is orthogonal to $\Omega$, and $H_\beta\ge\gamma$ on the orthogonal complement of $\Omega$. So
+
+$$
+ A_e\Omega=V(H_\beta)\,\hat n_e\Omega=\hat n_e\Omega .
+$$
+
+This construction is the one of the spectral flow [@HastingsWen; @BachmannEtAl], applied to the derivative of the state and not to a derivative of $H_\beta$. It gives
+
+$$
+ \omega_\beta(\hat n_eO+O\hat n_e)=\langle A_e\Omega|O\Omega\rangle+\langle\Omega|OA_e\Omega\rangle=\omega_\beta\bigl([O,A_e]\bigr).
+$$
+
+By Lemma 11 $\frac{d}{d\beta}\omega_\beta(O)=\omega_\beta(\mathcal L_\beta(O))$ with $\mathcal L_\beta(O)=-\sum_e[O,A_e(\beta)]$, also for operators $O$ with a tail. Let $c_\beta$ be the local automorphisms with $c_{\beta_1}=1$ and $\frac{d}{d\beta}c_\beta^{-1}=-\mathcal L_\beta\circ c_\beta^{-1}$ for almost all $\beta$. They exist for measurable generators with a common tail as limits of finite-volume evolutions [@NachtergaeleSimsYoungI]. The operators $c_\beta^{-1}(O)$ have a common tail for $\beta$ in a bounded interval. The function $\beta\mapsto\omega_\beta(c_\beta^{-1}(O))$ is Lipschitz, and its derivative vanishes almost everywhere. Hence
+
+$$
+ \omega_\beta=\omega_{\beta_1}\circ c_\beta\qquad(\beta\ge\beta_1).
+$$
+
+**The end point.** For $\beta\ge\beta_1$ the states satisfy (C) with a common tail $g$. By [@DoeLocalDetermination, Theorem 1] with the product state $\phi_0$ as the reference there are a scale $R_*$ and a constant $\delta_2>0$ such that a pure state with (C) is $\phi_0\circ c$ with a local automorphism $c$ if its reduced states on cubes of side $R_*$ are within $\delta_2$ of $\phi_0$. The scale depends only on $g$. As $\beta\to\infty$ the probability $\omega_\beta(n_e)$ tends to zero uniformly in $e$, so this holds for some large $\beta_2$. Together $\omega_{\beta_2}=\phi_0\circ c$ and $\omega_\beta=\omega_{\beta_2}\circ c_{\beta_2}^{-1}c_\beta$ for every $\beta\ge\beta_1$. Since $\beta_1>\beta_c$ is arbitrary, Theorem 3 is proved. $\square$
+
+**Symmetry.** The product of $Z=1-2n$ over a contractible loop of edges leaves $\psi_\beta^\Lambda$ invariant. It is a product of the operators of the four edges of single squares, which form a commuting group. Average $h_x$ over the subgroup of the squares in a finite box, and let the box grow. Conjugation with a product of $Z$ maps every algebra $A_X$ to itself, so the averages converge in norm and have the same tails. Every element $u$ of the group satisfies $u\Omega=\Omega$ and $uH_\beta u^*\ge\gamma(1-|\Omega\rangle\langle\Omega|)$. So the limits are positive and annihilate $\Omega$, and the bound on the gap holds for their sum on local vectors. The averaged Hamiltonian commutes with the loops, and so do $n_e$ and $A_e$. So $c_\beta$ can be chosen to commute with all contractible loops. We do not show this for the last step, from $\beta_2$ to the product state.
+
+# Reproducibility
+
+The program `circuits/check_entropy_gap.py` uses the Python standard library. It tests the summation in Lemma 3 for pairs of states of an open chain of seven qubits, prepared by random circuits, and the inequality $F_D(\sigma)\le2F_D(\bar\sigma)$ in the proof of Lemma 2 for a vacuum of six qubits. For the deformed toric code it compares the entropies of regions in a patch of 24 qubits, computed from the quantum state, with the Ising entropies of Lemma 8. It tests the bound on the total variation in Lemma 9 by enumeration for one vertex in a square of side three, with random fixed spins and boundary values. It computes $F_D$ for the deformed toric code in a finite box at $w=1$ for all five arcs. At $\beta=0.6$ the values lie between $0.0069$ and $0.0157$, at $\beta=1$ between $4.7\cdot10^{-5}$ and $1.3\cdot10^{-4}$. It computes $F_D$ exactly for the infinite toric codes in two and three dimensions and the X-cube model at $w=2,3$ and for the code of Haah at $w=2,\dots,6$, for all shapes. For the bent cluster states it uses one shape and $w\le12$. The program does not test the bound on the gap in Theorem 1, whose scales are out of reach of such computations.
+
+This work is dedicated to the public domain under **CC0 1.0 Universal**.

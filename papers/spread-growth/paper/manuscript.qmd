@@ -1,0 +1,277 @@
+---
+title: "A growth classification for quantum cellular automata on primitive fusion chains"
+author: "John Doe"
+date: 2026-12-28
+date-format: long
+license: CC0 1.0 Universal
+version: "1.0.0"
+collection-order: 15
+series-section: transport
+description: "Optimized spread of powers is bounded, logarithmic or linear. Idle ancillary systems preserve distinct classes but can change their growth rates."
+abstract: |
+  The spread of powers of a quantum cellular automaton on a primitive fusion chain, minimized over finite-depth circuit corrections, is bounded, logarithmic or linear. Bounded native spread is equivalent to finite order in the circuit quotient. We prove cancellation of idle primitive chains and classify the growth types after matrix amplification. A three-grade example has linear native growth and bounded spread after amplification by sizes depending on the exponent. The earlier six-grade free subgroup retains its linear lower bound with any idle primitive spectator.
+keywords:
+  - "quantum cellular automata"
+  - "spread growth"
+  - "locality"
+  - "stabilization"
+bibliography: [references.bib, collection.bib]
+csl: american-mathematical-society.csl
+link-citations: true
+reference-section-title: References
+format:
+  html:
+    toc: true
+    toc-depth: 3
+    number-sections: true
+    anchor-sections: true
+    html-math-method: mathml
+    theme: cosmo
+    css: paper.css
+    include-in-header: html-head.html
+    format-links: false
+  typst:
+    toc: true
+    number-sections: true
+    section-numbering: "1.1"
+    papersize: us-letter
+    margin:
+      x: 1in
+      y: 0.75in
+    fontsize: 10pt
+    mainfont: Gelasio
+    font-paths: fonts
+    keep-typ: true
+    pdf-standard: "1.7"
+---
+
+# Growth modulo circuits
+
+**Editions and artifacts** · [PDF](paper.pdf) · [Markdown](paper.md) · [Reproducibility package](../reproducibility/transport/index.html) · [Citation](CITATION.cff) · [Source package](../sources.zip) · [All papers](../index.html)
+
+The index of a quantum cellular automaton (QCA) captures its net dimensional transport [@GNVW2012; @JonesLim2024]. On fusion chains the same index can accompany logarithmic or linear spread growth [@DoeMembership; @DoeFreeKernel]. We classify the possible growth types, and ask which persist when an idle matrix chain is available.
+
+Fix a two-sided chain from a unitary fusion category $C$ and a site $X$ of dimension greater than one with all simples present in a common power. We call this condition primitivity. The spread is the least interval enlargement that accommodates the map and its inverse. A native circuit is a finite product of layers supported on disjoint intervals of uniformly bounded length in the given observable net. We optimize over exact circuit corrections. All ancillary identities are on the full auxiliary algebra.
+
+Write $s$ for optimized spread, and $σ$ for its minimum after adjoining an idle homogeneous matrix chain of arbitrary finite size. Both costs are symmetric and subadditive: for $σ$ pass to a common multiple of two realizing matrix sizes and tensor corrections with the additional identity factors. Tensor reordering is on-site.
+
+::: {.result}
+**Theorem 1 (growth).** For every bounded-spread automorphism $α$ of every primitive fusion chain, each of $s(\alpha^k)$ and $\sigma(\alpha^k)$ is bounded, of order $\log(1+k)$, or of order $k$. Native boundedness is equivalent to finite order modulo circuits. Stabilized boundedness allows infinite order. No intermediate power law occurs. The growth type of $s$ is unchanged by any one fixed matrix amplification.
+:::
+
+# Regular labels and uniform estimates
+
+We use DHR to denote the action on the category of localized Doplicher–Haag–Roberts bimodules. We recall the kernel calculation [@DoeJointKernel, Theorem 1]. Let $K=K_0(C)\otimes\mathbb Q$, $x=[X]$, and let $e$ project onto the nonzero primary part of $x$. Take $P$ large enough to kill the zero part and divisible by the orders of the roots of unity among nonzero spectral ratios. Put
+
+$$
+ t=x^P,\quad A=C_{eKe}(t),\quad O=A\cap K_0(C),\quad S=\bigcup_{j\ge0}t^{-j}O.
+$$
+
+In the unique tracial representation let $A_i$ be the left half factor ending at i and $B_j$ the image of the source left half factor ending at j. A safe pair has $j-i$ at least a positive bound on both spreads. Then $A_i\subseteq B_j$. The raw mixed leg is the standard inclusion bimodule $L^2(B_j)$ with left action restricted to $A_i$, transported to fixed base factors along the rows. Its class before support projection counts actual simple multiplicities. A marked link retains both identifications of the diagonal categories with $C$. It is regular if the mixed category is $C$ with ordinary left and right tensor actions. In that presentation a leg of class $w$ from i to j gives label $x^i ewe x^{-j}$. At equal cuts with identical factors the inclusion is the identity equivalence, and padding to a safe pair gives the same formula.
+
+By [@DoeJointKernel, Theorem 1], triviality of the braided action is equivalent to regularity. Up to reversing products according to orientation, the labels identify the DHR kernel as a group with the positive-dimension units of $S$ modulo $J$. Thus every such unit occurs, composition multiplies labels, and two maps in this kernel agree modulo circuits exactly when their labels agree modulo $J$. A class acting trivially on localized charges has a label $u\in S^\times$ of positive physical dimension. Its ambiguity $J$ consists of $e$ times the underlying classes of invertible center objects. The numerical index in the forward convention is $d(u)$. At gap $a$ at least the spread and at least one, an actual mixed object of class $y$ has supported class $eye=u g x^a$ for an underlying central invertible $g$. Conversely if $m$ is a positive multiple of $P$ and $x^m u,u^{-1}x^m$ are actual, staggered regrouping on blocks of length $2m$ realizes the label. Each interval expands by at most $2m-1$ sites on either side to reach its block boundaries and by at most $m$ more to reach the other grid. This gives spread at most $3m-1$.
+
+::: {.result}
+**Proposition 2 (individual classes).** The following estimates hold on the kernel of the DHR action, with multiplicative constants depending only on the chain.
+
+For the regular label $u$ put $\delta=d(u)>0$ and work in $A\otimes\mathbb R$ for scalar normalizations. Use the simple coefficient norm, and let $D$ be the least common positive denominator of $u$ and its corner inverse in the ambient simple basis. Set
+
+$$
+ M=\max(1,\|u/\delta\|,\|\delta u^{-1}\|).
+$$
+
+Then
+
+$$
+ 1+\sigma\asymp 1+\log M,\qquad
+ 1+s\asymp 1+\log M+|\log\delta|+\log D .
+$$
+
+:::
+
+Changes by central invertibles merely permute the coefficients. The result gives a locality interpretation of the rational denominators, the index, and the real size of the normalized class separately.
+
+## Proof of the uniform estimates
+
+At spread $R$ take gap $a=\max(1,R)$ and cuts $0,a$. After matrix amplification by $n$ the supported label of the raw leg $y$ is $eye=u g (nx)^a$ with $g$ an underlying central invertible. Its dimension is $\delta(nd(X))^a$. The coefficients of $y$ are nonnegative and bounded by this number. Divide by $\delta n^a$, project and multiply on the right by the supported inverse of $x$ to power a. This bounds the first normalized norm by $K_3 B^a$ independent of $n$. The inverse map bounds the other one. For native spread put $n$ equal to one. The two actual leg dimensions are at least one, giving $|\log\delta|\le a\log d(X)$. The fixed rational matrices of support projection and inverse multiplication have denominators at most exponential under powers. Since $y$ is integral this gives $\log D=O(a)$, also using the inverse map. This proves the lower bounds.
+
+Conversely the normalized inputs have dimension one. Perron convergence on the left and right as detailed in the cyclic calculation below makes $x^m u,u^{-1}x^m$ strictly positive once $m\ge C(1+\log M)$. Choose $m$ a multiple of $P$. For $σ$ choose $n$ clearing the denominators and realize both legs on the amplified chain with spread at most $3m-1$. The matching label proves circuit equivalence to the amplified original map.
+
+For native spread use the lattice $O$ and multiplier $t$ defined above. Both Du and $Du^{-1}$ belong to $O$. Their residues modulo $DO$ are eventually killed by multiplication by $t$ since both labels are in $S$. On the finite group O/$DO$ the ascending kernels of successive powers stabilize after at most $\lfloor\log_2|O/DO|\rfloor$ strict increases: each strict enlargement doubles the size, and one equality persists under inverse image. This is at most $\operatorname{rank}(O)\log_2 D$. Thus $O(1+\log D)$ steps suffice to make both legs integral. Choose $m$ a multiple of $P$ meeting both thresholds and use the same two-grid construction. This proves the estimates. In fact $|\log\delta|$ is redundant up to constants: whichever of $u$ and its inverse has smaller dimension has norm at least $1/D$ and normalized norm at most $M$.
+
+# Cancelling an idle chain
+
+::: {.result}
+**Theorem 3 (cancellation).** Let $X$ and $Y$ be primitive sites in unitary fusion categories $C$ and $\mathcal D$. Use native bounded-interval gates on each chain and on the combined chain, with no covariance restriction. Then
+
+$$
+ [\alpha]\longmapsto[\alpha\otimes\mathrm{id}_Y]
+$$
+
+is injective on the entire QCA group modulo finite-depth circuits. Joint gates can couple the chains. This includes adding any fixed finite-dimensional matrix ancilla at every site. It also implies cancellation for two isomorphisms with the same source and target by taking their relative automorphism.
+
+:::
+
+The argument uses charge reconstruction and regular labels [@DoeJointKernel]. It uses neither the arithmetic decision procedure nor a classification of all nonregular maps. It works for native circuits on the tensor product observable net. Enlarging the observable algebras, allowing arbitrary symmetry-breaking gates on a covering spin chain, or giving the ancillary chain nonidentity final dynamics is a different equivalence relation.
+
+## Proof
+
+The combined net has site $X\boxtimes Y$ in the Deligne product: interval endomorphism algebras are the spatial tensor products with the same interval, and these intervals are cofinal among pairs. The site is primitive because all sufficiently large powers in each factor have full support. A layer on the first chain extends to a layer on the product, so the map is well-defined.
+
+Suppose $\alpha\otimes\mathrm{id}$ is a circuit. Then $α$ acts trivially on DHR. Here is a way to see the last implication without assuming faithfulness of an action on simple labels. Exterior tensor product with the identity correspondence of the second chain is a fully faithful tensor functor on DHR. Localized frames extend by the unit. To see fullness, apply an intertwiner to an extended projective frame and expand against an extended frame in the target. The resulting coefficients commute with the entire second algebra by bimodularity. Its center is scalar by the exterior commutant argument (or simplicity), so slice maps put each coefficient in the first algebra tensored with the unit. These coefficients define the unique intertwiner downstairs by restriction. This works for the adjoint too. Tensoring commutes with transport by $\alpha\otimes\mathrm{id}$ on these modules by the formula on elementary vectors. Hence a monoidal trivialization upstairs descends by full faithfulness. Circuits act trivially by Jones, Theorem 3.4 [@JonesDHR2023].
+
+Now $α$ has a regular marked link. Write $x$ and $y$ for the site classes, $e$ and $e_y$ for their eventual support idempotents. Represent $α$ modulo circuits by the regular alternating construction with gap $m$ and leg classes $x^m u,u^{-1}x^m$ from the construction above. Choose $m$ sufficiently large and divisible by both the original and the combined periods, beyond the nilpotence thresholds of both sites and their product. On the idle chain take the same grid with both legs $Y^m$ and the literal block identifications. Its change of grid is the identity since the endpoints on both rows retain their actual coordinates. Tensor the constructions. The combined leg is $(x^m u)\otimes y^m$ and the support of the product is $e\otimes e_y$ by primary decomposition. To recover the label, take the frame module of the exposed leg, whose full left action is the advanced half factor. Restricting to the original half factor gives the leg itself [@DoeJointKernel, Proof of Theorem 1]. Multiplication by the supported inverse of $(x\otimes y)^m$ therefore gives $u\otimes e_y$.
+
+The circuit hypothesis forces $u\otimes e_y=(eg)\otimes(e_y h)$ for underlying invertibles $g$, $h$ admitting central lifts. Indeed an invertible simple of the product is a pair of invertibles, and restricting its half-braiding to either tensor factor yields the corresponding lift (the other invertible has scalar endomorphisms). Applying identity on the first ring and physical dimension on the second gives $u=eg$, since $d(e_y)=d(h)=1$. This is the trivial class downstairs. Conversely a downstairs circuit extends gate by gate. This proves cancellation.
+
+One can shorten the last step by using the actual staggered paths for $α$ and identity. Tensor the mixed legs on matched gaps. Regularity identifies their product presentation with the regular link by the frame computation. The periodic representative above avoids needing a separate tensor-product assertion for physical links.
+
+## A direct corollary for the earlier free group
+
+The two spread-two automorphisms in the free-group construction [@DoeFreeKernel] remain a free subgroup after any such extension. They remain invisible to index and DHR: the displayed regular labels tensor with $e_y$, and dimensions are unchanged. In particular no nonempty reduced word becomes a circuit with idle matrix ancillas, even allowing arbitrary local couplings to the ancillary sites in the product algebra. Abstract injectivity alone does not transfer a quantitative lower bound on spread.
+
+## Stabilizing by arbitrary matrix sizes
+
+For $Y=\mathbb C^n$ the category is Vec. Replacing $x$ by $nx$ keeps the same support and periodic algebra since conjugation is unchanged. The new coefficient ring is exactly $S[1/n]$: a power of $(nx)^P$ clears both n-denominators and old t-denominators, and conversely the new inverses belong to this localization. The ambiguity group $J$ is unchanged. Thus old classes persist, and new ones may appear. In the directed system under divisibility of matrix sizes the stable joint kernel is
+
+$$
+ \{a\in A^\times:d(a)=1\}/J.
+$$
+
+Indeed the union of the rings is the rational algebra A, and a single integer clears denominators of a rational class and its inverse simultaneously. Here stable refers to classes represented at some finite matrix size, compared after further idle extension. It differs from asking solely about the image of the original chain.
+
+**Sharp dichotomy.** In this directed limit completeness holds exactly when dimension is injective on $A$. If not, let $\epsilon$ be the central idempotent supporting the dimension character in $K$ and $f=e-\epsilon \ne0$. The elements $\epsilon+qf$, for positive rationals $q$, form a copy of the multiplicative group of positive rationals surviving $J$ by torsion-freeness. This is free abelian of countably infinite rank. If dimension is injective, its only unit over one is $e$. Equivalently the stable test is that $e$ equals $\epsilon$, since both $e$ and $\epsilon$ centralize $t$. This is a rational linear-algebra test requiring no half-braiding search.
+
+More strongly, whenever $e$ differs from $\epsilon$, **every** fixed matrix amplification of size $n\ge2$ already has an infinite cyclic hidden subgroup. Choose a positive integer $b$ with $bf\in O$. In $S[1/n]$ clear the n-primary part of $b$ (all prime factors dividing $n$), leaving a modulus coprime to $n$. Choose $k$ with $n^k\equiv1$ modulo that remainder. Then $\epsilon+n^k f$ and $\epsilon+n^{-k} f$ belong to $S[1/n]$ because each differs from $e$ by an allowed multiple of $bf$. This gives infinite order modulo $J$. For several prime divisors of $n$, the same argument gives independent directions, one per prime.
+
+For example the untwisted site $1+\Omega$ on $(\mathbb Z/2)^3$ is complete before adding a spectator. After adjoining a two-level idle site, all old classes still embed, while the enlarged system has hidden free rank seven by the commutative formula. These new classes are allowed to use the enlarged system nontrivially. This is consistent with cancellation.
+
+# Spread under matrix amplification
+
+## A bound independent of the spectator
+
+Suppose $x$ is central and rationally invertible. Consider a regular class with a dimension-one unit label $u$. Let a circuit correction on its product with *any* idle primitive chain of site $y$ have spread $R$. Use an actual mixed leg at gap $R$ (gap zero is allowed when both spreads vanish, since the half factors then coincide). The supported class after a change of regular identification is
+
+$$
+ (u g x^R)\otimes(e_y h y^R)
+$$
+
+with $g$, $h$ underlying central lifts and $e_y$ the eventual support of $y$. Applying identity on the first ring and dimension on the second kills the discarded part exactly: the projection is $1\otimes e_y$ and dimension sends $e_y$ to one. The resulting class must have nonnegative real coefficients, since the raw leg is an actual object. Divide by $d(y)^R$ and undo multiplication by $g$, which permutes the simple basis. Hence $x^R u$ is coefficientwise nonnegative. The same argument on the inverse gives nonnegativity of $x^R u^{-1}$. Without a spectator both are also integral. Equivalently for $R$ zero one can use the equal-cut standard equivalence directly in the regular presentation. Equal-cut labels agree with the definition by padding to a safe pair.
+
+On the six-grade chain $x=1+4\Omega$ the reflection representation sends $x$ to the identity, while the sum of coefficients of $x^R u$ is $25^R$. The triangle inequality for this orthogonal representation gives $25^R\ge\|\rho(u)\|$. Thus every real-matrix lower bound from the free-group paper [@DoeFreeKernel] survives arbitrary idle primitive spectators. In particular for a reduced word of length $\ell$ the same cone growth estimate gives
+
+$$
+ 25^R\ge(4\sqrt3-1)^{\ell+1}>5^{\ell+1}.
+$$
+
+The upper bound $2\ell$ survives by tensoring representatives. Both generators still have optimized spread two. For the commutator use the real reflection matrices of [@DoeFreeKernel]. Put $c=4\sqrt{3}$, and write $U$ and $L$ for the upper and lower unit shears with off-diagonal entry $c$. The two generators have matrices $UL$ and $U^{-1}L^{-1}$. Their commutator sends $(0,1)$ to $(-225888c,-221183)$ by direct multiplication using $c^2=48$. Its operator norm therefore exceeds $25^4$, so the optimized spread is between five and eight. Only nonnegativity of the real coefficients and their sum enter the norm bound. No integrality of spectator-reduced coefficients is required.
+
+## A fixed three-grade example with unbounded compression
+
+Use ordinary $\mathrm{Vec}_{C_3}$, generator $g$, $\Omega=1+g+g^2$, and $x=7+\Omega$. In the rational coordinates (augmentation, evaluation at $\zeta=e^{2\pi i/3}$) this is $(10,7)$. Put $\pi=3+\zeta$ of norm seven, so $\bar\pi=2-\zeta$. Write
+
+$$
+ u=(1,\pi/\bar\pi).
+$$
+
+The two primes are distinct since seven splits and the two reductions of $ζ$ modulo seven are 2 and 4. The second coordinate has complex modulus one. The integral group ring is the fiber product over $\mathbb F_3$ as in the prime cyclic calculation [@DoeHiddenArithmetic]. Both prime elements reduce to one modulo $1-\zeta$.
+
+For every $k\ge1$, $x^R u^{\pm k}$ is integral exactly when $R\ge k$: the second coordinates have prime valuations $R+k,R-k$ in one order or the other, and the residues match since 10 and 7 are one modulo three. For every $R\ge2$ their coefficients are strictly positive by inverse Fourier transformation, since $10^R>2\cdot7^R$. This gives explicit realizations and hence classes $α$ with label $u$, whose powers have labels $u^k$. No nonzero power is killed by $J$ since the prime valuations do not vanish. For the original chain every representative of $\alpha^k$ has spread at least $k$ by the actual-leg integrality argument. The elementary word bound is linear as well.
+
+Now append a matrix chain of dimension $n=7^k$ per site. With enlarged site $x'=nx$ both $(x')^2 u^{\pm k}$ are positive integral by the same computation. They multiply in either order to $(x')^4$. Use these legs with gap two and four-site blocks on the two offset grids. The resulting map has the label of $\alpha^k\otimes\mathrm{id}_n$, so differs by native circuits. Its spread in either direction is at most five: enlarging an interval to the containing source blocks costs at most three sites at each end, and covering those blocks by the opposite grid costs two more. Therefore
+
+$$
+ s(\alpha^k)\ge k,\qquad 1\le \sigma(\alpha^k)\le5 .
+$$
+
+For the lower stable bound, at $R=0$ nonnegative real coefficients of augmentation one whose Fourier value has modulus one must be supported at a single grade by strict convexity. The valuations exclude this.
+
+In particular an infinite cyclic subgroup has bounded stable spread even though its native spread grows linearly. No one fixed finite matrix size suffices for this collapse: for matrix size $n$ the actual leg still gives $(1+v_7(n))R\ge k$. Conversely for
+
+$$
+ R=\max\{2,\lceil k/(1+v_7(n))\rceil\}
+$$
+
+both legs $\big((nx)^R\big)u^{\pm k}$ are integral with matching residues and positive, giving spread at most $3R-1$. This is a dimension versus range tradeoff on a fixed physical chain. A bound of five for all $k$ requires at least $v_7(n)\ge\lceil k/5\rceil-1$. The example uses resources growing with $k$. It does not show compression to constant spread with one fixed ancilla.
+
+## General upper principle
+
+For central invertible $x$, if $x^R u$ and $x^R u^{-1}$ have nonnegative rational coefficients for some $R\ge1$, choose a matrix size $n$ clearing both sets of denominators. The same alternating construction gives stable spread at most $3R-1$. Conversely the first argument proves nonnegativity at the stable spread itself. Thus for positive thresholds the stable cost is controlled within a factor of three solely by real positivity, with the arithmetic obstruction removed. The minimizing threshold can be zero for permutation labels, so no factor estimate at zero is implied.
+
+All assertions here concern exact circuit correction with identity spectator dynamics. No approximation, initialization, measurement or disposal of ancillary degrees of freedom is used.
+
+# Spectral tests in the joint kernel
+
+Let $X$ be any primitive site, $u$ a dimension-one label in the DHR kernel, and $α$ a representative. On the rational supported corner $eKe$ let $U$ be left multiplication by $u$. It is invertible on this corner. The tests below can equally use any representative modulo $J$, since the ambiguity is commuting of finite order. The costs are optimized over native circuits on the original chain, or after a matrix amplification of arbitrary size depending on the power. All statements about bounded growth allow zero.
+
+| Condition, tested in order | Native spread of powers | Stable spread of powers |
+|---|---|---|
+| Some eigenvalue of $U$ has modulus different from one | linear | linear |
+| All moduli one, a nontrivial Jordan block, characteristic polynomial nonintegral | linear | logarithmic |
+| All moduli one, a nontrivial Jordan block, characteristic polynomial integral | logarithmic | logarithmic |
+| All moduli one, diagonalizable, characteristic polynomial nonintegral | linear | bounded |
+| All moduli one, diagonalizable, characteristic polynomial integral | bounded, finite order | bounded |
+
+Integral means coefficients in the ordinary integers. Logarithmic and linear mean upper and lower bounds by positive constant multiples of $\log(1+k)$ and $k$ respectively for large positive $k$. This covers singular and noncentral sites as well. No assertion of a universal comparison of the constants across sites is intended.
+
+## Archimedean lower bound
+
+Let $R$ be the spread of a circuit correction of the $k$th power after adding a matrix chain of dimension $n$. Use gap $a=\max(R,1)$ and cuts $0,a$. For a mixed leg of raw class $y$ one has on support
+
+$$
+ e y e = u^k g (nx)^a
+$$
+
+for one of finitely many central invertibles $g$, by the label calculation. Its physical dimension is $(n d(X))^a$. Thus $n^{-a}y$ is nonnegative and has norm bounded by a constant times $d(X)^a$ because simple dimensions are positive. Right multiplication by the supported inverse of $x$ to power a costs at most an exponential in a. Projection by $e$ and removal of $g$ are bounded linear maps. The same argument on the inverse gives
+
+$$
+ M_k=\max(1,\|u^k\|,\|u^{-k}\|)\le K_0 B^a
+$$
+
+for fixed $B>1$ independent of $n$. Use any fixed norm on the real algebra. The norm of a class and that of its left multiplication on the supported corner are comparable by finite dimensionality and evaluation at $e$. Jordan normal form now gives linear lower cost when some eigenvalue has modulus different from one. When all moduli are one and the largest block has size $b$, $M_k$ is comparable to $(1+k)^{b-1}$ by the binomial entries of a Jordan block. This gives the logarithmic lower bound for $b>1$.
+
+## Matching upper bound after amplification
+
+Choose $m$ a sufficiently large multiple of the fixed period $P$ from the primitive kernel proof. The two classes $x^m u^k$ and $u^{-k}x^m$ have positive coefficients once
+
+$$
+ m\ge K_1+K_2\log M_k.
+$$
+
+Indeed the normalized left and right fusion powers converge exponentially in operator norm to their Perron projections. Polynomial factors from smaller Jordan blocks can be absorbed by slightly increasing a decay ratio below one. The Perron projection of each input is fixed and strictly positive because its physical dimension is one. Raw and supported powers agree for these $m$. Enlarging to the next multiple costs a bounded amount.
+
+Both products of the two legs equal $x^{2m}$ because $u^k$ commutes with $x^m$. Clear their rational denominators by multiplying the site by a common matrix size $n$. The staggered construction with gap $m$ gives spread at most $3m-1$ on the enlarged chain and the required class by the regular label comparison. Thus stable cost is $O(1+\log M_k)$. In particular **uniformly bounded stable powers are exactly the semisimple unit-circle case**, with no integrality requirement.
+
+## Native denominators
+
+Suppose first that all eigenvalues have modulus one and the characteristic polynomial is integral. Its constant coefficient is then ±1. Cayley–Hamilton expresses every signed power of $u$ as an integral linear combination of a fixed finite list $e,u,\ldots,u^{r-1}$, where $r=\dim eKe$. These classes belong to $S$, so one fixed power of $t$ clears all of them into $O$. The positivity construction above now works without any ancillary system by imposing this one additional constant threshold on $m$. In the bounded case only finitely many powers are possible, since they lie in a fixed rational lattice in a bounded set. This proves finite order directly.
+
+Suppose instead that a characteristic coefficient has a prime denominator $ℓ$. Over a splitting field with the ℓ-adic absolute value, some eigenvalue has absolute value strictly greater than one. Otherwise all elementary symmetric functions have absolute value at most one by the ultrametric inequality. Consequently the maximum-entry ℓ-adic norm of $U^k$ is at least $|\lambda|_\ell^k$ by applying it to a corresponding eigenvector with maximum coordinate norm one. All changes between fixed rational bases and left multiplication cost constants. In the actual-leg calculation with n=1 the raw integral $y$ has ℓ-adic norm at most one in the simple basis independently of its size. The projections, the finite choices of $g$, and the supported inverse power of $x$ therefore give $\|U^k\|_\ell\le K_\ell B_\ell^a$ for fixed constants, taking $B_\ell>1$. This forces a linear native lower bound. The $k$th power of a fixed representative always supplies a linear upper bound by composition. The same argument works for any one fixed $n$ with constants depending on $n$.
+
+## Consequences and limits
+
+The result separates an arithmetic obstruction from spectral growth without assuming that the regular algebra is commutative. A finite-order central change of label has no effect: over a splitting field the central factor acts by roots of unity on its eigenspaces, preserving Jordan sizes and all absolute values, including the nonarchimedean ones. The characteristic polynomial test is equivalent to all roots being integral at all finite primes by the same symmetric-function argument.
+
+The five rows all occur. The identity supplies the finite row. The six-grade construction [@DoeMembership] supplies a hyperbolic word and an integral shear realizing the linear and logarithmic rows with matching native and stable rates. The three-grade example supplies linear versus bounded. For linear versus logarithmic take the product of its generator with the six-grade shear on the tensor product chain. Its label is the tensor product of the two regular labels by using the same sufficiently large gap in both constructions. The complex eigenvalues have modulus one and a nontrivial Jordan block persists on the tensor product with the augmentation factor. The nonintegral eigenvalue persists on the tensor product with the shear's augmentation factor by the same argument at the prime seven. Thus both lower bounds apply.
+
+A further consequence for any fixed spectator dimension $n$ is that the growth type agrees with the native column. The rate can change with $n$, while a change of growth type requires unbounded auxiliary dimensions. The statement concerns powers of one class, not general distortion of finitely generated subgroups.
+
+# Proof of Theorem 1 for arbitrary automorphisms
+
+The DHR image is finite. Charge reconstruction identifies the DHR category with the center as tensor categories. Under this identification the physical action is conjugate to center transport along the invertible mixed bimodule [@DoeJointKernel, Transport through the physical link]. Thus each bimodule equivalence class gives at most one action. It suffices to bound the number of invertible bimodule categories. For the latter view an invertible bimodule as an indecomposable module over $C\boxtimes C^{\mathrm{rev}}$. Fix a simple $w$. Every other simple occurs in $s w$ for some simple $s$ by indecomposability and rigidity. To bound the total number of simples, the action matrix $N_s$ has transpose $N_{\bar s}$ and $N_s^t N_s=N_{\bar s s}$ has spectral radius $d(s)^2$ by the common positive module dimension vector. Hence the squared norm of each column is at most $d(s)^2$, bounding its number of nonzero entries. Summing over $s$ gives the uniform bound by the global dimension of the acting category. The common vector can also be obtained by acting on $w$ with the formal regular element $\sum_s d(s)s$, which has full support by the same reachability argument. Apply Etingof–Nikshych–Ostrik, Corollary 2.35 [@ENO2005] at each bounded rank. Unitary equivalence is recovered by Reutter [@Reutter].
+
+Choose l positive killing the DHR action and let $u$ be the label of $\alpha^l$. For each residue $0\le j<l$ the two costs on $\alpha^{lk+j}$ differ from their values on $\alpha^{lk}$ by bounded amounts by symmetry and subadditivity. Thus it suffices to treat $u^k$.
+
+For stable spread apply the real Jordan argument to left multiplication by $u/\delta$ on the supported corner. A modulus different from one gives linear growth, a nontrivial Jordan block with all moduli one gives logarithmic growth, and a diagonalizable unit-circle spectrum gives bounded growth. For native spread $\delta\ne1$ already forces linear growth. At $\delta=1$ apply the preceding denominator and Jordan tests. In particular bounded native spread gives a fixed denominator bound and bounded real coefficients, hence finitely many possible powers and finite order. Conversely finite order immediately gives boundedness. At a fixed matrix size the rational label and $D$ do not change, and the constants in the estimates can depend on that size. This proves the theorem.
+
+## An operational consequence
+
+On a pure matrix chain, a shift by $k$ sites can have large numerical index and native spread while its normalized regular label is one. The stable estimate allows bounded spread. The physical mechanism is a large on-site auxiliary matrix algebra permitting the same index to be transported by a short-range shift of a single large factor. This illustrates why normalized real size rather than the raw index controls $σ$. The three-grade example above shows that the same separation can occur at index one with trivial braided action.
+
+The proof gives no efficiency guarantee for obtaining the regular label from a black-box local rule. Its scope is analytic classification of the cost after the label is known. It does not address approximate simulation or initialized ancillary states.
+
+# Reproducibility
+
+The program `transport/check_height.py` checks the real commutator estimate and tests stabilization of modular kernels over residue rings through modulus twelve. The program `transport/check_spread.py` checks the three-grade denominators, positivity bounds and product identities for powers through 100. The calculations use exact rational arithmetic.
+
+This work is dedicated to the public domain under **CC0 1.0 Universal**.

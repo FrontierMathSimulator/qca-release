@@ -1,0 +1,358 @@
+---
+title: "Completeness of the index and braided action at finite resolution"
+author: "John Doe"
+date: 2026-12-28
+date-format: long
+license: CC0 1.0 Universal
+version: "1.0.0"
+collection-order: 18
+series-section: circuits
+description: "At the scale of the gates, an automaton of a primitive fusion chain is a trace-norm limit of circuits exactly when its index is one and its braided action is trivial."
+abstract: |
+  We classify quantum cellular automata on fusion chains up to approximation by finite-depth circuits. Distances are measured in the norm of the unique trace, uniformly over contractions on intervals proportional to the gate length. For every unitary fusion category and every primitive site, an automaton is a limit of circuits in this sense exactly when its numerical index is one and its braided action is trivial. The approximating circuits have two layers and an error that is exponentially small in the gate length. Conversely, suppose that an automaton moves every contraction on intervals proportional to its spread by at most a small $\varepsilon$. Then its braided action is trivial and the logarithm of its index is $O(\varepsilon^2)$, with a constant independent of the spread. The proportional window is necessary: on intervals of fixed length the translation of a qubit chain is a limit of circuits. The same matching argument shows that charge imposes no constraint on state conversion beyond majorization when finite maximally mixed reservoirs are available.
+keywords:
+  - "fusion spin chains"
+  - "quantum cellular automata"
+  - "approximate circuits"
+  - "quantum dimensions"
+bibliography: [references.bib, collection.bib]
+csl: american-mathematical-society.csl
+link-citations: true
+reference-section-title: References
+format:
+  html:
+    toc: true
+    toc-depth: 3
+    number-sections: true
+    anchor-sections: true
+    html-math-method: mathml
+    theme: cosmo
+    css: paper.css
+    include-in-header: html-head.html
+    format-links: false
+  typst:
+    toc: true
+    number-sections: true
+    section-numbering: "1.1"
+    papersize: us-letter
+    margin:
+      x: 1in
+      y: 0.75in
+    fontsize: 10pt
+    mainfont: Gelasio
+    font-paths: fonts
+    keep-typ: true
+    pdf-standard: "1.7"
+---
+
+# Two invariants and their resolution
+
+**Editions and artifacts** · [PDF](paper.pdf) · [Markdown](paper.md) · [Reproducibility package](../reproducibility/circuits/index.html) · [Citation](CITATION.cff) · [Source package](../sources.zip) · [All papers](../index.html)
+
+A quantum cellular automaton on a fusion chain has a numerical index and a braided action. Jones and Lim ask whether the two classify automata modulo finite-depth circuits [@JonesLim2024, Question 6.1]. For exact equality the answer is negative on general sites. The joint kernel is a group of dimension-one units modulo central lifts [@DoeJointKernel, Theorem 1], and it can be infinite [@DoeIndexOne].
+
+We show that the answer is positive up to approximation when operators are tested on intervals proportional to the gate length. The classes in the joint kernel are limits of circuits in this sense, and nothing else is.
+
+## Setting
+
+Let $C$ be a unitary fusion category with simple objects $a$ of dimension $d_a$. Let $X$ be a primitive site: $\xi=d(X)>1$ and some power of $X$ contains every simple. For an interval $I$ of the chain put $A_I=\operatorname{End}(X^{|I|})$, with inclusions by tensoring identities. The chain has a unique normalized trace $\tau$. Write $\lVert A\rVert_2=\tau(A^*A)^{1/2}$ and let $\mathcal M$ be the tracial completion, a $\mathrm{II}_1$ factor. A contraction is an operator of operator norm at most one.
+
+An automaton is an automorphism of the chain that has bounded spread together with its inverse. A circuit is a finite product of layers of unitary conjugations on disjoint intervals. The index is a positive number and the braided action takes values in the braided autoequivalences of the Drinfeld center $Z(C)$ up to isomorphism. Both are homomorphisms and vanish on circuits [@JonesLim2024; @JonesDHR2023]. Automata preserve $\tau$.
+
+For automata $\alpha,\gamma$ and a length $L$ define
+
+$$
+ \rho_L(\alpha,\gamma)=\sup\{\lVert \alpha(A)-\gamma(A)\rVert_2:\ A\text{ a contraction supported on }L\text{ consecutive sites}\}.
+$$
+
+## Results
+
+::: {.result}
+**Theorem 1 (approximation).** Let $\alpha$ and $\alpha'$ have the same index and the same braided action. There are $\kappa<1$ and, for every large $m$, a two-layer circuit $c_m$ with gates on $O(m)$ sites, such that for every $K$ there is a constant $c$ with
+
+$$
+ \rho_{Km}(\alpha',c_m\alpha)\le c\,\kappa^m .
+$$
+
+:::
+
+::: {.result}
+**Theorem 2 (rigidity).** There are constants $K,R_0,c_0$ and $\varepsilon_0>0$, depending only on $C$ and $X$, with the following property. Let $\beta$ be an automaton such that $\beta$ and $\beta^{-1}$ have spread at most $R$, where $R\ge R_0$. If $\varepsilon=\rho_{KR}(\beta,\mathrm{id})\le\varepsilon_0$, then the braided action of $\beta$ is trivial and
+
+$$
+ |\log\operatorname{ind}(\beta)|\le c_0\,\varepsilon^2 .
+$$
+
+:::
+
+The constants do not depend on the spread, but the length of the test interval is proportional to it. Proposition 7 shows that this is necessary.
+
+The power of $\varepsilon$ is optimal. On the chain with site $\mathbb C^6$ the numbers $2^a/3^b$ come arbitrarily close to one. In blocks of $n$ sites, for any $n\ge\max(a,b)$, shift a factor $M_{2^a}$ to the right and a factor $M_{3^b}$ to the left. The index is $2^a/3^b$ up to orientation. Exchanging the two factors across each block boundary on a common subspace of dimension $\min(2^a,3^b)$, followed by a regrouping inside the blocks, is a circuit. It agrees with the shift outside a projection of trace $O(|\log(2^a/3^b)|)$ on a bounded number of blocks. So the composite of the shift with the inverse circuit has $\varepsilon^2=O(|\log\operatorname{ind}|)$.
+
+::: {.result}
+**Theorem 3 (completeness).** Let $\alpha,\alpha'$ be automata of a primitive fusion chain. The following are equivalent.
+
+1. They have the same index and the same braided action.
+2. There are circuits $c_m$ with gates on $O(m)$ sites and a bounded number of layers such that $\rho_{Km}(\alpha',c_m\alpha)\to0$ for every $K$.
+:::
+
+**Proof.** The first statement implies the second by Theorem 1, since $c_m$ does not depend on $K$. Assume the second. Put $\gamma=\alpha'\alpha^{-1}$ and $\beta_m=c_m^{-1}\gamma$. The spread of $\alpha^{-1}$ is fixed, circuits preserve $\lVert \cdot\rVert_2$, and hence $\rho_{Km}(\beta_m,\mathrm{id})\to0$ for every $K$. The spread of $\beta_m^{\pm1}$ is $O(m)$. By Theorem 2 the action of $\beta_m$ is trivial for large $m$ and its index tends to one. Both agree with those of $\gamma$, which do not depend on $m$. $\square$
+
+On a charge-complete site the two invariants are complete without approximation [@DoeStableClassification, Theorem 2]. Theorem 3 holds on every primitive site.
+
+The norm $\lVert \cdot\rVert_2$ is the average over the maximally mixed state. The approximating circuit differs from the automaton on a projection of exponentially small trace. It can differ by an amount of order one on particular vectors in that projection. For spin chains, Ranard, Walter and Witteveen prove robustness of the index in operator norm and round approximate automata to exact ones [@RanardWalterWitteveen; @RanardWalterWitteveen2026]. Theorem 2 is a tracial counterpart for fusion chains that also controls the braided action.
+
+# Proof of Theorem 1
+
+The automaton $\beta=\alpha'\alpha^{-1}$ has index one and trivial action. By [@DoeJointKernel, Theorem 1] its class is given by a unit $u$ of dimension one in the localized fusion ring, and $u$ commutes with $x^p$ for a fixed $p\ge1$, where $x=[X]$. For every large multiple $m$ of $p$ the class is realized by a regrouping with legs $Y,Z$ in $C$ satisfying
+
+$$
+ [Y]=x^mu,\qquad[Z]=u^{-1}x^m,\qquad Y\otimes Z\simeq X^{2m}\simeq Z\otimes Y .
+$$
+
+The regrouping $S_m$ identifies blocks $X^{2m}$ with $Y_i\otimes Z_i$ and regards the resulting word as blocks $Z_i\otimes Y_{i+1}\simeq X^{2m}$. A translation by $m$ sites normalizes the class to $u$ and is included in $S_m$. We first approximate $S_m$ by a circuit $T_m$ and then compare $S_m$ with $\beta$. Write $S=S_m$ and $T=T_m$.
+
+**Common part of the legs.** Put $V=X^m$. Then $d(Y)=d(Z)=d(V)=\xi^m$. By the Perron–Frobenius theorem the multiplicity vectors of $Y$, $Z$ and $V$ are $\xi^m$ times one positive vector plus $O(\lambda^m)$ with $\lambda<\xi$. So there are partial isometries $f:Y\to V$ and $f':Z\to V$ whose initial and final projections have trace at least $1-\delta$, where $\delta=O((\lambda/\xi)^m)$.
+
+**The circuit.** The complements of the initial and final projections of $f\otimes f'$ have equal classes, because $Y\otimes Z\simeq X^{2m}=V\otimes V$. So $f\otimes f'$ extends to a unitary $g:Y\otimes Z\to V\otimes V$. In the same way $f'\otimes f$ extends to a unitary $h:Z\otimes Y\to V\otimes V$. Apply $g$ on the blocks $Y_i\otimes Z_i$, regard the word $\cdots V\otimes V\cdots$ in the displaced blocks, and apply $h^{-1}$. This is a layer, a translation by $m$ sites and a second layer. The normalizing translation cancels the middle one, which leaves a two-layer circuit.
+
+**The error.** Let $A$ be a contraction on $w$ blocks. The word of $S(A)$ has $2w$ inner legs and two outer legs. Let $Q$ be the product of the initial projections on the inner legs and $P$ the product over all $2w+2$ legs. Then $\tau(1-Q)\le2w\delta$ and $\tau(1-P)\le(2w+2)\delta$. The map $T$ is given by $g$, regrouping and $h^{-1}$. Put $A'=QAQ$. The common translation does not affect the comparison. Write $G$ and $H$ for the products of $g$ and of $h$ over the blocks, and $F$ for the product of the partial isometries over all legs. On the initial projection $P$ both $G$, extended by $f'$ and $f$ on the outer legs, and $H$ agree with $F$. So
+
+$$
+ T(A')P=H^*\bigl(1\otimes GA'G^*\otimes1\bigr)F=H^*F(1\otimes A'\otimes1)P=S(A')P .
+$$
+
+Here $H^*F=P$ and $1\otimes A'\otimes1$ commutes with $P$. Finally $\lVert A-A'\rVert_2\le2(2w\delta)^{1/2}$, and $S$ and $T$ preserve $\lVert \cdot\rVert_2$. Therefore
+
+$$
+ \lVert S(A)-T(A)\rVert_2\le4(2w\delta)^{1/2}+2\bigl((2w+2)\delta\bigr)^{1/2}\le6\bigl((2w+2)\delta\bigr)^{1/2}.
+$$
+
+**Comparison with $\beta$.** The maps $\beta$ and $S_m$ have equal invariants, and their spreads are $O(m)$. By [@DoeMarkedCuts, Theorem B] there are layers $L_A,L_B$ with gates on $O(m)$ sites such that $L_A\beta=S_mL_B$. Put $c_m=L_A^{-1}T_mL_B$. Then
+
+$$
+ \lVert\beta(A)-c_m(A)\rVert_2=\lVert S_m(L_B(A))-T_m(L_B(A))\rVert_2 .
+$$
+
+If $A$ is a contraction on $Km+O(1)$ sites, then $L_B(A)$ is a contraction on $O(m)$ sites, and it meets a bounded number $w$ of blocks. So the right side is $O(\delta^{1/2})$. Apply this to $\alpha(A)$ in place of $A$. The circuit $c_m$ has four layers with gates on $O(m)$ sites. The elementary regrouping of [@DoeMarkedCuts] gives two layers with gates on $O(m)$ sites. For other values of $m$ use the circuit of the largest multiple of $p$ below $m$. This changes only the constants. $\square$
+
+# Decoupling
+
+Let $N=\operatorname{End}(X^{s}\otimes P)$ act on the left factors of $X^s\otimes P\otimes Q$, where $P=X^R$ and $Q$ is any object. Write $E_{N'}$ for the trace-preserving expectation onto the commutant of $N$ in $\operatorname{End}(X^s\otimes P\otimes Q)$. It is the average of $UzU^*$ over the unitary group of $N$. Let $E_Q$ be the expectation onto $\operatorname{End}(Q)$.
+
+::: {.result}
+**Lemma 4.** There are $c_1$ and $\kappa_1<1$, depending only on $C$ and $X$, such that for all $R$, $s$, $Q$ and all $z\in\operatorname{End}(P\otimes Q)$
+
+$$
+ \lVert E_{N'}(1\otimes z)-E_Q(z)\rVert_2\le c_1\kappa_1^s\lVert z\rVert_2 .
+$$
+
+:::
+
+**Proof.** Decompose $z$ by the charge $c$ exchanged between $P$ and $Q$. This writes $\operatorname{End}(P\otimes Q)$ as an orthogonal sum over simple $c$ of $\operatorname{Hom}(P,P\otimes c)\otimes\operatorname{Hom}(c\otimes Q,Q)$, and the averages act on the first factor only. Averages over nested algebras compose. The average over $\operatorname{End}(P)$ maps $\operatorname{Hom}(P,P\otimes c)$ to
+
+$$
+ V_c=\bigoplus_b\operatorname{Hom}(b,b\otimes c),
+$$
+
+a finite-dimensional space that does not depend on $R$ or $Q$. Adding one more site on the left and averaging gives a contraction $\Theta_n$ of $V_c$. It depends on the number $n$ of sites already present through the multiplicities of $X^n$, and it converges exponentially fast to the contraction $\Theta$ defined by the Perron weights.
+
+For $c=1$ an element of $V_1$ is a scalar for each charge $b$, and the averages converge exponentially to its trace. This gives $E_Q(z)$.
+
+Let $c\ne1$. We show that $\Theta$ has no eigenvalue of modulus one. Suppose $\Theta v=\mu v$ with $|\mu|=1$. Equality in the contraction means that $1_X\otimes v_b$ is already in the range of the average. So it restricts to $\mu v_a$ on every simple $a$ in $X\otimes b$. Iterate $k$ times, where $X^k$ contains every simple. Since $X^k$ contains the unit object, the choice $a=b$ gives $\mu^k=1$. Then $1_e\otimes v_b$ restricts to $v_a$ for every simple $e$ and every $a$ in $e\otimes b$. Hence $v$ is a natural transformation from the identity functor of $C$ to the functor $-\otimes c$ that commutes with left multiplication. Such transformations form $\operatorname{Hom}(1,c)=0$. So $v=0$.
+
+A power of $\Theta$ therefore has norm less than one, and so do the corresponding products of the $\Theta_n$ for large $n$. The remaining finite set of values of $n$ changes only $c_1$. $\square$
+
+Letting $s\to\infty$ shows that the commutant of a left half-chain in $\mathcal M$ is the algebra of the complementary sites. In particular $A_{\le-S}'\cap A_{\le0}''=A_{(-S,0]}$.
+
+# Nearby commutants
+
+Let $\beta$ be as in Theorem 2 and take $K=8$. It extends to $\mathcal M$. Put
+
+$$
+ B=A_{(-2R,0]},\qquad D=\beta(A_{\le-2R})'\cap A_{\le0}'' .
+$$
+
+Since $\beta(A_{\le-2R})$ contains $A_{\le-3R}$, the algebra $D$ is contained in $A_{(-3R,0]}$. The inclusion $\beta(A_{\le-2R})''\subset A_{\le0}''$ is the inclusion attached to a leg $Y$ in the bimodule category $M_\sigma$ of the action $\sigma$ of $\beta$ [@DoeMarkedCuts, Theorem A]. So $D\simeq\operatorname{End}(Y)$, and
+
+$$
+ \operatorname{ind}(\beta)^{\pm1}=d(Y)\,\xi^{-2R},
+$$
+
+where the sign depends on the orientation. The ratio of left and right dimension is multiplicative, is one on the simples of $C$, and is therefore constant on the simples of $M_\sigma$. So $\tau$ restricts to the normalized quantum trace of $\operatorname{End}(Y)$. The minimal projection of type $a$ has trace $d_a/d(Y)$ in $D$ and $d_a/\xi^{2R}$ in $B$.
+
+::: {.result}
+**Lemma 5.** For large $R$, every contraction in $D$ is within $4\varepsilon$ of $B$ in $\lVert \cdot\rVert_2$, and every contraction in $B$ is within $4\varepsilon$ of $D$.
+:::
+
+**Proof.** Put $N=A_{(-7R,-2R]}$. Let $y\in D$ be a contraction. For unitary $U\in N$ it commutes with $\beta(U)$, so $\lVert [y,U]\rVert_2\le2\varepsilon$. Averaging gives $\lVert y-E_{N'}(y)\rVert_2\le2\varepsilon$. Let $z=y-E_B(y)$. Since $B$ commutes with $N$, also $\lVert z-E_{N'}(z)\rVert_2\le2\varepsilon$. Lemma 4 applies with $P$ on the sites $(-3R,-2R]$, $Q$ on $(-2R,0]$ and $s=4R$. It gives $\lVert E_{N'}(z)\rVert_2\le\frac12\lVert z\rVert_2$ for large $R$. So $\lVert z\rVert_2\le4\varepsilon$.
+
+Let $y\in B$ be a contraction. It commutes with $N$, so $\lVert [y,\beta(U)]\rVert_2\le2\varepsilon$ for unitary $U\in N$. Hence $y'=\beta^{-1}(y)$ satisfies $\lVert [y',U]\rVert_2\le2\varepsilon$. It is supported on $(-3R,R]$. The same argument, with $Q$ on $(-2R,R]$, shows that $y'$ is within $4\varepsilon$ of its expectation onto the commutant of $A_{\le-2R}$. Apply $\beta$. Then $y$ is within $4\varepsilon$ of its expectation onto the commutant of $\beta(A_{\le-2R})$. This expectation is a limit of averages over unitaries of $\beta(A_{\le-2R})\subset A_{\le0}$, so it stays in $A_{\le0}''$ and lies in $D$. $\square$
+
+# Comparison of sizes
+
+::: {.result}
+**Lemma 6.** Let $\mathcal P,\mathcal Q$ be finite-dimensional unital subalgebras of a $\mathrm{II}_1$ factor $\mathcal M$ such that every contraction of $\mathcal P$ is within $\eta$ of $\mathcal Q$ in $\lVert \cdot\rVert_2$. Let $z_a$ and $e_a$ be the central and a minimal projection of the block $a$ of $\mathcal P$, and let $f_b$ be a minimal projection of the block $b$ of $\mathcal Q$. There are integers $g_{ab}\ge0$ with
+
+$$
+ \sum_a\tau(z_a)\Bigl|1-\sum_bg_{ab}\frac{\tau(f_b)}{\tau(e_a)}\Bigr|\le99\,\eta^2 .
+$$
+
+:::
+
+**Proof.** Let $e$ be the projection of $L^2(\mathcal M)$ onto $L^2(\mathcal Q)$ and let $\operatorname{Tr}$ be the trace on the basic construction $\langle\mathcal M,e\rangle$ with $\operatorname{Tr}(yez)=\tau(yz)$. For unitary $U\in\mathcal P$
+
+$$
+ \lVert UeU^*-e\rVert_{2,\operatorname{Tr}}^2=2\lVert U-E_{\mathcal Q}(U)\rVert_2^2\le2\eta^2 .
+$$
+
+The average $h$ of $UeU^*$ over the unitary group of $\mathcal P$ lies in $\mathcal P'\cap\langle\mathcal M,e\rangle$. It satisfies $0\le h\le1$, $\operatorname{Tr}h=1$ and $\lVert h-e\rVert_2\le\sqrt2\,\eta$. Let $k$ be the spectral projection of $h$ for $[\frac12,1]$. On $[0,1]$ the indicator of $[\frac12,1]$ differs from $t$ by at most $2t(1-t)$, and $\lVert h-h^2\rVert_2\le3\lVert h-e\rVert_2$. So $\lVert k-e\rVert_2\le7\sqrt2\,\eta$.
+
+The range of $k$ is a $\mathcal P$–$\mathcal Q$ bimodule of finite trace. Let $g_{ab}$ be the multiplicity in it of the irreducible bimodule of type $(a,b)$. If the block $a$ has size $m_a$, then
+
+$$
+ \operatorname{Tr}(z_ak)=\sum_bg_{ab}m_a\tau(f_b),\qquad\operatorname{Tr}(z_ae)=\tau(z_a)=m_a\tau(e_a).
+$$
+
+Put $q_a=z_ak$ and $s_a=z_aez_a$. The first is a projection and $0\le s_a\le1$. From $\operatorname{Tr}(q_as_a)\le\min(\operatorname{Tr}q_a,\operatorname{Tr}s_a)$ we get
+
+$$
+ |\operatorname{Tr}q_a-\operatorname{Tr}s_a|\le\lVert q_a-s_a\rVert_2^2+\operatorname{Tr}(s_a-s_a^2).
+$$
+
+The sum over $a$ of the first terms is at most $\lVert k-e\rVert_2^2\le98\,\eta^2$, since $q_a-s_a=z_a(k-e)z_a$. The second term equals $\lVert z_a-E_{\mathcal Q}(z_a)\rVert_2^2$. The sum of these terms is the average of $\lVert U-E_{\mathcal Q}(U)\rVert_2^2$ over the unitaries $U=\sum_a\theta_az_a$ with independent uniform phases $\theta_a$. So it is at most $\eta^2$. $\square$
+
+The estimate has no factor depending on the dimensions of the algebras. This is why Theorem 2 holds uniformly in the spread.
+
+# Proof of Theorem 2
+
+## Strings
+
+Let $z$ be a simple object of $Z(C)$. Take ends $P=Q=X^{2R}$ and a middle interval $S=X^{4R}$. For $f\in\operatorname{Hom}(P,P\otimes z)$ and $g\in\operatorname{Hom}(z\otimes Q,Q)$ let $T_z(f,g)\in\operatorname{End}(P\otimes S\otimes Q)$ create $z$ from $P$ by $f$, carry it across $S$ by its half-braiding and absorb it in $Q$ by $g$. It commutes with $\operatorname{End}(S)$, and $\lVert T_z(f,g)\rVert \le\lVert f\rVert \,\lVert g\rVert$.
+
+**Orthogonality.** In $\tau(T_z(f,g)^*T_w(f',g'))$ the partial trace over $P$ gives an element $\phi$ of $\operatorname{Hom}_C(w,z)$, and the partial trace over $Q$ gives an element of $\operatorname{Hom}_C(z,w)$. The trace over $S$ replaces $\phi$ by its average $\Phi^{4R}(\phi)$. Here $\Phi$ conjugates by the half-braidings of $z$ and $w$ with $X$ and takes the normalized partial trace over $X$. It is a contraction, and the average over $X^s$ is its power $\Phi^s$ because half-braidings are multiplicative. As in Lemma 4, an eigenvector of modulus one commutes with the half-braidings with every simple object. So it lies in $\operatorname{Hom}_{Z(C)}(w,z)$. So on $\operatorname{Hom}(P,P\otimes z)\otimes\operatorname{Hom}(z\otimes Q,Q)$ the Gram form of the strings is a constant times the product form, up to an operator error $c_2\kappa_2^R$. The error is a sum of boundedly many products of bounded operators on the two factors, multiplied by the decaying part of $\Phi^{4R}$. Strings of different type are orthogonal up to the same error.
+
+**Frames.** The class of $P\otimes z$ is close to $d(z)[P]$ in relative size, by the Perron–Frobenius theorem. So there are partial isometries $f_1,\dots,f_k$ in $\operatorname{Hom}(P,P\otimes z)$, with $k\le d(z)+2$ and initial projections of trace bounded below, such that
+
+$$
+ \sum_if_if_i^*\ge1_{P\otimes z}.
+$$
+
+There are similar partial isometries for the right ends.
+
+## The action fixes every charge
+
+The action is defined by the transport of charge bimodules [@JonesDHR2023; @DoeJointKernel, Proposition 2]. The string $T_z(f,g)$ is the algebra-valued inner product of two localized vectors in the bimodule of $z$, one supported in $P$ and given by $f$, the other supported in $Q$ and given by $g^*$. Transport by $\beta$ preserves inner products and enlarges supports by $R$. So $\beta(T_z(f,g))$ is a string $T_{\sigma(z)}(L_zf,R_zg)$ with enlarged ends. If $\sigma(z)\not\simeq z$ then the two strings are orthogonal up to the error above and have equal norm. For a member $f$ of a frame and a similar $g$ the norm $\lVert T_z(f,g)\rVert_2$ is bounded below. This contradicts $\lVert \beta(T_z)-T_z\rVert_2\le\varepsilon$ for small $\varepsilon$ and large $R$. So $\sigma$ fixes every simple object of $Z(C)$.
+
+## The tensor structure is trivial
+
+An autoequivalence that fixes every simple object need not be isomorphic to the identity. We exclude this possibility as follows. Choose isomorphisms $\sigma(z)\simeq z$. They can be taken unitary and are unique up to a phase. Fix one $g$ for each $z$ with $\lVert T_z(f,g)\rVert_2$ bounded below for the members $f$ of the frame, and use it to fix the phase. By the product form of the inner product and $\lVert \beta(T_z)-T_z\rVert_2\le\varepsilon$ the phase can be chosen so that
+
+$$
+ \lVert L_zf-f\rVert_2\le c_3\varepsilon
+$$
+
+for all contractions $f$ in $\operatorname{Hom}(P,P\otimes z)$. The same holds for the summands of $z\otimes w$ by decomposition. Let $J_{z,w}$ be the unitary tensor structure of $\sigma$ in these identifications. It is an endomorphism of $z\otimes w$ in $Z(C)$. Multiplication of left ends gives
+
+$$
+ L_{zw}\bigl((f\otimes1)f'\bigr)=J_{z,w}\,(L_zf\otimes1)L_wf' .
+$$
+
+Therefore $\lVert (J_{z,w}-1)(f_i\otimes1)f'_j\rVert_2\le c_4\varepsilon$ for frames $f_i$ for $z$ and $f'_j$ for $w$. The frame inequalities give
+
+$$
+ \sum_{i,j}(f_i\otimes1)f'_jf_j'^*(f_i^*\otimes1)\ge1_{P\otimes z\otimes w}.
+$$
+
+Hence $\lVert J_{z,w}-1\rVert \le c_5\varepsilon$ for all simple $z,w$.
+
+The unitary tensor structures on the identity functor of $Z(C)$ form a compact set, on which the compact group of phase choices acts. By Ocneanu rigidity there are finitely many tensor structures up to equivalence [@ENO2005, Theorem 2.31]. An equivalence between two unitary structures is a nonzero scalar on each simple object, and its polar part is again an equivalence. So there are finitely many orbits. They are closed, so the orbit of the trivial structure is open. For $\varepsilon\le\varepsilon_0$ it contains $J$. So $\sigma$ is isomorphic to the identity.
+
+## The index
+
+Now $M_\sigma=C$ and $Y$ is an object of $C$. Put $r=d(Y)\xi^{-2R}$. Then $Y\simeq Y_0\otimes X^R$, where $Y_0$ is the leg of the inclusion $\beta(A_{\le-2R})''\subset A_{\le-R}''$. The relative weight of the unit object in $b\otimes X^R$ tends to $(\sum_ad_a^2)^{-1}$ uniformly in the simple object $b$. So the block of the unit object in $D$ has trace at least a constant $c_6>0$ for large $R$. The same holds in $B$.
+
+Apply Lemma 6 with $\mathcal P=D$, $\mathcal Q=B$ and $\eta=4\varepsilon$. The term of the unit object gives
+
+$$
+ \Bigl|1-r\sum_bg_{1b}d_b\Bigr|\le1584\,\varepsilon^2/c_6 .
+$$
+
+For small $\varepsilon$ the sum is not zero. Since the $g_{1b}$ are integers and $d_b\ge1$, the sum is at least one. So $r\le1+1584\,\varepsilon^2/c_6$. Exchanging $D$ and $B$ gives $r^{-1}\le1+1584\,\varepsilon^2/c_6$. This proves Theorem 2. $\square$
+
+# Examples
+
+## Two Fibonacci layers
+
+Let $a,b$ generate two Fibonacci categories. The counterflow of $a$ against $b$ has label $u=ab^{-1}$, index one and trivial action. The weight of the part of $X^mu$ not matched in $X^m$ is $\delta_m$. It decays by the factor $\kappa$ per site given by the ratio of the second character value of $x$ to $\xi$.
+
+| site | $\kappa$ | exact class |
+|---|---|---|
+| $ab$ | $0.3820$ | not a circuit |
+| $1+a+b$ | $0.4721$ | not a circuit |
+| $1+a+b+ab$ | $0.1459$ | not a circuit |
+| $1+ab$ | $0$ | circuit |
+
+For $1+a+b$ the unmatched weight is below $10^{-6}$ at $m=20$. The site $1+ab$ is charge-complete.
+
+## A chain with parity
+
+Let $C=\operatorname{Rep}(\mathbb Z_2)$ with odd object $s$, and let the site be $\mathbb C^4$ with parities $(+,+,+,-)$. Then $x=3+s$ has the character values $(4,2)$. Let $u$ be the element with character values $(1,2)$. For $m\ge2$ the classes $x^mu$ and $x^mu^{-1}$ have the values $(4^m,2^{m+1})$ and $(4^m,2^{m-1})$. They are nonnegative and integral, so $u$ is a unit of dimension one. For $m=2$ the legs are
+
+$$
+ [Y]=12+4s,\qquad[Z]=9+7s,\qquad x^2=10+6s .
+$$
+
+The central lifts are $1$ and $s$, with values $(1,\pm1)$. So $u$ has infinite order modulo central lifts. The corresponding automaton preserves parity, has index one and trivial action, and none of its nonzero powers is a circuit of parity-preserving gates. The unmatched weights of $Y$ and $Z$ against $X^m$ are $2^{-(m+1)}$ and $2^{-(m+2)}$. By Theorem 1 the automaton is a limit of parity-preserving circuits with error $O(2^{-m/2})$.
+
+## Necessity of the proportional window
+
+::: {.result}
+**Proposition 7.** On the qubit chain there are automata $\beta_k$ of index two such that $\rho_L(\beta_k,\mathrm{id})\to0$ and $\rho_L(\beta_k^{-1},\mathrm{id})\to0$ for every fixed $L$. The translation $t$ by one site is a limit of circuits $c_k$ in the sense that $\rho_L(t,c_k)\to0$ for every fixed $L$.
+:::
+
+**Proof.** Cut the chain into blocks of $5^k$ qubits. Concatenate the five-qubit code [@LaflammeMiquelPazZurek] $k$ times, with correction of the error of least weight at each level. This writes the algebra of a block as $M_2\otimes N$, where $M_2$ acts on the decoded logical qubit and $N$ on the syndromes. Let $\beta_k$ shift every factor $M_2$ one block to the right and fix every $N$. Its index is two for the orientation in which $t$ has index two.
+
+A Pauli operator $P$ permutes the syndromes and applies to the logical qubits a Pauli operator that depends on the syndromes. The parts with trivial logical operator are fixed by $\beta_k$. The other parts are moved to orthogonal operators. So $\lVert\beta_k(P)-P\rVert_2^2$ is twice the probability, for uniform syndromes, that the logical operator is nontrivial. In one step of the code, each Pauli operator on one site gives a nontrivial logical operator for exactly $12$ of the $16$ syndromes. The syndromes of different levels are independent. So the probability is $(3/4)^k$ for one site.
+
+Let $P$ be supported on $L$ sites. After a number of levels depending only on $L$ it acts on at most two adjacent logical qubits. As long as these lie in different blocks, each stays nontrivial with probability $3/4$ per level. Once they lie in one block, a single logical qubit remains. So the probability is at most $c_L(3/4)^k$. A contraction on $L$ sites is a combination of $4^L$ Pauli operators with coefficients of modulus at most one. Hence $\rho_L(\beta_k,\mathrm{id})\le 4^L(2c_L)^{1/2}(3/4)^{k/2}$. The same argument applies to $\beta_k^{-1}$.
+
+Put $c_k=t\beta_k^{-1}$. It has index one and is a circuit [@GNVW2012]. Since $t$ preserves $\lVert\cdot\rVert_2$, we have $\rho_L(t,c_k)=\rho_L(\mathrm{id},\beta_k^{-1})\to0$. $\square$
+
+The spread of $\beta_k$ is of order $5^k$. By Theorem 2 the logical operators of the blocks are detected on intervals proportional to this length.
+
+# Reservoirs
+
+The unmatched part of Theorem 1 disappears when the charge supply is complete. This gives a conversion law for states.
+
+Let $Y$ be an object. A state on $Y$ is a positive element of $\operatorname{End}(Y)$ of quantum trace one. It has minimal projections of types $a_i$ and eigenvalues $p_i$ with $\sum_ip_id_{a_i}=1$. Consider the following operations: adjoin an object $W$ in its maximally mixed state, apply a unitary $Y\otimes W\simeq Y'\otimes W'$ in $C$, and discard $W'$.
+
+::: {.result}
+**Theorem 8.** A state on $Y$ with data $(a_i,p_i)$ can be converted, to arbitrary accuracy, to a state on $Y'$ with data $(b_j,q_j)$ exactly when there is a matrix $t_{ij}\ge0$ with
+
+$$
+ \sum_jt_{ij}=\frac{d_{a_i}}{d(Y)},\qquad\sum_it_{ij}=\frac{d_{b_j}}{d(Y')},\qquad\sum_id(Y)\,p_i\,t_{ij}=q_jd_{b_j}.
+$$
+
+Equivalently, the first state majorizes the second with respect to the normalized quantum traces.
+:::
+
+**Proof.** The operation is a positive map that preserves the quantum trace and sends the maximally mixed state to the maximally mixed state. Its matrix between the minimal projections gives $t_{ij}$, and the set of such matrices is compact. This proves necessity.
+
+For sufficiency let $F$ be the real field generated by the dimensions. The first two conditions are linear with coefficients in $F$, so $t$ is a limit of nonnegative solutions with entries in $F$. Fix such a solution. By [@DoeStableClassification, Theorem 1] the dimension component $pK$ of the fusion algebra is isomorphic to $F$ by dimension. The class in $pK$ of dimension $\ell\,t_{ij}/d_{b_j}$ is a nonnegative integral class for a common $\ell\in F$ that is sufficiently divisible and dominant at the given real embedding. Let $W_{ij}$ be an object with this class. The sum $W'=\sum_iW_{ij}$ does not depend on $j$. Let $W$ have the class in $pK$ of dimension $\ell/d(Y)$, enlarging $\ell$ if necessary. Elements $a$ of the fusion ring act on $pK$ through $d_a$, so
+
+$$
+ a_i\otimes W\simeq\bigoplus_jb_j\otimes W_{ij}.
+$$
+
+These isomorphisms define a unitary $Y\otimes W\simeq Y'\otimes W'$. Discarding $W'$ leaves the state on $Y'$ whose eigenvalue on $b_j$ is determined by the third condition. $\square$
+
+Convertibility under majorization in semifinite von Neumann algebras is treated in [@CrannKribsLeveneTodorov]. Theorem 8 realizes the conversions with finite reservoirs of integral multiplicity.
+
+Beyond majorization with respect to the quantum trace, charge is therefore not a separate resource. If $d_a=d_b$ then $a\otimes W\simeq b\otimes W$ for a charge-complete $W$. The maximally mixed state of $a\otimes W$ is carried to that of $b\otimes W$, and the reservoir returns to its initial state exactly. The smallest example is $W=1+ab$ for two Fibonacci charges.
+
+# Reproducibility
+
+The program `circuits/check_resolution.py` uses the Python standard library. It verifies in integer arithmetic that the Fibonacci classes in the table differ at every length up to forty, or agree for $1+ab$, and it computes the decay factors. For Lemma 4 it averages the projection on the last two strands of a Fibonacci path space and finds the decay factor $\varphi^{-2}$ per strand. For the chain with parity it verifies the classes of the legs, including the comparison modulo central lifts, and the unmatched weights for $2\le m\le5$. It constructs the regrouping and the two-layer circuit as explicit maps and evaluates their distance on test unitaries, exactly for $m=2$ and on sampled basis vectors for $3\le m\le5$. It verifies the count $12$ of $16$ for all fifteen Pauli operators on one site of the five-qubit code. It constructs three hundred reservoir conversions with exact fusion identities and evaluates the output states by the formula of Theorem 8. The theorems are proved by the arguments above.
+
+This work is dedicated to the public domain under **CC0 1.0 Universal**.

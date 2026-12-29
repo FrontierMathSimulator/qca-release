@@ -1,0 +1,24 @@
+cff-version: 1.2.0
+message: Please cite the article in preferred-citation.
+title: A growth classification for quantum cellular automata on primitive fusion chains Reproducibility Package
+type: software
+authors:
+  - family-names: Doe
+    given-names: John
+version: 1.0.0
+date-released: 2026-12-28
+license: CC0-1.0
+abstract: Optimized spread of powers is bounded, logarithmic or linear. Idle ancillary systems preserve distinct classes but can change their growth rates.
+keywords:
+  - quantum cellular automata
+  - spread growth
+  - locality
+  - stabilization
+preferred-citation:
+  type: article
+  authors:
+    - family-names: Doe
+      given-names: John
+  title: A growth classification for quantum cellular automata on primitive fusion chains
+  date-published: 2026-12-28
+  abstract: Optimized spread of powers is bounded, logarithmic or linear. Idle ancillary systems preserve distinct classes but can change their growth rates.

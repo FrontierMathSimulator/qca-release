@@ -1,0 +1,24 @@
+cff-version: 1.2.0
+message: Please cite the article in preferred-citation.
+title: Local probes do not separate quantum cellular automata of unknown range from circuits Reproducibility Package
+type: software
+authors:
+  - family-names: Doe
+    given-names: John
+version: 1.0.0
+date-released: 2026-12-28
+license: CC0-1.0
+abstract: For every quantum cellular automaton in any dimension there are circuits that follow it for any fixed number of steps on all small windows and all states with decaying correlations.
+keywords:
+  - quantum cellular automata
+  - finite-depth circuits
+  - index theory
+  - topological phases of dynamics
+preferred-citation:
+  type: article
+  authors:
+    - family-names: Doe
+      given-names: John
+  title: Local probes do not separate quantum cellular automata of unknown range from circuits
+  date-published: 2026-12-28
+  abstract: For every quantum cellular automaton in any dimension there are circuits that follow it for any fixed number of steps on all small windows and all states with decaying correlations.

@@ -1,0 +1,25 @@
+cff-version: 1.2.0
+message: Please cite the article in preferred-citation.
+title: The range cost of a chiral fermion translation Reproducibility Package
+type: software
+authors:
+  - family-names: Doe
+    given-names: John
+version: 1.0.0
+date-released: 2026-12-28
+license: CC0-1.0
+abstract: Circuits approximate the translation of a fermion chain at a sharp cost in range, with rapidly decreasing error away from one momentum, and never reproduce its charge transfer.
+keywords:
+  - chiral fermions
+  - fermion doubling
+  - Floquet systems
+  - quantum cellular automata
+  - lattice gauge theory
+preferred-citation:
+  type: article
+  authors:
+    - family-names: Doe
+      given-names: John
+  title: The range cost of a chiral fermion translation
+  date-published: 2026-12-28
+  abstract: Circuits approximate the translation of a fermion chain at a sharp cost in range, with rapidly decreasing error away from one momentum, and never reproduce its charge transfer.

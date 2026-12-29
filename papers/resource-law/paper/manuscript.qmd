@@ -1,0 +1,329 @@
+---
+title: "A dimension–range tradeoff for quantum cellular automata on fusion chains"
+author: "John Doe"
+date: 2026-12-28
+date-format: long
+license: CC0 1.0 Universal
+version: "1.0.0"
+collection-order: 16
+series-section: transport
+description: "A uniform resource law relates ancillary dimension to optimized range. Two idle systems of equal dimension can have different effects on transport."
+abstract: |
+  For an automorphism of a fixed primitive fusion chain let $s$ be native spread modulo circuits and $\sigma$ the minimum after adjoining idle matrix systems of arbitrary size. Under the half-chain and regrouping hypotheses of the marked-cut theorem, with auxiliary dimension at most $N$ per site, one plus the minimum spread is comparable to $1+\sigma+s/(1+\log N)$ with constants depending only on the chain. We prove prime-sensitive bounds for prescribed dimensions, obtain an exact formula on matrix chains and compare arbitrary idle fusion chains. Two families of equal dimension give bounded and linear costs for the same powers.
+keywords:
+  - "quantum cellular automata"
+  - "ancillary dimension"
+  - "locality"
+  - "fusion chains"
+bibliography: [references.bib, collection.bib]
+csl: american-mathematical-society.csl
+link-citations: true
+reference-section-title: References
+format:
+  html:
+    toc: true
+    toc-depth: 3
+    number-sections: true
+    anchor-sections: true
+    html-math-method: mathml
+    theme: cosmo
+    css: paper.css
+    include-in-header: html-head.html
+    format-links: false
+  typst:
+    toc: true
+    number-sections: true
+    section-numbering: "1.1"
+    papersize: us-letter
+    margin:
+      x: 1in
+      y: 0.75in
+    fontsize: 10pt
+    mainfont: Gelasio
+    font-paths: fonts
+    keep-typ: true
+    pdf-standard: "1.7"
+---
+
+# Dimension and range
+
+**Editions and artifacts** · [PDF](paper.pdf) · [Markdown](paper.md) · [Reproducibility package](../reproducibility/transport/index.html) · [Citation](CITATION.cff) · [Source package](../sources.zip) · [All papers](../index.html)
+
+How much local auxiliary space is needed to shorten the range of a quantum cellular automaton? Optimizing without a size restriction can turn linear spread growth into bounded spread [@DoeSpreadGrowth]. We determine the interpolation between the native and unrestricted costs and show why prescribing an exact dimension gives a different problem.
+
+Fix a site $X$ of physical dimension greater than one in a unitary fusion category $C$. Primitivity means some power contains every simple. We assume this throughout. The algebra of an interval of length $m$ is $\operatorname{End}(X^m)$ with the inclusions given by padding. A circuit is a finite product of layers of local unitary gates on disjoint intervals of uniformly bounded size. Use the two-sided chain and native finite-depth circuits, allowing both gate size and depth to vary between circuits. A quantum cellular automaton (QCA) is an automorphism $\alpha$ with finite spread, the least integer $R\ge0$ such that for every interval $(i,j]$,
+
+$$
+ \alpha^{\pm1}(\mathcal A((i,j]))\subseteq\mathcal A((i-R,j+R]).
+$$
+
+Write $r_n(\alpha)$ for the minimum spread in the circuit class of $\alpha\otimes\mathrm{id}$ on adding one matrix algebra $M_n$ at every site. Gates may couple the systems, with equality on the full enlarged algebra. The ancillary dimension is $n$ per site, so its algebra dimension is $n^2$. Put
+
+$$
+ s=r_1,\qquad S_N=\min_{1\le n\le N}r_n,\qquad
+ \sigma=\min_{n\ge1}r_n .
+$$
+
+All minima exist by well-ordering. There is no initialized-state convention, approximation, or disposal. This is a range cost modulo circuits, not a bound on the work performed by the correcting circuit.
+
+::: {.result}
+**Theorem 1 (dimension budget).** Under the physical marked-cut inputs below, uniformly for every bounded-spread automorphism $α$ and integer budget $N\ge1$,
+
+$$
+ 1+S_N\ \asymp_X\ 1+\sigma+\frac{s}{1+\log N}.
+$$
+
+The comparison constants depend only on the fixed chain. In fact there is a fixed integer $c\ge2$ depending only on the site fusion matrix data such that the largest power of $c$ within budget achieves the estimate. No choice tailored to the automorphism is necessary. The theorem holds for maps with nontrivial braided action or index and also for singular, noncommutative and non-self-dual sites.
+
+:::
+
+For a prescribed dimension rather than a budget, we prove a finer prime-sensitive statement. One cannot replace $S_N$ by $r_N$ in the displayed theorem.
+
+# Inputs and separation from the growth argument
+
+We use the marked-cut theorem [@DoeMarkedCuts], specifically its physical two-row cuts, padding identities, invariance, comparison and realization in Theorem A under its Input 1. We spell out precisely what is used. No group law on abstract links, DHR identification, finite-index argument, or growth theorem is required. All uses of the physical classification below are through these inputs.
+
+**Standing input for Theorems 1 and 3.** We use Input 1 of [@DoeMarkedCuts] for the original and enlarged chains. For a site $X$ as above the following are the required properties.
+
+1. In the unique tracial representation the left half-chains ending at $i$ give factors $A_i$. Completing the left-padded spaces $\operatorname{Hom}(X^k,X^kT)$ defines a fully faithful unitary tensor functor $F_i$ to $A_i$-bimodules of right dimension $d(T)$. For $j\ge i$ the full left action on $F_i(X^{j-i})$ is an equivalence from $A_j$ to $A_i$. The index is $[A_j:A_i]=d(X)^{2(j-i)}$ and the relative commutant is the local copy of $\operatorname{End}(X^{j-i})$. These assertions apply to the source row as well.
+2. The map identifies the tracial completions. Write $A_i$ for the target half factor and $B_j$ for the image of the source half factor at $j$. For a common spread bound $R\ge1$ the source and target dimensions agree and $A_i\subseteq B_{i+R}\subseteq A_{i+2R}$. Nested cross-row inclusions at gaps at least $R$ have finite index, with $[B_{i+R}:A_i]\le d(X)^{4R}$, also with rows interchanged.
+3. In a marked linking category arrows $Y:0\to1$ and $Z:1\to0$ satisfying $YZ\simeq X^b$, $ZY\simeq W^b$ for target and source sites $X,W$ and some $b>0$ give a bounded-spread isomorphism by alternating regrouping. At aligned cuts the source row extends the target row by $Y$.
+
+A forward safe pair $(i,j)$ runs from target $A_i$ to source image $B_j$ with $j-i\ge R$. Its leg is the inclusion bimodule $L^2(B_j)$ transported to the two fixed row bases. Reverse pairs interchange the roles of the rows with the same inequality. For a map of spread zero one can take $R=1$. The matrix-chain theorem below uses only the ordinary index classification.
+
+Write $x$ for the site class on either marked diagonal, $e$ for its rational support idempotent and $q$ for a nonnegative exponent killing the discarded nilpotent part. Use raw nonnegative powers for actual site products and supported inverses in $eKe$, where $K$ is the rational fusion algebra. The marked link has two objects, each with its specified diagonal tensor category. A mixed class is a rational combination of simple arrows between the two objects, and multiplication is composition from left to right. A representative determines mixed rational classes $u$ and $v$ in opposite corners with
+
+$$
+ eu=ue=u,\qquad ev=ve=v,\qquad uv=vu=e
+$$
+
+using the appropriate diagonal identities. At any safe pair $i,j$ the corresponding actual leg has supported class $x^{-i}u x^j$ and the reverse-direction formula uses $v$. At gap at least $\max(1,R)+2q$ for a representative of spread $R$, both outer $q$ pads can be removed leaving a safe pair. Thus the actual classes at cuts 0,$m$ are exactly
+
+$$
+ a_m=u x^m,\qquad b_m=v x^m .
+$$
+
+Here both legs start at coordinate 0, one on each row. Specifically the raw forward leg at gap $m$ factors as $x^q y_{q,m-q}x^q$. Both exterior powers absorb $e$, including when $e$ is oblique. Apply this also on the reverse row. Applying $e$ directly to an arbitrary short leg need not preserve positivity. Equivalences of marked links permute the simple bases. All positivity and denominator statements below survive this ambiguity.
+
+There is a uniform positive period $P$ with $x^P u=u x^P$ and likewise for $v$. Indeed if $YZ=X^b$ and $ZY=X^b$ in their respective rows, then $X^bY=(YZ)Y=Y(ZY)=YX^b$. Projection to support and the correcting power of $x$ preserve this equality, and the inverse relation gives the same period for $v$. On supported mixed spaces left $x$ and right inverse $x$ commute, so every eigenvalue of their product is a ratio of nonzero roots of the minimal polynomial of $x$ in $K$. Take the lcm of the orders of the roots of unity among those finitely many ratios. Periodic vectors have no nontrivial Jordan component since $z^j-1$ is squarefree. Enlarge $P$ to a multiple at least $\max(1,q)$. This choice only uses the diagonal.
+
+**Amplification check.** The site of the amplified net is $nX$ in the same category. The marked label of the amplified map is the same $u$. To see this without an assumption about tensoring analytic link categories, take the translated alternating representative of Theorem A. Choose a large multiple $m$ of $P$ at which both $a_m,b_m$ are actual. Their products are raw $x^{2m}$ in both orders. Regroup these two arrows on blocks of size $2m$ with the source grid offset by $m$ in actual coordinates. With source origin at the first exposed leg the label would be $e a_m e=a_m$. Moving that source endpoint to coordinate $m$ means precomposing by translation by $-m$, since new cut $j$ uses old cut $j-m$. Equivalently compute at a safe source endpoint $m+2km$ and target 0. The leg is padded on the right by $k$ whole source blocks, so the normalized label is $a_m x^{2km}x^{-(2k+1)m}=u$ on support. This uses the marking identification in the realization proof of the companion. By comparison it represents the original class. Tensor this path with the literal idle matrix system split into successive m-site intervals. Each leg now has multiplicity $n^m$ and the shift correction uses $(nx)^{-m}$, giving the same normalized label. The matrix identifications group the very same sites, hence implement identity on that factor. Corrections extend gate by gate. Conversely any realization with this marked label on the amplified chain represents the required amplified class. This argument also shows why no independent ancillary dynamics may be inserted.
+
+# A cut threshold
+
+Let $D_m$ be the least common denominator of the coefficients of $a_m,b_m$ in their respective simple bases. Define
+
+$$
+ H(n)=\min\{m\ge1:a_m,b_m\ge0,\ D_m\mid n^m\}.
+$$
+
+Inequalities are coefficientwise. The tests are persistent as $m$ increases because right multiplication by $x$ has nonnegative integer matrices. In particular $D_{m+1}\mid D_m$. Eventual success follows already from a native representative. The following explicit comparison is central:
+
+$$
+ H(n)\le\max(1,r_n)+2q,\qquad
+ r_n\le 3P\lceil H(n)/P\rceil-1.
+$$ {#eq-bound1}
+
+For necessity apply the actual-leg calculation on the amplified chain, whose powers have the same support and $q$. For sufficiency round up to $m$ a multiple of $P$. The two classes $n^m a_m,n^m b_m$ are actual objects by semisimplicity. Since $m$ is a multiple of $P$, $a_m b_m=u x^m v x^m=uv x^{2m}=x^{2m}$ and likewise in reverse. The last equality uses $2m\ge q$. Away from the period the adjacent reverse class would be $x^{-m}v x^{2m}$ on support, which need not equal $b_m$. Thus an unrounded certificate is not itself a realization. Use the offset realization above. Covering an arbitrary interval by the containing grid blocks adds at most $2m-1$ sites on either side. Covering those blocks by the opposite grid adds at most $m$ more, in either direction. This gives @eq-bound1. In particular the legs starting at the two origins need not be adjacent until periodicity is imposed.
+
+Let $h$ be the first positive $m$ with nonnegative coefficients. Taking $n$ a multiple of $D_h$ shows $\min_n H(n)=h$. Thus $1+\sigma\asymp_X h$, and $1+s\asymp_X H(1)$. These quantities include a unit offset since zero spread is allowed.
+
+# Upper bound by a single ladder of dimensions
+
+Let $c\ge2$ be a multiple of the common denominator of the simple-basis coefficients of the supported inverse $x^{-1}\in eKe$. The same integer works on both diagonals. Since $a_m e=a_m$ and $b_m e=b_m$, we have
+
+$$
+ a_m=a_{m+1}x^{-1},\qquad b_m=b_{m+1}x^{-1},
+$$
+
+and all fusion structure constants are integral, $D_m\mid cD_{m+1}$. Consequently for $B=H(1)$,
+
+$$
+ D_m\mid c^{\max(0,B-m)} .
+$$
+
+In particular only primes of $c$ occur. For $j=\lfloor\log_c N\rfloor$ take $n=c^j$. With $m=\max(h,\lceil B/(1+j)\rceil)$, one has $D_m\mid n^m$. Hence
+
+$$
+ S_N\le r_{c^j}\le 3P\left\lceil\frac{\max(h,\lceil B/(1+j)\rceil)}{P}\right\rceil-1.
+$$ {#eq-bound2}
+
+The claimed upper estimate follows. The mechanism is division of the missing padding across all $m$ sites of one leg.
+
+# Lower bound and the prime profile
+
+For each prime $p$ write $d_p(m)=v_p(D_m)$ and $B_p=\min\{m\ge1:d_p(m)=0\}$. Let $L$ bound the sum of the two mixed ranks. Such a bound depends only on $C$. One direct proof is that for simples $T$ on one diagonal the left action matrix on a mixed row has transpose the dual-action matrix. Its squared norm is at most $d(T)^2$ by the common positive dimension vector for the product of the dual and $T$. Hence a column has at most $d(T)^2$ nonzero entries. Fixing one mixed simple, every other one occurs in some such column by rigidity (use the product of the desired simple with the dual of the fixed one). Thus one may take $L=2\lceil\sum_T d(T)^2\rceil$ over diagonal simples. Equivalently bound the norm of the nonnegative product matrix by the positive regular dimension vector using its transpose.
+
+For every $m$ one has
+
+$$
+ (B_p-m)_+\le L d_p(m),\qquad d_p(m)\le v_p(c)(B_p-m)_+ .
+$$ {#eq-bound3}
+
+The second bound is backward multiplication as above. For the first, let $j=d_p(m)$ and multiply the pair of rational vectors by $p^j$ over the local integers $\mathbb Z_{(p)}$. Reduce modulo $p^j$. Further right padding is one fixed endomorphism of a group of size at most $p^{Lj}$. Our residue is eventually killed, since the original pair is eventually integral. The kernels of successive powers form an increasing chain. Every strict increase costs a factor of at least $p$ in cardinality, and equality persists by taking preimages. Thus after at most $Lj$ pads this vector is zero modulo $p^j$. In other words the unscaled pair is p-integral. For $j=0$ this already holds. This proves @eq-bound3, including nonsplit and nilpotent cases.
+
+For any $n$, set $k_p=v_p(n)$. Since $D_m\mid n^m$ means $d_p(m)\le mk_p$, @eq-bound3 yields
+
+$$
+ \max\left(h,\max_{p\mid c}\left\lceil\frac{B_p}{1+Lk_p}\right\rceil\right)
+ \le H(n)\le
+ \max\left(h,\max_{p\mid c}\left\lceil\frac{v_p(c)B_p}{v_p(c)+k_p}\right\rceil\right).
+$$ {#eq-bound4}
+
+Thus $1+r_n\asymp_X h+\max_{p\mid c}B_p/(1+v_p(n))$. In particular $B=\max(h,\max_{p\mid c}B_p)$ and $H(n)\ge B/(1+L\log_2 N)$ whenever $n\le N$. Together with @eq-bound1 and @eq-bound2 this proves the uniform theorem.
+
+# Exact budget for a cut certificate
+
+For a specified $m$ with positivity, the least $n$ passing the two coefficient tests is
+
+$$
+ n_*(m)=\prod_{p\mid c}p^{\lceil d_p(m)/m\rceil}.
+$$
+
+Every passing $n$ is a multiple of this integer. It is nonincreasing in the divisibility order as $m$ grows. Therefore the optimized cut threshold is exactly the first positive $m$ with nonnegativity and $n_*(m)\le N$. This gives a binary search once an upper endpoint is found by doubling. Its relation to actual optimized spread is @eq-bound1, not an assertion of exact equality. At fixed $m$ the same certificate works for an entire family of maps by taking the lcm of their $n_*(m)$, provided each has positivity. This is a single shared hardware choice.
+
+For target range $R$ let $N_{\min}(R)$ be the minimum dimension needed for spread at most $R$, infinite if impossible. A precise necessary bound is $N_{\min}(R)\ge n_*(\max(1,R)+2q)$, interpreting failed positivity as infinity. A sufficient choice is $n_*(m)$ for any positive multiple of $P$ with $3m-1\le R$ and positivity. Consequently for $R\ge C_X(1+\sigma)$,
+
+$$
+ 1+\log N_{\min}(R)\asymp_X 1+\frac{s}{1+R}.
+$$
+
+For the upper bound use @eq-bound2, choosing $j$ large enough that both rounding and the $h$ term fit inside $R$. For the lower bound use @eq-bound4. The constant-factor slack above the stable threshold is essential to this inference. There is no general claim here about the exact dimension needed at the optimal stable range.
+
+# Reading the result
+
+A fixed auxiliary dimension preserves growth type. For a sequence with native spread comparable to $k$ and bounded stable spread, polynomial dimension budgets give cost of order $k/\log k$, while a bounded range requires exponential dimension and exponential dimension suffices for some bounded range. A budget of order $\exp(k^\theta)$ for $0<\theta<1$ gives cost of order $k^{1-\theta}$. This does not contradict the fixed-system growth classification. In these examples the resource budget itself varies with $k$. For a native logarithmic sequence with bounded stable spread the corresponding sufficient dimension for bounded range would be polynomial, although the cyclic growth table rules out that particular pairing for powers of one element under its hypotheses.
+
+The engineering resource counted here is local Hilbert dimension. In base-two logarithms the budget term is the number of qubits of local capacity if arbitrary dimensions up to the budget are selectable. An exact power-of-two idle system may have the wrong primes, as the examples below show.
+
+# Exact cost on ordinary matrix chains
+
+This special case does not use the companion fusion-chain classification. It is a direct consequence of Gross, Nesme, Vogts and Werner, Theorem 9, parts 1, 3 and 4 [@GNVW2012]. The optimization formulas below are deductions from their theorem.
+
+Let the original site be $M_d$ with $d\ge2$. Let the QCA have positive rational index $I$. Write $\eta_p=|v_p(I)|$ and $\beta_p=v_p(d)$. Only primes of $d$ can occur by blocking to nearest-neighbor form. A zero maximum means zero spread.
+
+**Theorem 2 (matrix chains).** With an idle $M_n$ at each site the optimal spread is
+
+$$
+ r_n=\max_{p\mid d}\left\lceil\frac{\eta_p}{\beta_p+v_p(n)}\right\rceil .
+$$
+
+Indeed if the spread is a positive integer $R$, block $R$ sites to get nearest-neighbor form. The reduced numerator and denominator of the index must each divide $(dn)^R$. Spread zero preserves every on-site matrix algebra and is a product of on-site conjugations, so gives index one. Conversely split each enlarged site into prime-dimensional tensor factors. For each $p$ distribute $\eta_p$ shifts in its prescribed direction among $\beta_p+v_p(n)$ parallel p-dimensional factors, with lengths differing by at most one. Shift each factor independently by that many sites. The maximum length gives exactly the displayed range, also for the inverse. The index is $I$ by multiplicativity and the single-shift formula. The quotient of this map and the given amplified map has index one, so is a finite-depth circuit. This proves attainability without a factor-three loss.
+
+**Exact budget.** For a positive target range $R$ the smallest necessary ancillary dimension is
+
+$$
+ n_{\min}(R)=\prod_{p\mid d}p^{\max(0,\lceil \eta_p/R\rceil-\beta_p)}.
+$$
+
+The feasible integers are precisely its multiples. For index one all costs are zero. Otherwise the optimum for budget $N$ is the first $R$ with $n_{\min}(R)\le N$. In particular the arbitrary-size stable minimum is one for any nontrivial index. A simultaneous device for a family of prescribed transformations and target ranges requires the lcm of the corresponding minima, when finite.
+
+For a shift by $k$ positive sites, $\eta_p=k\beta_p$. On a qubit chain the exact budget formula is
+
+$$
+ S_N=\left\lceil\frac{k}{1+\lfloor\log_2 N\rfloor}\right\rceil ,
+ \qquad n_{\min}(R)=2^{\max(0,\lceil k/R\rceil-1)}.
+$$
+
+Thus the logarithmic resource denominator in the general theorem is sharp. For $k=100$, an idle dimension of 512 per site permits range 10. An exact dimension of 511 or 513 leaves range 100. A budget of 513 still permits choosing 512. The distinction matters even on a completely ordinary homogeneous chain.
+
+For a $d=6$ example use simultaneous opposite shifts of the 2 and 3 factors, giving index $2^{12}/3^5$. Range 3 requires exponents at least $4-1=3$ at 2 and $2-1=1$ at 3, so the minimum idle dimension is 24. Idle dimension 32 gives range 5. Idle dimension 27 gives range 12. Increasing the dimension without divisibility control need not improve range.
+
+**Cost interpretation.** A shift by $k$ on a qubit chain with $b$ idle qubits per site requires exactly $\lceil k/(1+b)\rceil$ sites of range modulo circuits. This counts spare qubits at every site. It neither bounds circuit depth of the correction nor gives an implementation that ignores the initially unknown contents of the auxiliary system. All equalities use the native full-algebra circuit quotient.
+
+# Arbitrary idle fusion chains
+
+Let $Y$ be any primitive site in a second unitary fusion category $D$ and write $r_Y$ for optimized spread after adjoining identity dynamics on its observable chain. Its budget is measured here by the physical fusion dimension $d_Y$, which can be nonintegral. This is a mathematical comparison of site dimensions, not an identification of the microscopic costs of realizing different fusion categories.
+
+::: {.result}
+**Theorem 3 (structured spectators).** Under the standing input for both chains, on a fixed base $X$, with constants independent of the entire choice of spectator,
+
+$$
+ 1+r_Y\ \gtrsim_X\ 1+\sigma+\frac{s}{1+\log d_Y}.
+$$
+
+Consequently taking the best primitive spectator of dimension at most $N$ gives the same two-sided estimate as taking the best matrix size at most $N$. Ordinary matrix ancillas already realize that order of cost. In fact one can choose a single integer $n_Y\le d_Y$ depending on $Y$ and $X$ but independent of $α$ such that $1+r_{n_Y}\lesssim_X 1+r_Y$ for every $α$.
+
+:::
+
+## Proof without a bound on spectator rank or nilpotence
+
+Keep the notation $u$, $v$, $e$, $q$, $c$, $h$ and $D_m,B_p,L$ of Theorem 1. Denote the spectator site class by $y$ and its support idempotent by $f$. The product net has site $X\boxtimes Y$. The two supports tensor because sufficiently high powers kill both discarded parts and are invertible on the product of the images.
+
+The normalized marked label of the product is $u\otimes f$ with reverse $v\otimes f$. Indeed tensor an offset alternating realization for $α$ with the literal two offset grids for the spectator. Use a large period multiple $m$ and legs $a_m\boxtimes Y^m$ and $b_m\boxtimes Y^m$ in the link whose four corners are the original corners tensored with $D$ (the two vertices remain labelled). The two products are the required product blocks. Applying the supported shift correction gives the displayed label. By marked equivalence we can express actual legs of any circuit correction in this very presentation. This works for nonregular links too.
+
+Put $m=\max(1,r_Y)+2q$, using **only the base exponent**. Let $W$ be a raw actual leg at gap $m$. Padding on both ends by $q$ makes it supported in the $X$ factors, even if the spectator has an arbitrarily long nilpotent part. Thus
+
+$$
+ (1\otimes f)W(1\otimes f)=a_m\otimes f y^m.
+$$
+
+The reverse leg gives $b_m$ in the same way. Apply spectator dimension. Since $d(f)=1$, every base coefficient $z$ of either leg satisfies
+
+$$
+ z\,d_Y^m\ \text{is a nonnegative algebraic integer}.
+$$
+
+Indeed $W$ has nonnegative integral multiplicities of simple pairs and all spectator simple dimensions are positive algebraic integers by the fusion matrices. This argument neither projects to an integral spectator idempotent nor requires that $d$ be injective. In particular $m\ge h$.
+
+Let $F$ be the number field generated by $d_Y$. If $z$ is a reduced rational with positive denominator $b$, Bézout gives $d_Y^m/b\in\mathcal O_F$. Taking least common multiples, equivalently intersecting the principal ideals of these ordinary integers prime by prime, gives $d_Y^m/D_m\in\mathcal O_F$. The nonzero field norm yields
+
+$$
+ D_m\le |\operatorname{Norm}_{F/\mathbb Q}(d_Y)|^{m/[F:\mathbb Q]}\le d_Y^m .
+$$
+
+For the second inequality every conjugate is a root of the integral fusion characteristic polynomial and its absolute value is at most the Perron radius. By @eq-bound3 above, $B_p\le m+L v_p(D_m)\le m(1+L\log_2 d_Y)$. Together with $m\ge h$ this proves the lower estimate uniformly. Taking the fixed $c$ ladder below $d_Y$ proves the single matrix-size assertion for all $α$ simultaneously.
+
+## Sharper arithmetic comparison
+
+For each prime of $c$ put
+
+$$
+ \lambda_p=\min_{\mathfrak p\mid p}\frac{v_{\mathfrak p}(d_Y)}{v_{\mathfrak p}(p)},\qquad
+ n_Y=\prod_{p\mid c}p^{\lfloor\lambda_p\rfloor}.
+$$
+
+Then $d_Y/n_Y$ is integral in $F$, so $n_Y\le d_Y$ by the same norm bound. In the preceding calculation $d_p(m)\le m\lambda_p$. Thus
+
+$$
+ B_p\le m(1+L\lambda_p)
+ \le (1+L)m(1+v_p(n_Y)).
+$$
+
+By @eq-bound4 above this specific matrix size also dominates the spectator within uniform constants. This is a necessary obstruction, not a claim that $d_Y$ alone characterizes the spectator's power.
+
+In particular if $d_Y$ is an algebraic unit, or if every relevant prime has at least one prime above it where $d_Y$ is a unit, then $D_m=1$. The bound in @eq-bound1 gives the stronger explicit bound
+
+$$
+ s\le 3P\left\lceil\frac{\max(1,r_Y)+2q}{P}\right\rceil-1 .
+$$
+
+This excludes unbounded improvement from **any number of stacked copies** of such an idle chain with unit dimension. For example the Fibonacci simple site has dimension satisfying $d^2-d-1=0$, hence is a unit, and its square contains both simples. Every finite stack still has unit dimension, despite exponentially increasing physical dimension.
+
+## A test using all spectator fusion eigenvalues
+
+Here is a finer estimate for one fixed $Y$. For each relevant $p$ let $\mu_p$ be the minimum p-adic valuation of the nonzero eigenvalues of left multiplication by $y$, over a splitting field with $v(p)=1$. All valuations are nonnegative. This includes all conjugates of the dimension. Define $c_p(j)$ as the minimum coefficient valuation of raw $y^j$.
+
+One has $j\mu_p-O_Y(1)\le c_p(j)\le j\mu_p$ for positive $j$. The minimum valuation of the entries of the $j$th power of the integral fusion matrix equals the minimum for the simple coefficients, since the unit column recovers $y$ to that power and each basis multiplication matrix is integral. The upper bound on valuation follows by applying the matrix to a unit-norm eigenvector over the splitting field. For the other bound use Jordan form there. Each nonzero block has terms $\binom ji\lambda^{j-i}$ with integral binomial factors and bounded $i$. Nilpotent blocks vanish eventually, and the change of basis costs a constant. Enlarge it for the finitely many earlier powers.
+
+For a fixed spectator one may pad both sides by the larger of the two nilpotence exponents. The resulting full raw leg is exactly $a_m\otimes y^m$ or $b_m\otimes y^m$, hence $d_p(m)\le c_p(m)\le m\mu_p$. Conversely when $a_m,b_m$ are nonnegative and $d_p(m)\le c_p(m)$ for all relevant primes, the product legs are actual. Rounding up to a multiple of $P$ preserves these tests by positivity and divisibility under further padding. Taking $m$ at least the spectator nilpotence exponent as well makes the product normalized labels immediate. This gives an explicit certificate. Constants involving spectator padding here are not uniform in $Y$. The earlier dimension argument is what guarantees uniformity.
+
+**Same dimension, opposite behavior.** A seven-dimensional pure matrix site has $y=7$ and $\mu_7=1$. In $\mathrm{Vec}_{C_2}$ the site $y=4+3g$ also has dimension seven but its other eigenvalue is one. Every stack of $j$ copies still has an eigenvalue one and invertible fusion matrix, with spectator nilpotence exponent zero. In fact evaluation at the sign character sends each power of the stacked site to one. No integer greater than one divides all its coefficients. Thus $D_m=1$ is necessary after base padding for *every* stack. On the three-grade example in the spread construction [@DoeSpreadGrowth], $k$ stacked seven-dimensional matrix chains give spread at most five for the $k$th power. With $k$ stacked copies of $4+3g$, the same total dimension $7^k$ still forces spread at least $k$, since the base support is full and the gap-$R$ denominator contains $7^{k-R}$ for $R<k$. The gap-one calculation below also covers zero spread.
+
+# A comparison at equal dimension
+
+For clarity we give the three-grade calculation. Let $\Omega$ be the sum of the grades of $C_3$, $x=7+\Omega$ and $\zeta$ a primitive cube root. In the augmentation and cyclotomic coordinates of the rational group algebra set
+
+$$
+ u=(1,\pi/\bar\pi),\qquad \pi=3+\zeta,\qquad x=(10,7).
+$$
+
+The norm of $\pi$ is seven and its conjugate is a distinct prime above seven. The two coordinates of an integral class agree modulo $1-\zeta$ by evaluation. Conversely a polynomial lifting the second coordinate can be adjusted by a multiple of $1+z+z^2$ to match the first whenever the residues agree. The two primes reduce to one there. Hence $x^m u^{\pm k}$ has common denominator $7^{\max(0,k-m)}$. Its coefficients are positive for $m\ge2$ by Fourier inversion since $10^m>2\cdot 7^m$. For each $k$ the two legs at $m=\max(2,k)$ therefore realize the class in the regular link. The composition calculation in [@DoeJointKernel] identifies these classes as powers.
+
+An idle dimension $7^k$ allows gap two and hence spread at most five. A stack of qubits contributes no factor of seven, however large the stack. For the pointed spectator above, evaluation at the sign character also leaves the denominator unchanged. Here $q=0$. A representative of spread at most one would make the gap-one legs actual. For $k\ge2$ the gap-one denominator is $7^{k-1}>1$. For $k=1$, writing $g$ for the generator of $C_3$, one has $xu=7+4g-g^2$. The negative coefficient persists on tensoring with any nonzero positive spectator class. Hence neither spread zero nor spread one is possible for these two families. Thus both the qubit stacks and the pointed spectators require spread at least $k$. The resource counted here is the dimension available on the full idle system.
+
+# Reproducibility
+
+The program `transport/check_resource.py` compares 72,000 matrix-chain cases, 35,000 modular profiles and 900 spectator calculations. The program `transport/check_padding.py` includes noncommuting cuts, oblique supports, the gap-one obstruction and fixed versus selectable dimensions. The matrix controls include abstract integral endomorphisms. They test the arithmetic estimates independently of physical realization.
+
+This work is dedicated to the public domain under **CC0 1.0 Universal**.

@@ -1,0 +1,24 @@
+cff-version: 1.2.0
+message: Please cite the article in preferred-citation.
+title: The arithmetic of hidden transport on fusion chains Reproducibility Package
+type: software
+authors:
+  - family-names: Doe
+    given-names: John
+version: 1.0.0
+date-released: 2026-12-28
+license: CC0-1.0
+abstract: Finite kernels vary with the associator at fixed fusion rules and have unbounded order as the host group grows.
+keywords:
+  - integral group rings
+  - central lifts
+  - trilinear forms
+  - quantum cellular automata
+preferred-citation:
+  type: article
+  authors:
+    - family-names: Doe
+      given-names: John
+  title: The arithmetic of hidden transport on fusion chains
+  date-published: 2026-12-28
+  abstract: Finite kernels vary with the associator at fixed fusion rules and have unbounded order as the host group grows.

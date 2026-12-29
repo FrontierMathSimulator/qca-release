@@ -1,0 +1,232 @@
+---
+title: "The arithmetic of hidden transport on fusion chains"
+author: "John Doe"
+date: 2026-12-28
+date-format: long
+license: CC0 1.0 Universal
+version: "1.0.0"
+collection-order: 14
+series-section: circuits
+description: "Finite kernels vary with the associator at fixed fusion rules and have unbounded order as the host group grows."
+abstract: |
+  Using the kernel theorem for primitive sites, we compute the free rank and torsion of the joint kernel of the numerical index and the braided action when the periodic fusion algebra is a product of fields. For a uniform perturbation on a pointed chain the kernel is the group of normalized integral group-ring units modulo grades admitting central lifts. On elementary abelian groups of exponent two or three, trilinear associators give the quotient by the radical of an alternating form. We determine all possible ranks in this family and exhibit three sites in one category with trivial, finite nontrivial and infinite kernels.
+keywords:
+  - "integral group rings"
+  - "central lifts"
+  - "trilinear forms"
+  - "quantum cellular automata"
+bibliography: [references.bib, collection.bib]
+csl: american-mathematical-society.csl
+link-citations: true
+reference-section-title: References
+format:
+  html:
+    toc: true
+    toc-depth: 3
+    number-sections: true
+    anchor-sections: true
+    html-math-method: mathml
+    theme: cosmo
+    css: paper.css
+    include-in-header: html-head.html
+    format-links: false
+  typst:
+    toc: true
+    number-sections: true
+    section-numbering: "1.1"
+    papersize: us-letter
+    margin:
+      x: 1in
+      y: 0.75in
+    fontsize: 10pt
+    mainfont: Gelasio
+    font-paths: fonts
+    keep-typ: true
+    pdf-standard: "1.7"
+---
+
+# The arithmetic problem
+
+**Editions and artifacts** · [PDF](paper.pdf) · [Markdown](paper.md) · [Reproducibility package](../reproducibility/circuits/index.html) · [Citation](CITATION.cff) · [Source package](../sources.zip) · [All papers](../index.html)
+
+Jones and Lim ask when the numerical index and the braided Doplicher–Haag–Roberts (DHR) action distinguish quantum cellular automata modulo finite-depth circuits [@JonesLim2024, Question 6.1]. The joint kernel consists of circuit classes with index one and action tensor-isomorphic to the identity. We examine how the kernel depends on the category, its associator and the site. A fixed twisted category already exhibits trivial, nontrivial finite and infinite kernels as one changes the site.
+
+Let $C$ be a unitary fusion category and $X$ a primitive site of dimension greater than one. Primitivity means that one fixed power contains every simple. Work on the native two-sided chain with bounded spread in both directions. Let $R=K_0(C)$, $K=R\otimes\mathbb Q$, $x=[X]$, and let $d$ denote physical dimension. Let $e$ be the polynomial projection onto the nonzero primary component of $x$. The supported corner has identity $e$. Choose $P$ large enough to kill the zero primary component, and divisible by every root-of-unity order among the nonzero eigenvalue ratios of $x$. Put
+
+We use the kernel theorem of *A completeness criterion for the index and braided action on primitive fusion chains* [@DoeJointKernel, Theorem 1]. Its inputs are the half-chain calculation for primitive sites [@DoeRecurringCuts, Lemma 2] and the coherent transport and physical mixed-category lemmas [@DoeMarkedCuts, Lemmas 1 and 2]. The half factors are taken in the unique trace representation. It requires neither self-duality nor the full periodic normal form. Here an ordinary translation moves one factor in a blocked site past the other within the original category. A periodic normal form means that every class admits a periodic representative after finite blocking. We distinguish the subgroup of ordinary translations from the entire circuit quotient.
+
+$$
+ t=x^P,\quad A=C_{eKe}(t),\quad O=A\cap R,\quad S=\bigcup_{j\ge0}t^{-j}O.
+$$
+
+Here $t$ is a raw power and inverses are on support. The kernel theorem [@DoeJointKernel, Theorem 1] identifies the joint kernel with
+
+$$
+ \{u\in S^\times:d(u)=1\}/J,
+$$
+
+where $J$ consists of the supported classes of underlying invertibles of the Drinfeld center. A central lift means a choice of half-braiding. The distinction between a central lift and centrality in the ring will be essential.
+
+# Self-dual sites
+
+For self-dual $X$ the regular action of $x$ is symmetric in the orthonormal simple basis. We may take $P=2$ because all eigenvalues are real and the zero part is semisimple. Write $*$ for duality.
+
+::: {.result}
+**Theorem 1 (finite kernel test).** Let $B$ be the kernel of $d$ on $A$ and $f$ its identity (zero if $B$ vanishes). The joint kernel is infinite, indeed contains an infinite cyclic subgroup, if any of the following tests fails.
+
+1. Every rational self-adjoint element of $B$ is central in $B$.
+2. For a rational basis of the self-adjoint part of $B$, each minimal polynomial on $B$ splits over the rationals.
+3. $tf=f$.
+
+When all pass, form the finite group
+
+$$
+ H=\{g\text{ invertible simple in C}: g-1=e(g-1)e,\quad gt=tg\}.
+$$
+
+The joint kernel is the image of $H$ under $g\mapsto eg$ modulo $J$. In particular completeness is equivalent to passing the three tests and having $eH=J$. The test needs the underlying classes of invertible center objects as categorical input. A multiplication table alone does not supply these. In a braided category every invertible lifts, so in the finite case completeness is automatic. When all three tests pass, absence of nonidentity invertible simples also suffices.
+:::
+
+## Proof of Theorem 1
+
+The left regular action on the orthonormal simple basis represents $*$ by transpose, by rigidity. The algebra $A$ is a rational $*$-algebra since $e$ and $t$ are self-adjoint. The trace pairing from the regular representation, $\operatorname{Tr}(L_{a^*} L_b)$, is positive definite over the reals. $B$ is a $*$-ideal. Its rational orthogonal complement in $A$ is likewise a two-sided $*$-ideal by cyclicity, so the two annihilate one another. Projecting $e$ onto $B$ therefore gives its central self-adjoint identity $f$. Write $\epsilon=e-f$. Dimension is injective on $\epsilon A$. Every element of dimension one has $\epsilon$-component $\epsilon$. In particular the discarded factor is the entire rational dimension field, not only one real Perron eigenspace.
+
+**Denominator lemma.** For any rational idempotent $q$ in $B$, the restriction $tq$ is automatically invertible in $qAq$ with inverse $t^{-1}q$. Hence $e-q+t^nq$ and $e-q+t^{-n}q$ belong to $S$ for some positive $n$. Indeed take an integer $D$ clearing $q$ into $O$. Multiplication by $t$ on the finite additive group $O/DO$ is eventually periodic on $Dq$. Thus $(t^{j+n}-t^j)q\in O$ for suitable $j$, $n$. Dividing by $t^j$ proves the positive assertion and multiplying its difference from $e$ by $-t^{-n}$ proves the other. All these powers are in $S$ since $t^{-1}=t^{-2}t$ in the defining union. This argument allows primes shared by the conductor and $t$.
+
+If test 3 fails apply the lemma to $f$. On the range of $f$, left multiplication by $t$ has strictly positive spectrum and some eigenvalue different from one. Its n-th power there has infinite order. The resulting unit has dimension one.
+
+If a self-adjoint element of $B$ has a nonlinear irreducible factor in its minimal polynomial (computed with identity $f$), its rational algebra is a product of totally real fields by the real spectral theorem and squarefreeness. One field has degree at least two. Dirichlet's unit theorem supplies a unit of infinite order there. Give it value one in the other factors and call the result $v$. For the product of integer rings $M$, choose $D$ clearing its lattice into $B\cap R$. Some positive power of $v$ and its inverse equal $f$ modulo $DM$ since the residue ring is finite. Adding $\epsilon$ to these powers gives inverse elements of $S$ of dimension one since their differences from $e$ lie in $R$ and $A$. This covers failure of test 2 and also nonsplit witnesses to failure of test 1.
+
+Otherwise a noncentral self-adjoint witness to failure of test 1 has a noncentral rational spectral projection $q$ in $B$. For suitable $b$ in $B$ one of $qb(f-q),(f-q)bq$ is nonzero. Clear denominators to get a nonzero square-zero element $N$ in $O$. Thus $e+N$ has inverse $e-N$ and infinite order. In fact $e+kN$ and $e+kN^*$ generate a free group for sufficiently large integer $k$. In the regular representation take a unit right singular vector $v$ of $N$ with positive singular value $s$ and set $w=Nv/s$. Then $Nw=N^*v=0$, $N^*w=sv$, and $v$, $w$ are orthogonal in the support of $e$. On this plane the two generators are opposite shears of size ks. For $ks>2$ every nonzero power of one sends the closed cone $|w|\le |v|$ in projective coordinates strictly into $|w|>|v|$, and vice versa for the other. Apply a reduced word to a boundary point. No word is the identity. A free group intersects finite $J$ trivially.
+
+Now assume all tests pass. The self-adjoint basis consists of commuting rationally split operators, hence is simultaneously diagonalizable over the rationals on $B$. Every self-adjoint element there has rational eigenvalues. If $u$ is a dimension-one unit of $S$, write $u=\epsilon+b$. From $t^ju\in O$ and $tf=f$ it follows that $b$ lies in $fO$, and its inverse in $B$ does too. This is a full lattice ring in $B$ with identity $f$ since $ft=f$. Left multiplication by $b^*b$ preserves that lattice in both directions. All eigenvalues are rational positive algebraic units, hence one. Self-adjointness implies $b^*b=f$, including the vacuous zero-factor case.
+
+Crucially $u-e=t^j(u-e)$ lies in $R$ for large $j$, without any integrality assumption on $e$. Therefore $g=1+u-e$ is integral, satisfies $g^*g=1$ and has dimension one. The coefficient of the tensor unit in $g^*g$ is the sum of squared integral coefficients of $g$. Thus $g$ is a single positive invertible simple. It satisfies both equations of $H$. Conversely any $g$ in $H$ gives $eg=e+g-1$ in $S$ with inverse $eg^*$ by the same support identity. The map is injective on $H$. All elements of $J$ are accounted for by this argument even if the original central lift does not act identically off support. This proves Theorem 1.
+
+The tests are finite: use rational linear algebra for the support, centralizer and trace complement, exact dimension-field relations for $B$, the involution and commutators for test 1, rational polynomial factorization for test 2 and a single product for test 3. The final comparison only uses the image of central invertibles. For algebraic associator data one can check each invertible simple by solving the finite half-braiding naturality, unit, unitarity and hexagon equations over real algebraic numbers by real quantifier elimination. This is a decidability assertion without a complexity guarantee.
+
+# Rank and torsion in products of fields
+
+We return to arbitrary primitive sites. Suppose the periodic algebra $A$ is a product of number fields. A commutative fusion ring always suffices. Write $A=\prod_i F_i$ with distinguished dimension factor 0. Write $t_i$ for each nonzero coordinate of $t$, integral because raw $t$ belongs to $R$. For each $i$ let $\mathcal P_i$ be the finite primes dividing the principal ideal of $t_i$. Use the numbers of real embeddings and pairs of complex embeddings $r_{1i},r_{2i}$.
+
+::: {.result}
+**Theorem 2 (rank and torsion).** The joint kernel is finitely generated abelian with free rank
+
+$$
+ \sum_{i\ne0}(r_{1i}+r_{2i}-1+|\mathcal P_i|).
+$$
+
+The torsion is exactly the tuples of roots of unity with coordinate 0 equal to one that pass the integrality test below, modulo $J$. Thus one can decide more than mere completeness. For a commutative fusion ring use the surviving factors on which $x$ is nonzero. The primes can equivalently be computed on $x$ itself.
+
+:::
+
+**Proof.** Put $M=\prod_i\mathcal O_{F_i}$. The lattice $O$ defined above lies inside $M$ by integrality of regular multiplication on $R$. It has full rational span. Choose positive $D$ with $DM\subset O$. Then for $M'=M[1/t]$,
+
+$$
+ DM'\subset S\subset M'.
+$$
+
+The quotient $M'/DM'$ is finite, being the localization of a finite ring. Units congruent to $e$ modulo this ideal have inverses congruent to $e$ as well. Thus the subgroup of $S^\times$ of dimension one has finite index in $\prod_{i\ne0}\mathcal O_{F_i}[1/t_i]^\times$ with coordinate 0 fixed at one. Valuations on the indicated primes have ordinary units as kernel and image of finite index since each prime has a principal positive power by finiteness of the ideal class group. Dirichlet gives the formula. The central quotient is finite, and if a coset is torsion then some power of its representative belongs to a finite group, so the representative is torsion too.
+
+For an explicit residue test, compute the image of $O$ in $M'/DM'$ and close it additively under inverse multiplication by $t$ in that finite ring. This gives the image of $S$, since the union of the successive inverse translates is ascending. An ambient unit qualifies if it and its inverse reduce into this image. Equivalently, for a root of unity test just the element since $S$ contains its positive powers. Quotient by $J$ only after this test. Conductor conditions can alter the torsion and the index of the lattice of free generators.
+
+## A site-independent lower bound
+
+If $x$ survives on an off-dimension factor of positive ordinary unit rank, completeness is impossible for that entire support pattern regardless of which primes divide the site. For pointed cyclic prime order $p$ at least five, every nonuniform primitive site, including asymmetric ones, has rank
+
+$$
+ (p-3)/2+\#\{\mathfrak p:\mathfrak p\mid x(\zeta_p)\}
+$$
+
+in the joint kernel. Indeed the two rational factors are the augmentation and the p-th cyclotomic field. The cyclotomic coordinate vanishes precisely for uniform coefficients. In the nonuniform case every root of unity in the field is $\pm\zeta_p^j$. Their survival can be computed exactly.
+
+Let $m=x(1)$. The integral group ring in these two coordinates is the fiber product over $\mathbb F_p$ by reduction of the integer and by reduction modulo $1-\zeta_p$. Necessity follows by evaluation, and conversely an integer polynomial lifting the cyclotomic coordinate can be adjusted at 1 by multiples of $1+z+\dots+z^{p-1}$. For a torsion candidate $(1,\pm\zeta_p^j)$ the two residues after multiplying by a positive power of $x$ agree exactly when the sign is positive or $p\mid m$. Every grade lifts in a cyclic pointed category: for a fixed grade the scalar hexagon obstruction is a circle-valued 2-cocycle on a cyclic group, and any corresponding central extension splits by rescaling a lift of the generator to have p-th power one. Thus the torsion remaining after $J$ is trivial for $p\nmid m$ and cyclic of order two otherwise. In the latter case the prime over $p$ already contributes to free rank. This last calculation works also for $p=3$.
+
+**Concrete asymmetric example.** On $C_5$ with generator $g$ the site $1+g$ is primitive since its fourth power contains every grade. The cyclotomic coordinate is a unit of norm $\Phi_5(-1)=1$. The kernel is infinite cyclic. Replacing the site by $2+g$ gives norm $\Phi_5(-2)=11$, a single prime ideal to exponent one. The kernel becomes free of rank two. For $4+g$ the norm is 205, with distinct rational prime factors 5 and 41. The kernel is $\mathbb Z^3\oplus C_2$. Explicitly the sign class has coordinates $(1,-1)$ and multiplying by $x$ makes it integral. In the native group basis it is $2\Omega-x$ after that multiplication. These calculations do not require an explicit system of fundamental units.
+
+## Noncommutative caution
+
+Commutativity of the periodic corner alone need not imply that the ambient fusion ring is commutative. The ideal and rank proof still works for a product of fields. For a braided category the joint kernel is either trivial or contains an infinite cyclic subgroup [@DoeJointKernel, Braided sites]. This uses the central lifts supplied by the braiding and orthogonal support in the commutative fusion ring. A noncommutative periodic algebra may have nonabelian kernels, for which this abelian formula is not asserted.
+
+# Pointed and field examples
+
+**Fibonacci.** Dimension embeds the rational ring into the real quadratic field, so $B$ vanishes. There is no nontrivial invertible simple. The test recovers completeness.
+
+**Regular pointed site.** For a multiple of the sum of all grades, $e$ is the averaging projection. A has dimension one and $J$ is trivial after compression. Completeness holds regardless of the associator. This includes singular fusion matrices.
+
+**A uniform perturbation in every finite group.** In $\mathrm{Vec}_G^\omega$ take $x=1+k\Omega$, where $k$ is a positive integer and $\Omega=\sum_{g\in G}g$. Then $e=1$, $t$ acts identically off augmentation, and
+
+$$
+ \ker(\mathrm{Ind},\mathrm{DHR})\cong V(\mathbb ZG)/Z_\omega,
+$$
+
+where $V$ denotes units of augmentation one and $Z_\omega$ is the subgroup of grades admitting a half-braiding. Indeed $t^j(u-1)=u-1$ for augmentation one, so both $u$ and its inverse are integral. Conversely every such integral unit qualifies. The denominator is central in $G$ by naturality on simple grades.
+
+Hence completeness holds exactly when $G$ is abelian of exponent dividing 4 or 6 and every grade lifts. Nonabelian $G$ already has a noncentral grade. For abelian $G$ of exponent $n$, rational Fourier decomposition gives one cyclotomic factor for each Galois orbit of characters, including one of order $n$. If $n$ does not divide 4 or 6 then $\varphi(n)>2$, so the order-n component has infinite units by Dirichlet and the congruence argument above embeds an infinite subgroup off augmentation. Otherwise all character evaluations of integral units have modulus one (rational or imaginary quadratic units). Fourier inversion or Parseval makes the unit a signed grade, and augmentation fixes the sign. This also reproves the needed abelian case of the trivial-units criterion of Higman [@Higman1940].
+
+**A finite, nontrivial hidden group with identical fusion rules to a complete example.** For $G=(\mathbb Z/2)^3$ use $\omega(a,b,c)=(-1)^{a_1b_2c_3}$. Trilinearity gives the normalized cocycle law. A half-braiding on $g$ is a scalar function on grades whose coboundary must equal, up to inversion,
+
+$$
+ \omega(g,h,l)\omega(h,l,g)/\omega(h,g,l).
+$$
+
+This is the slant-product cocycle of the twisted quantum double [@NaiduNikshych2007], obtained by applying the half-braiding hexagon to $h,l$. Its commutator on $h,l$ is $(-1)^{\det(g,h,l)}$. Every nonzero $g$ extends to a basis, whereas a scalar coboundary on an abelian group is symmetric. Thus only zero lifts. For the perturbed site the joint kernel is exactly $(\mathbb Z/2)^3$, while the untwisted case with identical multiplication and site is complete. This rules out a universal test using fusion coefficients and site alone. Here the finite part of Theorem 1 matters.
+
+**The six-grade chain.** For $G=S_3$, trivial twist and $k=4$, the joint kernel is exactly $V(\mathbb ZS_3)$ since the center of the group is trivial. More is available independently of the marked classification. Theorem 2 of [@DoeMembership] already identifies the ordinary translation subgroup with the positive localized units. All ordinary translations act trivially on DHR by the cofinal path argument in the regular link [@DoeJointKernel], without a periodic normal form for arbitrary maps. Thus the intersection of that subgroup with the joint kernel is precisely $V$. If the periodic normal form holds, the conditional corollary of *Finite tests for cut classes and the unit group of a six-grade chain* [@DoeMembership] gives the entire circuit quotient as $V\times\mathbb Z$ and the DHR action is trivial on every class. The index of the positive cyclic generator is five.
+
+# Finite kernels of prescribed rank
+
+In the pointed category of G-graded Hilbert spaces take the site $1+k\Omega$ as above with $k\ge1$. The alternating part of the associator controls the finite kernel. Work over the indicated prime field.
+
+## A formula for elementary abelian hosts
+
+Let $G=\mathbb F_p^n$ for $p$ equal to 2 or 3, and let $T$ be an alternating trilinear form. Choose a basis $v_1,\ldots,v_n$ and put
+
+$$
+ L(a,b,c)=\sum_{i<j<k}T(v_i,v_j,v_k)a_i b_j c_k,\qquad
+ \omega(a,b,c)=\exp(2\pi i L(a,b,c)/p).
+$$
+
+Trilinearity proves the normalized 3-cocycle identity. Taking the alternating sum of $L$ gives $T$ in both characteristics, without dividing by six. The scalar half-braiding obstruction for $g$ has exponent
+
+$$
+ W_g(h,l)=L(g,h,l)+L(h,l,g)-L(h,g,l).
+$$
+
+The skew part is $T(g,h,l)$. Thus a central lift requires that $g$ lie in the radical of $T$. This condition suffices: if $W=W_g$ is the resulting symmetric bilinear form, a scalar function whose coboundary has exponent $W$ for odd $p$ is $a(h)=\chi(-2^{-1}W(h,h))$, where $2^{-1}$ is taken in $\mathbb F_p$ and $\chi(r)=\exp(2\pi i\tilde r/p)$ for any integer lift $\tilde r$ of $r$. Polarization gives $a(h)a(l)/a(h+l)=\chi(W(h,l))$. For $p=2$ take
+
+$$
+ a(h)=i^{\sum W_{jj}h_j}(-1)^{\sum_{j<k} W_{jk}h_j h_k}
+$$
+
+using bit representatives. The carry on each diagonal coordinate contributes $(-1)^{W_{jj}h_j l_j}$ to $a(h)a(l)/a(h+l)$, and polarization gives the off-diagonal terms. Invert the function if required by the crossing convention.
+
+Since the normalized integral units are exactly $G$ by Parseval, the joint kernel is precisely
+
+$$
+ G/\operatorname{rad}T .
+$$
+
+For fixed $G$ and $k$ the numerical fusion data are unchanged throughout this family.
+
+## Sharp spectrum of ranks
+
+The possible ranks for this trilinear family are exactly zero and the integers from 3 to $n$ except 4. Indeed $T$ descends to a radical-free form on the quotient. Dimensions one and two have no nonzero 3-form. In dimension four every nonzero 3-form is contraction of a volume form by a nonzero vector, and that vector is in its radical. Conversely in every odd dimension $2m+1\ge3$ use the exterior product of the last coordinate covector and a symplectic form on the first $2m$ coordinates. Contraction separates the last coordinate from the symplectic contraction, so the radical is zero. Every even dimension at least six is three plus an odd dimension at least three. Use the direct sum of the two forms, then add unused coordinates for the desired radical.
+
+In particular for each admissible positive rank $r$ there are two chains with identical fusion coefficients, identical site multiplicities, identical physical dimensions and different joint kernels, trivial versus order $p^r$. Within one host of dimension $n$ one can vary that order over the entire stated spectrum. The group rank here refers to the dimension of the elementary abelian kernel, unrelated to rational unit rank.
+
+For $G=\mathbb F_2^a\times\mathbb F_3^b$ take the product of the two cocycles. Restriction and multiplication of half-braidings show that the liftable subgroup is the product of the radicals. Exponent six still gives only trivial integral units up to sign. This realizes kernel orders $2^r3^s$ with the two admissible ranks independently chosen.
+
+## An exact contrast at fixed category
+
+For $n=3$ or $n\ge5$, keep the radical-free twist and vary the site. The uniform regular site has complete invariants. The site $1+\Omega$ has finite kernel $G$. The site $2+\Omega$ has infinite kernel by test 3, since on the augmentation ideal $t$ acts by four. Thus all three regimes occur in a single fixed fusion category. In fact in this family the last kernel is virtually free abelian of rank equal to the number of nontrivial rational character orbits times the number of primes over 2 in their fields. For $p=2$ the count is $2^n-1$. For $p=3$ the field is $\mathbb Q(\zeta_3)$ and 2 is inert, giving $(3^n-1)/2$.
+
+Here is a direct proof of the rank statement. In the nontrivial rational character components an augmentation-one unit and its inverse are integral after multiplying by a power of four. Each component is therefore a root of unity times an integral power of two: this is elementary for rational numbers, and in the Eisenstein integers follows by removing factors of the prime 2 from a divisor of a power of 2. The latter is prime since $z^2+z+1$ is irreducible modulo two. Each residual ordinary unit has norm one and there are finitely many. Conversely for each rational orbit projection $q$ away from augmentation the denominator lemma supplies a unit $1-q+4^m q$ with $m$ positive. Distinct orbit projections give independent exponents. The quotient by finite lifts has the same rank.
+
+This computation uses the arithmetic formula, not an assertion that the DHR categories themselves remain unchanged under a twist.
+
+# Reproducibility
+
+The programs `circuits/check_kernel.py`, `circuits/check_forms.py` and `circuits/check_support.py` test the eight-grade census, the forms and the prime cyclic computations. The form enumeration covers every alternating trilinear form through dimension six over the binary field and dimension five over the ternary field. The construction and the rank exclusions apply in all dimensions by the arguments above.
+
+This work is dedicated to the public domain under **CC0 1.0 Universal**.

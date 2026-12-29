@@ -1,0 +1,301 @@
+---
+title: "Local probes do not separate quantum cellular automata of unknown range from circuits"
+author: "John Doe"
+date: 2026-12-28
+date-format: long
+license: CC0 1.0 Universal
+version: "1.0.0"
+collection-order: 20
+series-section: circuits
+description: "For every quantum cellular automaton in any dimension there are circuits that follow it for any fixed number of steps on all small windows and all states with decaying correlations."
+abstract: |
+  A quantum cellular automaton can have invariants that vanish on all finite-depth circuits. We show that measurements on small regions do not detect them unless the range of the automaton is bounded in advance. For every quantum cellular automaton $\alpha$ in any dimension there is a sequence of circuits $c_N$ with gates of diameter $O(N)$ and a bounded number of layers. For every $t$ and $L$ the powers $c_N^s$ with $s\le t$ converge to $\alpha^s$ on all windows of diameter $L$, uniformly in the position of the window, in every state with exponential decay of correlations. For product states the squared error is of order $1/N$ up to logarithms at fixed $t$. The circuits conceal the nontrivial part of $\alpha$ at an address that is computed from distant sites, and the address remains secret under the iteration. No classification of automata is used. On the qubit chain we determine up to a logarithm the least local signal of a nontrivial index at a given range.
+keywords:
+  - "quantum cellular automata"
+  - "finite-depth circuits"
+  - "index theory"
+  - "topological phases of dynamics"
+bibliography: [references.bib, collection.bib]
+csl: american-mathematical-society.csl
+link-citations: true
+reference-section-title: References
+format:
+  html:
+    toc: true
+    toc-depth: 3
+    number-sections: true
+    anchor-sections: true
+    html-math-method: mathml
+    theme: cosmo
+    css: paper.css
+    include-in-header: html-head.html
+    format-links: false
+  typst:
+    toc: true
+    number-sections: true
+    section-numbering: "1.1"
+    papersize: us-letter
+    margin:
+      x: 1in
+      y: 0.75in
+    fontsize: 10pt
+    mainfont: Gelasio
+    font-paths: fonts
+    keep-typ: true
+    pdf-standard: "1.7"
+---
+
+# The question
+
+**Editions and artifacts** · [PDF](paper.pdf) · [Markdown](paper.md) · [Reproducibility package](../reproducibility/circuits/index.html) · [Citation](CITATION.cff) · [Source package](../sources.zip) · [All papers](../index.html)
+
+A quantum cellular automaton is an automorphism of the local operators of a lattice that moves them by a bounded distance. Finite-depth circuits are examples. The translation of a spin chain is an automaton but not a circuit, and the index of Gross, Nesme, Vogts and Werner separates the two [@GNVW2012]. In higher dimensions there are Clifford automata that are nontrivial modulo Clifford circuits and shifts [@HaahClassification].
+
+The index of a chain can be read off from intervals whose length is proportional to the range. We ask what remains when the range is not known. An experiment prepares a state with exponentially decaying correlations, lets the dynamics act for some steps, and measures an observable on a small window. We show that such experiments do not separate automata from circuits.
+
+## Setting
+
+There is a qudit of dimension $D\ge2$ on every site of $\mathbb Z^d$, and $A_X$ is the algebra of the sites in $X$. Distances are taken in the maximum metric. An automaton $\alpha$ has range $R$, a nonnegative integer, if $\alpha$ and $\alpha^{-1}$ map $A_X$ into the algebra of the $R$-neighborhood of $X$ for every finite set $X$. A layer is a product of conjugations by unitary gates on disjoint sets of bounded diameter, and a circuit is a finite product of layers. In a product of automata the right factor acts first on operators. A window is a finite set of sites.
+
+A state $\omega$ has exponential clustering with length $\xi$ if for every radius $\rho$ there is a constant $K_\rho$ with
+
+$$
+ |\omega(XY)-\omega(X)\omega(Y)|\le K_\rho\,(1+|Y|)\,\lVert X\rVert\,\lVert Y\rVert\,e^{-\mathrm{dist}(X,Y)/\xi}
+$$
+
+for all $X$ supported in a ball of radius $\rho$ and all $Y$ supported on a finite set of $|Y|$ sites. Product states and the states prepared from them by circuits have this property. So do pure ground states of short-range interactions on the infinite lattice with a gap above a nondegenerate kernel [@NachtergaeleSims; @HastingsKoma]. There the constant grows at most linearly with the sizes of both supports. If $\omega$ has the property, so has $\omega\circ\alpha$ for every automaton $\alpha$, with the same $\xi$ and other constants. All estimates below are linear in $\omega$. They extend to convex mixtures of states with common constants.
+
+## Results
+
+We begin with an elementary statement.
+
+::: {.result}
+**Proposition 1 (shifted tilings).** Let $\alpha$ be an automaton of range $R$. For every large $N$ there are one-layer circuits $c_1,\dots,c_M$ with gates of diameter $O(N)$ such that for every $t\ge1$ and every operator $A$ on a window of diameter $L$
+
+$$
+ \lVert\alpha^t(A)-{\textstyle\frac1M\sum_{j=1}^M}c_j^{\,t}(A)\rVert\le\frac{C_d\,(L+tR)}{N}\,\lVert A\rVert .
+$$
+
+Each $c_j^{\,s}$ with $s\le t$ agrees with $\alpha^s$ exactly on all windows of diameter $L$ except those near the walls of a tiling by cells of side $N$.
+:::
+
+So a circuit drawn at random follows $\alpha$ on average, and one fixed circuit follows it at most positions. The walls carry the nontrivial part of $\alpha$ and are visible to a probe placed there. The main result removes the exceptional positions. The price is a hypothesis on the state and a smaller number of steps. Proposition 1 holds for every state, in operator norm, and for $t$ up to a small multiple of $N/R$.
+
+::: {.result}
+**Theorem 2 (one circuit).** For every automaton $\alpha$ there are circuits $c_N$ with gates of diameter $O(N)$ and at most $C_d$ layers for large $N$, such that for all $t$ and $L$ and every state $\omega$ with exponential clustering
+
+$$
+ \max_{1\le s\le t}\ \sup_{A}\ \omega\bigl(|c_N^{\,s}(A)-\alpha^s(A)|^2\bigr)^{1/2}\longrightarrow0\qquad(N\to\infty).
+$$
+
+The supremum is over all $A$ with $\lVert A\rVert\le1$ on windows of diameter at most $L$ at any position. The convergence is uniform over all states with given $\xi$ and $K_\rho$. If $\omega$ is a product state and $(\log N)^2>2(L+2(t+1)R)$, then the square of the left side is at most $C\,t^4\,10^{t}(\log N)^{C}/N$, where $C$ depends on $D$, $d$ and $R$.
+:::
+
+The circuits do not depend on $t$, $L$ or $\omega$. In particular the reduced states of $\omega\circ c_N^{\,s}$ and $\omega\circ\alpha^s$ on every small window are close. For product states the number of steps may grow like a small multiple of $\log N$.
+
+::: {.result}
+**Corollary 3 (no certificate without a range bound).** Consider a test that uses finitely many states with exponential clustering, at most $t$ steps and observables on windows of diameter at most $L$, and that estimates finitely many expectation values up to an error $\varepsilon>0$. If the expectation values of an automaton $\alpha$ are compatible with the estimates to within $\varepsilon/2$, then those of some circuit are compatible to within $\varepsilon$. Let $I$ be an invariant of automata that is trivial on circuits. Suppose that for some $t$, $L$ and some clustering state $\omega$ it is continuous for the distance $\sup_A\omega(|\alpha^t(A)-\beta^t(A)|^2)^{1/2}$ of automata $\alpha,\beta$, with $A$ as in Theorem 2. Then $I$ is trivial.
+:::
+
+This does not contradict the local computation of the index. If the range is at most $R$, intervals of length proportional to $R$ determine it. The next theorem gives the strength of the signal on a single site. For an automaton $\beta$ of a spin chain let $\nu(\beta)$ be the supremum of $\lVert\beta(U)-U\rVert_2$ over all unitary operators $U$ on one site and also of $\lVert\beta^{-1}(U)-U\rVert_2$, where $\lVert\cdot\rVert_2$ is the norm of the normalized trace.
+
+::: {.result}
+**Theorem 4 (least signal of an index).** Let $\beta$ be an automaton of range $R\ge1$ of a spin chain. Then
+
+$$
+ \nu(\beta)^2\ge\frac{\min(1,|\log\operatorname{ind}\beta|)}{396\,R}.
+$$
+
+On the qubit chain there are automata $\beta$ of index two and arbitrarily large range $R$ with $\nu(\beta)^2\le C(\log R)/R$.
+:::
+
+## Scope
+
+The inputs do not depend on $N$ and have exponential decay of correlations. A state whose entanglement is adapted to the layout of $c_N$ detects the difference at order one. For example, maximally entangled vectors on all pairs of a block fix its address. States with power-law correlations are not covered. The observables are measured at one time and on one window. Joint observables on distant windows are not covered. Interventions between the steps and sequences that mix $\alpha$ and $\alpha^{-1}$ are not treated. The sizes needed are far beyond experiment, and the bound for $t$ steps requires $N$ to be exponentially large in $t$. For $N$ comparable to the size of the system the statement is empty.
+
+## Relation to earlier work
+
+In one dimension the index is stable under perturbations in operator norm [@GNVW2012; @RanardWalterWitteveen]. This concerns intervals of the size of the range and agrees with Theorem 2. That the translation of a chain is a limit of circuits in the trace norm on fixed windows is shown in [@DoeFiniteResolution, Proposition 7] with a concatenated code. Theorem 2 covers all automata in all dimensions, all clustering states and iteration.
+
+Schuster, Haferkamp and Huang construct shallow random circuits that form approximate designs, and others that cannot be distinguished efficiently from random unitaries [@SchusterHaferkampHuang], and Schuster, Kufel, Yao and Huang deduce that phases of matter are hard to recognize when the correlation range is large [@SchusterKufelYaoHuang]. These results concern random ensembles and the computational cost of a test, with cryptographic assumptions in part. Here the circuit is a single explicit one, no assumption is made, and the restriction is on the size of the window. Haah relates the learning of shallow circuits to the question of whether a locality-preserving unitary is a circuit [@HaahShallow]. Stephen, Dua, Lavasani and Nandkishore implement translation-invariant automata by finite-depth circuits with gates on few, possibly distant, sites [@StephenEtAl]. Our circuits are geometrically local at scale $N$.
+
+# Reduction to a skeleton
+
+Tile $\mathbb Z^d$ by cubes of side $N$ and shrink each of them to a cell whose $R$-neighborhood is disjoint from those of the other cells. Let $\Lambda$ be the union of the cells and $S$ its complement, the skeleton. For a cell $Q$ with $R$-neighborhood $Q^+$, $\alpha$ maps $A_Q$ into $A_{Q^+}$. These are full matrix algebras with the same unit. By the Skolem–Noether theorem there is a unitary $w_Q\in A_{Q^+}$ with $w_Q\,\alpha(A)\,w_Q^*=A$ for all $A\in A_Q$. Let $c^\circ$ be the layer of all conjugations by the $w_Q$. Then
+
+$$
+ \alpha'=c^\circ\alpha
+$$
+
+fixes $A_\Lambda$. So it preserves the commutant $A_S$ of $A_\Lambda$.
+
+**Proof of Proposition 1.** On $A_\Lambda$ we have $(c^\circ)^{-1}=\alpha$. If the windows of $A,\alpha(A),\dots,\alpha^{t-1}(A)$ lie in one cell, then $(c^\circ)^{-t}(A)=\alpha^t(A)$. Take the circuits $(c^\circ)^{-1}$ for all shifts of the tiling. The condition fails for a fraction of at most $C_d(L+tR)/N$ of the shifts, and there the difference has norm at most $2\lVert A\rVert$. $\square$
+
+# The circuits
+
+**Layout.** Let $l=(\log N)^2$. Choose a set of active sites in the cells, with mutual distance larger than $l$ and with distance larger than $l$ from $S$. A cell has at most $CN^{d-1}$ sites of the skeleton next to it, which we assign to it, and at least $cN^d/l^d$ possible active sites. So each site $q\in S$ receives its own set of $n\ge cN/l^d$ active sites at distance $O(N)$, where $c$ depends on $d$ and $R$. We call $q$ together with these sites a block. All other sites are idle.
+
+**Address.** Measure pairs of active sites in a basis of maximally entangled vectors. A product vector has overlap at most $1/D\le\frac12$ with each of them. Give the $D^2$ outcomes different labels modulo a prime $p>D^2$. In a product state no label has probability larger than $\frac12$, so by compactness the expectation of every nontrivial character of the label has modulus at most some $\theta<1$ that depends only on $D$. A digit is the sum of $r$ independent labels. Its distribution is uniform up to a relative error $p\,\theta^r$. A word consists of $w$ digits and is read as a number in $\{0,\dots,T-1\}$ with $T=p^w$. For $r=C\log(w+1)$ every value of a word has probability between $1/(2T)$ and $2/T$ in every product state.
+
+A block contains $T$ words and $T$ data sites, so that $n=T(2rw+1)$ up to unused sites, and $T\ge cN/(\log N)^{C}$. The words are numbered from $1$ to $T$, and so are the data sites. The address is the number of the first smallest word. Let $P_a$ be the projection onto the event that the address is $a$. These projections lie in the commutative algebra $\mathcal C$ generated by the outcomes of all pairs.
+
+**The concealed automaton.** Let $V$ be the layer of the unitaries
+
+$$
+ V_q=\sum_{a=1}^TP_a\,\mathrm{SWAP}(q,a),
+$$
+
+where $a$ also denotes the data site with this number. We write $V$ for the unitary as well, since only finitely many blocks matter for a local operator. Let $\operatorname{Ad}V$ be the automorphism $X\mapsto VXV^*$ and
+
+$$
+ \gamma=\operatorname{Ad}V\,\alpha'\,(\operatorname{Ad}V)^{-1},\qquad c_N=\gamma^{-1}\alpha .
+$$
+
+The automaton $\gamma$ moves only the algebras $H_q=\{\sum_aP_a\,h^{(a)}:h\in M_D\}$, where $h^{(a)}$ is $h$ on the data site $a$. Indeed $V_q\,h\,V_q^*=\sum_aP_a\,h^{(a)}$ for an operator $h$ on $q$. So $\operatorname{Ad}V$ maps $A_S$ onto the algebra generated by the $H_q$, and it maps $A_\Lambda$, which $\alpha'$ fixes, onto the commutant of this algebra. Hence $\gamma$ fixes every operator that commutes with all $H_q$. We have
+
+$$
+ c_N=\operatorname{Ad}V\cdot\bigl(\alpha^{-1}(c^\circ)^{-1}\alpha\bigr)\cdot\bigl(\alpha^{-1}(\operatorname{Ad}V)^{-1}\alpha\bigr).
+$$
+
+A layer conjugated by an automaton is a product of commuting gates on sets of diameter $O(N)$. The blocks can be grouped by cells, so each such product consists of at most $C_d$ layers when $N$ is large compared with $R$. Hence $c_N$ is a circuit.
+
+# One step at a time
+
+For a word $b$ of a block and an integer $v\ge0$ let $e_b^v$ be the projection onto the event that word $b$ is at most $v$. Let $\tilde e_b^v\ge e_b^v$ be the projection onto the event that some change of a single label in word $b$ makes it at most $v$. Let $F_b^v$ be the projection onto the event that no word of the block other than $b$ is at most $v$.
+
+::: {.result}
+**Lemma 5.** Let $A$ be a contraction on a window of diameter less than $l$. There is a word $b$ such that for every state $\varphi$ and every $v$
+
+$$
+ \varphi\bigl(|\gamma^{-1}(A)-A|^2\bigr)\le4\,\varphi\bigl(\tilde e_b^v+F_b^v\bigr).
+$$
+
+:::
+
+**Proof.** The window contains at most one active site. If it contains none, $A$ commutes with all $H_q$ and is fixed, and any $b$ will do. If it contains the data site $a$, let $G=1-P_a$. If it contains a site of word $b$, let $G$ be the projection onto the event that word $b$ is larger than the smallest of the other words after every change of the label to which the site contributes. In both cases $G$ commutes with $A$, and $AG$ commutes with all $H_q$. In the second case this holds because the address on $G$ is a function of the other words. So $\gamma^{-1}$ fixes $AG$ and $G$, and
+
+$$
+ \gamma^{-1}(A)-A=(\gamma^{-1}(A)-A)(1-G).
+$$
+
+This gives the bound $4\varphi(1-G)$. If $1-G$ occurs, then either all words other than $b$ are larger than $v$, or word $b$ can be made at most $v$ by a change of one label. If the window contains the data site $a$, take $b=a$. $\square$
+
+A change of one label changes one digit. So $\tilde e_b^v$ is a union of at most $pw(v+1)$ values of the word, and in a product state its expectation is at most $2pw(v+1)/T$.
+
+Telescoping gives
+
+$$
+ c_N^{\,t}(A)-\alpha^t(A)=\sum_{k=0}^{t-1}c_N^{\,k}\bigl((\gamma^{-1}-1)(\alpha^{t-k}(A))\bigr).
+$$
+
+Put $\omega_k=\omega\circ c_N^{\,k}$. For $l>L+2tR$ Lemma 5 applies to every term and to the state $\omega_k$. Hence
+
+$$
+ \omega\bigl(|c_N^{\,t}(A)-\alpha^t(A)|^2\bigr)^{1/2}\le2\sum_{k=0}^{t-1}\sup_b\,\Bigl(\omega_k\bigl(\tilde e_b^v+F_b^v\bigr)\Bigr)^{1/2}.
+$$
+
+It remains to show that the address stays secret in the states $\omega_k$. These states need not have clustering uniformly in $N$.
+
+# Secrecy under iteration
+
+::: {.result}
+**Lemma 6.** Let $Y$ be a projection supported in the $l/2$-neighborhood of the sites of one word $b$ and let $\Pi_b$ be the projection onto the event that word $b$ is at most all other words of its block. Then
+
+$$
+ \gamma^{-1}(Y)\le4Y+6\,\Pi_b .
+$$
+
+:::
+
+**Proof.** We have $\gamma^{-1}(X)=V\,\alpha'^{-1}(V^*XV)\,V^*$. Let $V''$ be obtained from $V$ by replacing the address of this block by the number of the first smallest word other than $b$. We assume $T\ge2$. Then $V''$ commutes with $Y$, since the parts of $V$ in other blocks act away from $Y$. Both $V$ and $V''$ commute with $\Pi_b$, and they agree on $1-\Pi_b$. For every positive $Z$ we have $Z\le2(1-\Pi_b)Z(1-\Pi_b)+2\,\Pi_bZ\,\Pi_b$. So
+
+$$
+ V^*YV\le2(1-\Pi_b)\,Y\,(1-\Pi_b)+2\,\Pi_b .
+$$
+
+The right side is supported away from $S$ and is fixed by $\alpha'^{-1}$. Conjugation by $V$ also leaves it unchanged, for the same reason as before. Finally $(1-\Pi_b)Y(1-\Pi_b)\le2Y+2\,\Pi_bY\,\Pi_b\le2Y+2\,\Pi_b$. $\square$
+
+::: {.result}
+**Lemma 7.** Let $f$ be a unit vector and $e_1,\dots,e_m$ projections. If $s=1-\lVert(1-e_m)\cdots(1-e_1)f\rVert^2$, then $\lVert e_jf\rVert\le(1+\sqrt m)\sqrt s$ for every $j$.
+:::
+
+**Proof.** Let $f_j=(1-e_j)\cdots(1-e_1)f$. Then $s=\sum_j\lVert e_jf_{j-1}\rVert^2$, and $\lVert f_{j-1}-f\rVert\le\sum_i\lVert e_if_{i-1}\rVert\le\sqrt{ms}$. $\square$
+
+Estimates of this kind are known for sequential measurements [@GaoUnionBound].
+
+::: {.result}
+**Lemma 8.** Let $\omega$ be a product state, let $k\le t$ and $l>2(2t+1)R$. For every word $b$ and every $v\ge1$
+
+$$
+ \omega_k(F_b^v)\le T^{4k}\exp\Bigl(-\frac{(T-k-1)\,v}{2T\,(1+\sqrt{k+1})^2}\Bigr).
+$$
+
+:::
+
+**Proof.** We may assume $v\le T-1$, since otherwise $F_b^v=0$. In the block of $b$ write $V=\sum_iP_i\Sigma_i$. Here $i=(a,u)$ consists of an address $a$ and a value $u$, $\Sigma_i$ is the swap of $q$ with the data site $a$, and
+
+$$
+ P_i=[\text{word }a=u]\prod_{b'<a}(1-e_{b'}^{u})\prod_{b'>a}(1-e_{b'}^{u-1}).
+$$
+
+There are $T^2$ values of $i$. Let $E$ be a positive operator supported in the $l/2$-neighborhood of the address sites of the block. It commutes with all $\Sigma_i$, and so do the $P_i$. By the Cauchy–Schwarz inequality $V^*EV\le T^2\sum_iP_iEP_i$. The right side is fixed by $\alpha'^{-1}$, and $VP_i=\Sigma_iP_i$. Hence
+
+$$
+ \gamma^{-1}(E)\le T^2\sum_iP_iEP_i .
+$$
+
+Apply this $k$ times to $c_N^{\,k}(F_b^v)=(\gamma^{-1}\alpha)^k(F_b^v)$. We obtain
+
+$$
+ \omega_k(F_b^v)\le T^{2k}\sum_{i_1,\dots,i_k}\omega(Q^*Q),\qquad Q=\alpha^k(F_b^v)\,\alpha^{m_1}(P_{i_1})\cdots\alpha^{m_k}(P_{i_k})
+$$
+
+with $0\le m_j\le k$. The operators $\alpha^m(P_i)$ and $\alpha^k(F_b^v)$ are products over the words. The balls of radius $kR$ around different active sites are disjoint. So $Q$ is a product of commuting contractions $Q_g$, one for each word $g$ and supported near its sites, and $\omega(Q^*Q)=\prod_g\omega(Q_g^*Q_g)$. Let $g$ be different from $b$ and from the $k$ addresses in $i_1,\dots,i_k$. Then $Q_g$ is a product of $k+1$ projections of the form $1-\alpha^m(e_g^u)$, and one of them is $1-\alpha^k(e_g^v)$. The balls are disjoint, so $\omega\circ\alpha^k$ is a product state on the active sites and $\omega(\alpha^k(e_g^v))\ge v/(2T)$. By Lemma 7, applied to a purification,
+
+$$
+ \omega(Q_g^*Q_g)\le1-\frac{v}{2T(1+\sqrt{k+1})^2}.
+$$
+
+There are at least $T-k-1$ such words and $T^{2k}$ terms. $\square$
+
+**Proof of Theorem 2.** Let $\omega$ be a product state. Let $v$ be the smallest integer larger than $C_1(t+1)^2\log T$. For a large constant $C_1$ and large $T$, Lemma 8 gives $\omega_k(F_b^v)\le1/T$ for all $k\le t$. Let
+
+$$
+ x_k(m)=\sup_b\,\omega_k\bigl(\alpha^m(\tilde e_b^v)\bigr)\qquad(k+m\le t).
+$$
+
+The operator $\alpha^{m+1}(\tilde e_b^v)$ is a projection supported near the sites of word $b$. Since $\omega_k=\omega_{k-1}\circ\gamma^{-1}\alpha$ and $\Pi_b\le e_b^v+F_b^v$, Lemma 6 gives
+
+$$
+ x_k(m)\le4\,x_{k-1}(m+1)+6\,x_{k-1}(0)+\frac6T .
+$$
+
+So $x_k(m)\le10^k\bigl(\max_jx_0(j)+1/T\bigr)$. The state $\omega\circ\alpha^j$ is a product state on the active sites, and therefore $x_0(j)\le2pw(v+1)/T$. The sum over $k$ in the telescoping bound contributes at most a factor $t^2$ to the square, and $v$ contributes $(t+1)^2$. With $T\ge cN/(\log N)^C$ this gives the stated rate. The argument needs $T\ge2(t+1)$ and $v<T$. If one of these fails, the stated bound exceeds $4$ for a suitable constant $C$, and there is nothing to prove.
+
+Let $\omega$ have exponential clustering. Lemmas 5 and 6 hold for all states. In the remaining estimates $\omega$ is evaluated on products over at most $N$ balls of radius at most $(t+1)R$ whose mutual distance is at least $l/2$ for large $N$. Replace the state on one ball after the other by its marginal. An operator of norm at most one on a ball and its complement is a sum of $D^{2|\text{ball}|}$ products with bounded factors. So the replacement changes each expectation by at most $C_t\,N^2e^{-l/(2\xi)}$, where $C_t$ depends on $t$, $D$, $d$, $R$ and the constants $K_\rho$. After it the state is a product over the balls. The bounds above use only this independence, so they apply. The error is multiplied by at most $10^tT^{4t}$. Since $l=(\log N)^2$, the product $10^tT^{4t}N^2e^{-l/(2\xi)}$ tends to zero for fixed $t$, uniformly for given $\xi$ and $K_\rho$. $\square$
+
+**Proof of Corollary 3.** For finitely many states and observables the expectation values of $c_N^{\,s}$ converge to those of $\alpha^s$ by Theorem 2 and the inequality $|\omega(X)|^2\le\omega(|X|^2)$. An invariant with the stated continuity takes the value $\lim_NI(c_N)=0$ at $\alpha$. $\square$
+
+# The least signal of an index
+
+**Proof of Theorem 4.** Let $B=A_{(-2R,0]}$ and let $\mathcal D$ be the commutant of $\beta(A_{(-\infty,-2R]})$ in $A_{(-\infty,0]}$. It is a full matrix algebra contained in $A_{(-3R,0]}$, and the ratio $r$ of the traces of minimal projections of $\mathcal D$ and $B$ is $\operatorname{ind}\beta$ or its inverse, according to orientation [@GNVW2012].
+
+Write $\nu=\nu(\beta)$. A contraction $y\in\mathcal D$ commutes with $\beta(U)$ for every unitary $U$ on a site $i\le-2R$. So $\lVert[y,U]\rVert_2\le2\nu$. Averaging over $U$ gives $\lVert y-E_i(y)\rVert_2\le2\nu$ for the trace-preserving expectation $E_i$ onto the commutant of $A_{\{i\}}$. The $E_i$ are commuting projections, and the $R$ sites in $(-3R,-2R]$ suffice to map $\mathcal D$ into $B$. Hence $y$ is within $\eta$ of $B$ in $\lVert\cdot\rVert_2$, where $\eta^2=4R\nu^2$. Conversely let $y\in B$. The same argument for $\beta^{-1}(y)$, which commutes with $\beta^{-1}(U)$ for $i\le-2R$, removes the sites in $(-3R,-2R]$ from its support. Apply $\beta$ and the expectation onto $A_{(-\infty,0]}$. The result lies in $\mathcal D$ and is within $\eta$ of $y$.
+
+By [@DoeFiniteResolution, Lemma 6], applied in both directions, there are integers $g,g'\ge0$ with $|1-gr|\le99\eta^2$ and $|1-g'r^{-1}|\le99\eta^2$. If $99\eta^2\ge1$, then $\nu^2\ge1/(396R)$. Otherwise $g,g'\ge1$, so $r$ and $r^{-1}$ are at most $1+99\eta^2$, and $|\log\operatorname{ind}\beta|\le99\eta^2=396R\nu^2$.
+
+For the second part use blocks of $n=T(w+1)$ qubits with $T=2^w$. They contain $T$ words of $w$ qubits, read in the computational basis, and $T$ data qubits. In the normalized trace the words are independent and uniform. Let $\beta$ shift the algebras $H=\{\sum_aP_ah^{(a)}\}$ of the blocks by one block, and let it fix their commutant. Its index is two for one orientation, and its range is less than $2n$. The argument of Lemma 5 with $\varphi$ the trace bounds $\lVert\beta^{\pm1}(U)-U\rVert_2^2$ by four times the probability that the address is $a$, if $U$ acts on the data qubit $a$. This probability is at most
+
+$$
+ \sum_{u=0}^{T-1}\frac1T\Bigl(1-\frac uT\Bigr)^{T-1}\le\frac2T .
+$$
+
+For $T\ge4$ this follows from $(1-u/T)^{T-1}\le e^{-3u/4}$, and for $T=2$ the sum is $\frac34$.
+
+If $U$ acts on a qubit of word $b$, the bound is four times the probability that word $b$ or the word with this bit changed is at most all other words. It is at most twice the same sum. So $\nu(\beta)^2\le C/T\le C'(\log n)/n$. $\square$
+
+# Reproducibility
+
+The program `circuits/check_hidden_flow.py` uses the Python standard library. Its model has two blocks of five qubits, each with two one-qubit words read in the computational basis, two data qubits and one skeleton qubit. It builds $V$, $\alpha'$ and $\gamma$ explicitly and tests the bound of Lemma 5 for a data site on random product states, the inequality of Lemma 6 on random and on adversarial vectors, and the telescoped bound for up to four steps of $c_N$ when $\alpha$ is the exchange of the skeleton qubits followed by an on-site unitary. It tests Lemma 7 on random projections. It evaluates the sums in the proof of Theorem 4 up to $w=20$. It computes the probability of guessing two parity digits, each from two pairs, in a correlated classical chain for neighboring and for distant sites. Not tested are the limit of large tables, Lemma 5 for a window on a word, Lemma 8, the circuit form of $c_N$, the addresses from entangled bases, and the layout in two or more dimensions. The theorems are proved by the arguments above.
+
+This work is dedicated to the public domain under **CC0 1.0 Universal**.

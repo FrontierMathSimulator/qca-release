@@ -1,0 +1,24 @@
+cff-version: 1.2.0
+message: Please cite the article in preferred-citation.
+title: Completeness of the index and braided action at finite resolution Reproducibility Package
+type: software
+authors:
+  - family-names: Doe
+    given-names: John
+version: 1.0.0
+date-released: 2026-12-28
+license: CC0-1.0
+abstract: At the scale of the gates, an automaton of a primitive fusion chain is a trace-norm limit of circuits exactly when its index is one and its braided action is trivial.
+keywords:
+  - fusion spin chains
+  - quantum cellular automata
+  - approximate circuits
+  - quantum dimensions
+preferred-citation:
+  type: article
+  authors:
+    - family-names: Doe
+      given-names: John
+  title: Completeness of the index and braided action at finite resolution
+  date-published: 2026-12-28
+  abstract: At the scale of the gates, an automaton of a primitive fusion chain is a trace-norm limit of circuits exactly when its index is one and its braided action is trivial.

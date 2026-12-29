@@ -1,0 +1,24 @@
+cff-version: 1.2.0
+message: Please cite the article in preferred-citation.
+title: A stable classification of quantum cellular automata on fusion chains Reproducibility Package
+type: software
+authors:
+  - family-names: Doe
+    given-names: John
+version: 1.0.0
+date-released: 2026-12-28
+license: CC0-1.0
+abstract: On charge-complete sites the numerical index and braided action are complete, and the index values are given by the dimension field.
+keywords:
+  - fusion spin chains
+  - quantum cellular automata
+  - quantum dimensions
+  - Brauer-Picard group
+preferred-citation:
+  type: article
+  authors:
+    - family-names: Doe
+      given-names: John
+  title: A stable classification of quantum cellular automata on fusion chains
+  date-published: 2026-12-28
+  abstract: On charge-complete sites the numerical index and braided action are complete, and the index values are given by the dimension field.

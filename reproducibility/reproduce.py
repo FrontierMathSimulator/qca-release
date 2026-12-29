@@ -17,11 +17,16 @@ GROUPS = {
     "circuits": [
         ("verify_flow.py",), ("verify_regroup.py",),
         ("check_priority.py",), ("check_valuation.py",),
+        ("check_kernel.py",), ("check_support.py",), ("check_forms.py",),
+        ("check_stable.py",), ("check_resolution.py",),
+        ("check_chiral.py",), ("check_hidden_flow.py",),
+        ("check_local_determination.py",), ("check_entropy_gap.py",),
     ],
     "transport": [
         ("check_free.py", "10"), ("check_window.py",),
         ("check_window.py", "--matrix", "alpha-radius-one.json", "--spread", "1"),
         ("membership.py",),
+        ("check_height.py",), ("check_spread.py",), ("check_resource.py",), ("check_padding.py",),
     ],
     "iwahori": [("reproduce.py",)],
 }

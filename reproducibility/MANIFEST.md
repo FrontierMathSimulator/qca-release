@@ -32,3 +32,31 @@ The paths below are relative to the reproducibility directory. The commands assu
 
 - `iwahori/reproduce.py` runs the tests under `iwahori/tests/` and rebuilds the five exact certificates from `iwahori/code/` for comparison with `iwahori/expected/`.
 - The binary, ternary, single-scalar, multi-scalar and quadratic models use the finite bounds in the paper's reproducibility section. Symbolic arguments establish the all-depth statements.
+
+## Completeness and arithmetic of the joint kernel
+
+- `circuits/check_support.py` checks oblique support, a nonzero Jordan component, the eight normalized quaternion-group units and three asymmetric cyclic examples.
+- `circuits/check_kernel.py` checks the cocycle, the commutator obstruction, primitive sites in eight grades, a shear and two-grade localization.
+- `circuits/check_forms.py` enumerates alternating three-forms through dimension six over the binary field and dimension five over the ternary field, checks constructions through dimension 32 and verifies scalar coboundaries.
+
+## Spread growth and ancillary dimension
+
+- `transport/check_height.py` checks the reflection commutator on a coordinate vector and tests kernel stabilization on all 60,710 two-by-two matrices over the residue rings of moduli 1 through 12.
+- `transport/check_spread.py` checks 4,416 three-grade cases through exponent 100.
+- `transport/check_resource.py` compares 72,000 matrix index cases, 35,000 denominator profiles and 900 spectator cases. The padding matrices are arithmetic controls and need not be fusion matrices.
+- `transport/check_padding.py` tests period rounding, oblique support, the gap-one obstruction, 20,000 cut budgets, 3,375 spectator powers and the odd-characteristic phase convention.
+
+## Stable classification and finite resolution
+
+- `circuits/check_stable.py` verifies charge-complete classes for up to three Fibonacci layers, the representation ring and the grading of the symmetric group on three letters, and cyclic groups through order seven. It enumerates exchange legs with coefficients below nine and lists the braided autoequivalences for nine abelian groups.
+- `circuits/check_resolution.py` compares Fibonacci classes through length forty, computes decay factors, evaluates the parity chain for block sizes two through five, checks all fifteen one-site Pauli operators of the five-qubit code and constructs 300 reservoir conversions. Block sizes three through five use sampled basis vectors.
+
+## Chiral translation and local probes
+
+- `circuits/check_chiral.py` verifies the three-layer factorization, the one-site error and the charge flow for ranges through twelve, the wave packet displacement, and the error of an interacting three-site operator for ranges through 4,096. It tests the charge transfer bound on random interacting circuits. It does not test the lower bound on the range.
+- `circuits/check_hidden_flow.py` builds a model with two blocks of five qubits and tests the data-site bound on 60 product states, the projection inequalities and the telescoped bound through four steps. It evaluates the address sums through width twenty and the guessing probability in a classical chain. It does not test the limit of large tables or layouts in two or more dimensions.
+
+## Local determination and entropy conditions
+
+- `circuits/check_local_determination.py` applies one correction step to weakly entangled states of twelve qubits, tests the support projection on ten qubits, bounds the residual at a corner star of a 17-qubit toric code patch with a coherent control state, and applies two correction steps to an automaton on five qubits. It does not test tails, the iteration for states or entangling circuits in two or more dimensions.
+- `circuits/check_entropy_gap.py` tests the summation of entropies on 20 pairs of seven-qubit states and the reflection inequality for a vacuum of six qubits. For the deformed toric code it compares region entropies on a patch of 24 qubits with Ising entropies, checks 180 cases of the screening bound and computes the entropy condition for five arcs at three tensions. It evaluates the same condition for toric codes, the X-cube model, the code of Haah and bent cluster chains. It does not test the bound on the gap.

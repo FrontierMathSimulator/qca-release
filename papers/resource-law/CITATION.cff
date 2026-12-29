@@ -1,0 +1,24 @@
+cff-version: 1.2.0
+message: Please cite the article in preferred-citation.
+title: A dimension–range tradeoff for quantum cellular automata on fusion chains Reproducibility Package
+type: software
+authors:
+  - family-names: Doe
+    given-names: John
+version: 1.0.0
+date-released: 2026-12-28
+license: CC0-1.0
+abstract: A uniform resource law relates ancillary dimension to optimized range. Two idle systems of equal dimension can have different effects on transport.
+keywords:
+  - quantum cellular automata
+  - ancillary dimension
+  - locality
+  - fusion chains
+preferred-citation:
+  type: article
+  authors:
+    - family-names: Doe
+      given-names: John
+  title: A dimension–range tradeoff for quantum cellular automata on fusion chains
+  date-published: 2026-12-28
+  abstract: A uniform resource law relates ancillary dimension to optimized range. Two idle systems of equal dimension can have different effects on transport.
